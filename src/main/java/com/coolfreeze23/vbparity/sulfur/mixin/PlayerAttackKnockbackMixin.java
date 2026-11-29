@@ -1,10 +1,10 @@
 package com.coolfreeze23.vbparity.sulfur.mixin;
 
+import com.coolfreeze23.vbparity.rng.NativeMth;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.sulfur_cube.SulfurCube;
 import com.coolfreeze23.vbparity.sulfur.KnockbackEffect;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -37,7 +37,7 @@ public abstract class PlayerAttackKnockbackMixin {
         if (hurt && target instanceof SulfurCube && !target.level().isClientSide()) {
             Player self = (Player) (Object) this;
             float yaw = self.getYRot() * (float) (Math.PI / 180.0);
-            KnockbackEffect.run(false, () -> target.knockback(0.4F, Mth.sin(yaw), -Mth.cos(yaw)));
+            KnockbackEffect.run(false, () -> target.knockback(0.4F, NativeMth.sin(yaw), -NativeMth.cos(yaw)));
         }
         return hurt;
     }

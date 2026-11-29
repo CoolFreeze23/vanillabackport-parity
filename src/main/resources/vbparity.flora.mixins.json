@@ -13,7 +13,14 @@
     "FeatureSorterMixin",
     "FireflyBushBlockMixin",
     "GrassBlockMixin",
-    "NoiseBasedChunkGeneratorInvoker"
+    "HugeBrownMushroomFeatureMixin",
+    "HugeMushroomFeatureMixin",
+    "HugeRedMushroomFeatureMixin",
+    "MatchingBlockTagPredicateMixin",
+    "NoiseBasedChunkGeneratorInvoker",
+    "SaplingBonemealMixin",
+    "TreeFeatureMixin",
+    "TreeGrowerAccessor"
   ],
   "client": [
     "client.AmbientDesertBlockSoundsPlayerMixin",

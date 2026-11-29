@@ -27,7 +27,10 @@ public final class SulfurRegistration {
 
     @SubscribeEvent
     public static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> sulfurCavesPlacement = com.blackgear.vanillabackport.core.VanillaBackport.COMMON_CONFIG.hasSulfurCaves.get());
+        event.enqueueWork(() -> {
+            sulfurCavesPlacement = com.blackgear.vanillabackport.core.VanillaBackport.COMMON_CONFIG.hasSulfurCaves.get();
+            TntExplodes.register(); // SULFUR-15, after the common config has loaded
+        });
     }
 
     @SubscribeEvent

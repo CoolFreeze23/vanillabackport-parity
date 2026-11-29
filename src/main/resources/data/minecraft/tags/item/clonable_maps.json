@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:filled_map",
+    "minecraft:woodland_mansion_map",
+    "minecraft:buried_trial_chambers_map",
+    "minecraft:jungle_pyramid_map",
+    "minecraft:buried_ancient_city_map",
+    "minecraft:buried_mineshaft_map",
+    "minecraft:desert_pyramid_map",
+    "minecraft:abandoned_camp_map",
+    "minecraft:warm_ocean_ruins_map"
+  ]
+}

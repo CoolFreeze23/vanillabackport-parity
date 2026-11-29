@@ -251,7 +251,7 @@ public class WildGameTests {
         }
         check(!text.contains("\"zoom\":1"), "camp maps still zoom 1");
         check(text.contains("minecraft:on_abandoned_camp_windswept\""), "windswept camp map does not use #on_abandoned_camp_windswept");
-        check(text.contains("minecraft:set_custom_model_data") && text.contains("minecraft:filtered"), "camp maps lack icon or discard");
+        check(text.contains("\"minecraft:abandoned_camp_map\"") && text.contains("minecraft:filtered"), "camp maps are not the native item or lack the discard");
         List<ItemStack> items = roll(helper, table, 60);
         check(items.stream().anyMatch(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().startsWith("copper_")), "no copper gear in 60 common chests");
         check(items.stream().noneMatch(s -> s.is(Items.MAP) && s.has(DataComponents.ITEM_NAME)), "an unresolved camp map stayed in the chest");
@@ -270,7 +270,7 @@ public class WildGameTests {
         check(!text.contains("\"zoom\":1"), "secret maps still zoom 1");
         for (String name : List.of("buried_ancient_city_map", "buried_trial_chambers_map", "buried_mineshaft_map", "desert_pyramid_map",
             "jungle_pyramid_map", "warm_ocean_ruins_map", "woodland_mansion_map")) {
-            check(text.contains("item.minecraft." + name), "secret chest map not named " + name);
+            check(text.contains("\"minecraft:" + name + "\""), "secret chest map is not the native " + name + " item");
         }
         List<ItemStack> items = roll(helper, table, 200);
         check(items.stream().anyMatch(s -> s.is(BuiltInRegistries.ITEM.get(mc("iron_spear")))), "no iron spear in 200 secret chests");

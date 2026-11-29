@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "vbparity:parity_config",
+      "switch": "golden_dandelion"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:gold_nugget"
+    },
+    "I": {
+      "item": "minecraft:dandelion"
+    }
+  },
+  "pattern": [
+    "###",
+    "#I#",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:golden_dandelion"
+  }
+}

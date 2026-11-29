@@ -1,6 +1,7 @@
 package com.coolfreeze23.vbparity.wild;
 
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
+import com.coolfreeze23.vbparity.etrade.trade.NativeWanderingTrades;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -18,8 +19,13 @@ public final class WildTrades {
 
     @SubscribeEvent
     static void onWandererTrades(WandererTradesEvent event) {
-        event.getRareTrades().add(new VillagerTrades.ItemsForEmeralds(ModBlocks.POPLAR_LOG.get(), 1, 8, 4, 1));
-        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(ModBlocks.POPLAR_SAPLING.get(), 5, 1, 8, 1));
-        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(ModBlocks.SHELF_MUSHROOM.get(), 1, 3, 12, 1));
+        // Used while native_wandering_trader is off; the native trader takes these trades from data instead.
+        VillagerTrades.ItemListing log = new VillagerTrades.ItemsForEmeralds(ModBlocks.POPLAR_LOG.get(), 1, 8, 4, 1);
+        VillagerTrades.ItemListing sapling = new VillagerTrades.ItemsForEmeralds(ModBlocks.POPLAR_SAPLING.get(), 5, 1, 8, 1);
+        VillagerTrades.ItemListing mushroom = new VillagerTrades.ItemsForEmeralds(ModBlocks.SHELF_MUSHROOM.get(), 1, 3, 12, 1);
+        NativeWanderingTrades.markCovered(log, sapling, mushroom);
+        event.getRareTrades().add(log);
+        event.getGenericTrades().add(sapling);
+        event.getGenericTrades().add(mushroom);
     }
 }

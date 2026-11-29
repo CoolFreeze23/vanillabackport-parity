@@ -46,6 +46,15 @@ config="vbparity.data.mixins.json"
 [[mixins]]
 config="vbparity.ai.mixins.json"
 
+[[mixins]]
+config="vbparity.rng.mixins.json"
+
+[[mixins]]
+config="vbparity.etrade.mixins.json"
+
+[[mixins]]
+config="vbparity.spawn.mixins.json"
+
 
 [[dependencies.${mod_id}]]
 modId="neoforge"

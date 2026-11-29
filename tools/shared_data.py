@@ -45,6 +45,15 @@ GAMEPLAY = {
                                        'minecraft:zombie_horse', 'minecraft:zombie_nautilus']),
     'husbandry/bred_all_animals': (N262, ['minecraft:nautilus']),
 }
+def to_121_predicate(node):
+    """26.2 entity predicates name the type field "minecraft:entity_type"; 1.21.1 EntityPredicate reads "type"."""
+    if isinstance(node, dict):
+        return {('type' if k == 'minecraft:entity_type' else k): to_121_predicate(v) for k, v in node.items()}
+    if isinstance(node, list):
+        return [to_121_predicate(v) for v in node]
+    return node
+
+
 EXTRA_263 = {'adventure/adventuring_time': ['minecraft:dappled_forest']}
 
 for name, (native_root, keys) in GAMEPLAY.items():
@@ -59,7 +68,7 @@ for name, (native_root, keys) in GAMEPLAY.items():
     for src, key in adds:
         if key in cur['criteria']:
             continue
-        cur['criteria'][key] = src['criteria'][key]
+        cur['criteria'][key] = to_121_predicate(src['criteria'][key])
         if single_or_group:
             cur['requirements'][0].append(key)
         else:

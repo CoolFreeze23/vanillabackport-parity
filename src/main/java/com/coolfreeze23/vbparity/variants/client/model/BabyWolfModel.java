@@ -1,5 +1,6 @@
 package com.coolfreeze23.vbparity.variants.client.model;
 
+import com.coolfreeze23.vbparity.rng.NativeMth;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.WolfModel;
@@ -116,7 +117,7 @@ public class BabyWolfModel extends WolfModel<Wolf> {
         this.root.getAllParts().forEach(ModelPart::resetPose);
         float pos = this.limbSwing;
         float speed = this.limbSwingAmount;
-        this.tail.yRot = this.angry ? 0.0F : Mth.cos(pos * 0.6662F) * 1.4F * speed;
+        this.tail.yRot = this.angry ? 0.0F : NativeMth.cos(pos * 0.6662F) * 1.4F * speed;
         if (this.sitting) {
             this.body.y += 4.0F * AGE_SCALE;
             this.body.z -= 2.0F * AGE_SCALE;
@@ -137,10 +138,10 @@ public class BabyWolfModel extends WolfModel<Wolf> {
             this.leftFrontLeg.y += 1.0F * AGE_SCALE;
             this.body.xRot--;
         } else {
-            this.rightHindLeg.xRot = Mth.cos(pos * 0.6662F) * 1.4F * speed;
-            this.leftHindLeg.xRot = Mth.cos(pos * 0.6662F + (float) Math.PI) * 1.4F * speed;
-            this.rightFrontLeg.xRot = Mth.cos(pos * 0.6662F + (float) Math.PI) * 1.4F * speed;
-            this.leftFrontLeg.xRot = Mth.cos(pos * 0.6662F) * 1.4F * speed;
+            this.rightHindLeg.xRot = NativeMth.cos(pos * 0.6662F) * 1.4F * speed;
+            this.leftHindLeg.xRot = NativeMth.cos(pos * 0.6662F + (float) Math.PI) * 1.4F * speed;
+            this.rightFrontLeg.xRot = NativeMth.cos(pos * 0.6662F + (float) Math.PI) * 1.4F * speed;
+            this.leftFrontLeg.xRot = NativeMth.cos(pos * 0.6662F) * 1.4F * speed;
         }
 
         this.body.zRot = this.bodyRoll;

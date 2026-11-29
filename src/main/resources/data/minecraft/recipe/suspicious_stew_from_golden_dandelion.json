@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "vbparity:parity_config",
+      "switch": "golden_dandelion"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "suspicious_stew",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "item": "minecraft:golden_dandelion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:suspicious_stew",
+    "components": {
+      "minecraft:suspicious_stew_effects": [
+        {
+          "duration": 7,
+          "id": "minecraft:saturation"
+        }
+      ]
+    }
+  }
+}

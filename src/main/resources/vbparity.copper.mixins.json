@@ -18,6 +18,7 @@
     "CopperGolemStatueBlockMixin",
     "HoneycombItemMixin",
     "IronBarsBlockMixin",
+    "LevelSetBlockFlagsMixin",
     "LightningBoltMixin",
     "LightningRodBlockMixin",
     "LightningRodPlaceMixin",

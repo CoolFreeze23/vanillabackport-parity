@@ -259,7 +259,7 @@ tech-spawning-024,tech-spawning,Spawning,Warm ocean nautilus position in water-c
 tech-spawning-025,tech-spawning,Spawning,Peaceful: zombie horse share of monster packs in zombie-horse biomes,%,0,0.971,0.971,fixed,SPAWN-06
 tech-spawning-026,tech-spawning,Spawning,Happy ghast spawner minimum light level,light,0,9,9,fixed,SPAWN-07
 tech-spawning-027,tech-spawning,Spawning,Hard: villager-to-zombie-villager conversions that arrive with an iron spear,%,0.8,0,0,fixed,SPAWN-13
-tech-spawning-028,tech-spawning,Spawning,Hard: conversions that arrive wearing armour (up to),%,15,0,15,not-fixed,SPAWN-13
+tech-spawning-028,tech-spawning,Spawning,Hard: conversions that arrive wearing armour (up to),%,15,0,0,fixed,SPAWN-13
 tech-ai-001,tech-ai,Mob AI,Vindicator walk speed fleeing a creaking,x,0.6,1.0,1.0,fixed,AI-CRK-01
 tech-ai-002,tech-ai,Mob AI,Pillager walk speed fleeing a creaking,x,0.6,1.0,1.0,fixed,AI-CRK-01
 tech-ai-003,tech-ai,Mob AI,Illusioner walk speed fleeing a creaking,x,0.6,1.0,1.0,fixed,AI-CRK-01
@@ -282,11 +282,11 @@ tech-ai-019,tech-ai,Combat,Sulfur cube: sprint impulse scale on a higher-damage 
 tech-ai-020,tech-ai,Combat,Spear knockback impulses on a primed sulfur cube,count,0,2,2,fixed,AI-SLF-02
 tech-ai-021,tech-ai,Drops & outputs,Dispenser-sheared block drop height above a size-2 sulfur cube,blocks,1.0,0.98,0.98,fixed,AI-SLF-05
 tech-ai-022,tech-ai,Misc,Fire charges used per sulfur cube ignited in creative,count,1,0,0,fixed,AI-SLF-06
-tech-ai-023,tech-ai,Blocks & redstone,Dispenser shear pulses to take the block from a leashed sulfur cube,count,1,2,1,engine-limit,AI-SLF-D1
-tech-ai-024,tech-ai,Misc,Wandering trader offers per trader,count,6,9,6,engine-limit,AI-VAR-D1
-tech-ai-025,tech-ai,Misc,Wandering trader chance to offer pale oak log,%,12.5,13.3,12.5,engine-limit,AI-VAR-D1
-tech-ai-026,tech-ai,Misc,Wandering trader chance to offer each common VB item,%,6.76,6.58,6.76,engine-limit,AI-VAR-D1
-tech-ai-027,tech-ai,Mob AI,Extra wolf foods (fish and rabbit stew),count,0,7,0,engine-limit,AI-VAR-D3
+tech-ai-023,tech-ai,Blocks & redstone,Dispenser shear pulses to take the block from a leashed sulfur cube,count,1,2,2,fixed,AI-SLF-D1
+tech-ai-024,tech-ai,Misc,Wandering trader offers per trader,count,6,9,9,fixed,AI-VAR-D1
+tech-ai-025,tech-ai,Misc,Wandering trader chance to offer pale oak log,%,12.5,13.3,13.3,fixed,AI-VAR-D1
+tech-ai-026,tech-ai,Misc,Wandering trader chance to offer each common VB item,%,6.76,6.58,6.58,fixed,AI-VAR-D1
+tech-ai-027,tech-ai,Mob AI,Extra wolf foods (fish and rabbit stew),count,0,7,7,fixed,AI-VAR-D3
 tech-physics-001,tech-physics,Entity size,Copper golem fall damage from a 10-block drop,hp,7,0,0,fixed,TPHYS-A01
 tech-physics-002,tech-physics,Entity size,Copper golem fall damage from a 15-block drop (12 HP golem),hp,12,0,0,fixed,TPHYS-A01
 tech-physics-003,tech-physics,Blocks & redstone,Sulfur cube on slime: horizontal speed kept per tick (slime step slow-down),x,1.0,0.416,0.416,fixed,TPHYS-A02

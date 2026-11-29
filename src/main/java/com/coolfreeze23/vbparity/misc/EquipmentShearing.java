@@ -33,6 +33,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
+import com.coolfreeze23.vbparity.mayhem.MayhemParity;
+import com.coolfreeze23.vbparity.shared.ParityConfig;
 import javax.annotation.Nullable;
 
 /**
@@ -59,8 +61,15 @@ public final class EquipmentShearing {
         InteractionHand hand = event.getHand();
         ItemStack shears = player.getItemInHand(hand);
         if (!shears.is(Items.SHEARS) || !(event.getTarget() instanceof Mob mob) || !mob.isAlive()
-                || mob instanceof Wolf || mob instanceof HappyGhast || mob instanceof AbstractNautilus
-                || mob.isVehicle() || player.isSecondaryUseActive()) {
+                || mob instanceof HappyGhast || mob instanceof AbstractNautilus || player.isSecondaryUseActive()) {
+            return;
+        }
+        // Native canShearEquipment: !isVehicle(), and for wolves isOwnedBy(player) instead.
+        if (mob instanceof Wolf wolf) {
+            if (!ParityConfig.NATIVE_WOLF_ARMOR_SHEARING.get() || !wolf.isOwnedBy(player)) {
+                return;
+            }
+        } else if (mob.isVehicle()) {
             return;
         }
         if (attemptToShearEquipment(mob, player, hand, shears)) {
@@ -132,7 +141,12 @@ public final class EquipmentShearing {
             item.setDefaultPickUpDelay();
             level.addFreshEntity(item);
         }
+        MayhemParity.shearedEquipment(player, sheared, mob);
         mob.playSound(sound);
+    }
+
+    public static Vec3 averagePassengerAttachmentOf(Entity entity) {
+        return averagePassengerAttachment(entity);
     }
 
     /** Native {@code getAttachments().getAverage(EntityAttachment.PASSENGER)} (unrotated). */

@@ -1020,5 +1020,17 @@
       "mob/llama/unequip"
     ],
     "subtitle": "subtitles.item.llama_carpet.unequip"
+  },
+  "item.golden_dandelion.use": {
+    "sounds": [
+      "item/golden_dandelion/use"
+    ],
+    "subtitle": "subtitles.item.golden_dandelion.use"
+  },
+  "item.golden_dandelion.unuse": {
+    "sounds": [
+      "item/golden_dandelion/unuse"
+    ],
+    "subtitle": "subtitles.item.golden_dandelion.unuse"
   }
 }

@@ -220,6 +220,16 @@ public final class BabyRendering {
                     return baby;
                 }
             };
+        } else if (type == net.minecraft.client.renderer.entity.UndeadHorseRenderer.class) {
+            // Zombie horse foal (engine round): native BabyHorseModel, see rng.client.BabyZombieHorseModel.
+            com.coolfreeze23.vbparity.rng.client.BabyZombieHorseModel baby =
+                new com.coolfreeze23.vbparity.rng.client.BabyZombieHorseModel(context.bakeLayer(com.coolfreeze23.vbparity.rng.client.RngClient.ZOMBIE_HORSE_BABY));
+            return new Kit() {
+                @Override
+                public EntityModel<?> select(LivingEntity entity, EntityModel<?> current, float partialTick) {
+                    return entity.isBaby() && entity.getType() == EntityType.ZOMBIE_HORSE ? baby : null;
+                }
+            };
         } else if (type == SheepRenderer.class) {
             BabySheepModels.Body baby = new BabySheepModels.Body(context.bakeLayer(SHEEP_BABY));
             return new Kit() {

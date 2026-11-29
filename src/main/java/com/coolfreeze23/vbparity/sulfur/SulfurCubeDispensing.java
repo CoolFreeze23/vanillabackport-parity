@@ -49,6 +49,13 @@ public final class SulfurCubeDispensing {
     private record TntBehavior(DispenseItemBehavior original) implements DispenseItemBehavior {
         @Override
         public ItemStack dispense(BlockSource source, ItemStack stack) {
+            if (!TntExplodes.explodes(source.level())) {
+                // SULFUR-15: native TNT behaviour fails while tnt_explodes is off (fail sound 1001, smoke 2000), no cube feeding.
+                Direction facing = source.state().getValue(DispenserBlock.FACING);
+                source.level().levelEvent(1001, source.pos(), 0);
+                source.level().levelEvent(2000, source.pos(), facing.get3DDataValue());
+                return stack;
+            }
             if (dispenseBlock(source.level(), target(source), stack)) {
                 // Same feedback as a successful default dispense (sound 1000, smoke animation 2000).
                 Direction facing = source.state().getValue(DispenserBlock.FACING);

@@ -25,6 +25,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
+import com.coolfreeze23.vbparity.shared.ParityConfig;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.LlamaSpit;
+import net.minecraft.world.entity.projectile.ThrowableProjectile;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.Boat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -161,9 +168,82 @@ public abstract class EntityBounceMixin implements CollidedMovement {
     private void vbp$noLegacyBounce(Block block, BlockGetter level, Entity entity, Operation<Void> original) {
         if ((block instanceof SlimeBlock || block instanceof BedBlock) && vbp$isBouncy(entity)) {
             entity.setDeltaMovement(entity.getDeltaMovement().multiply(1.0, 0.0, 1.0));
+        } else if ((block == Blocks.SLIME_BLOCK || block instanceof BedBlock)
+            && ParityConfig.NATIVE_BLOCK_BOUNCE.get()
+            && this.vbp$anyCollided != null
+            && vbp$simulatesMovement(entity)) {
+            this.vbp$nativeBlockBounce(entity, block);
         } else {
             original.call(block, level, entity);
         }
+    }
+
+    /**
+     * TPHYS-BE01: native 26.2 Entity#restituteMovementAfterCollisions for every other entity landing on a slime block or a
+     * bed (native_block_bounce). Entity restitution is 0 for them, so only the floor bounce differs from Block's default:
+     * restitution = block bounciness (slime 1.0, beds 0.75, x0.8 for non-living) unless -dy < effective gravity, the
+     * entity suppresses bounce (sneaking) or the block is in #suppresses_bounce; then
+     * y = (p * gravity - dy) * lerp(p, 1, airDrag) * restitution with p = collided dy / dy. A hit from below (ceiling) or a
+     * resting entity gets y = 0. Horizontal collisions were already zeroed by 1.21.1's move, as native's restitution 0 does.
+     * The bounce emits HIT_GROUND (same frequency and listener tags as native's BOUNCE, which 1.21.1 lacks).
+     */
+    @Unique
+    private void vbp$nativeBlockBounce(Entity entity, Block block) {
+        Vec3 current = entity.getDeltaMovement();
+        Vec3 movement = this.vbp$anyCollided;
+        double gravity = entity.getGravity();
+        if (entity instanceof LivingEntity living && current.y <= 0.0 && living.hasEffect(MobEffects.SLOW_FALLING)) {
+            gravity = Math.min(gravity, 0.01);
+        }
+        double restitution = 0.0;
+        if (this.verticalCollisionBelow) {
+            BlockState effectState = this.level().getBlockState(entity.getOnPosLegacy());
+            float blockBounciness = (float) vbp$blockBounciness(block);
+            if (!(entity instanceof LivingEntity)) {
+                blockBounciness *= 0.8F;
+            }
+            restitution = !(-current.y < gravity) && !entity.isSuppressingBounce() && !effectState.is(ModBlockTags.SUPPRESSES_BOUNCE)
+                ? blockBounciness
+                : 0.0;
+        }
+        double gravityCompensation = 0.0;
+        double effectiveDrag = 1.0;
+        if (restitution > 0.0) {
+            double portionWithMovement = movement.y / current.y;
+            gravityCompensation = portionWithMovement * gravity;
+            effectiveDrag = Mth.lerp(portionWithMovement, 1.0, vbp$entityAirDrag(entity));
+        }
+        entity.setDeltaMovement(current.x, (gravityCompensation - current.y) * effectiveDrag * restitution, current.z);
+        if (restitution > 0.0) {
+            entity.gameEvent(GameEvent.HIT_GROUND);
+        }
+    }
+
+    /** Native canSimulateMovement: the server for everything but players (client-authoritative), the client for its own. */
+    @Unique
+    private static boolean vbp$simulatesMovement(Entity entity) {
+        if (entity.level().isClientSide()) {
+            return entity.isControlledByLocalInstance();
+        }
+        return !(entity instanceof Player) && !(entity.getControllingPassenger() instanceof Player);
+    }
+
+    /** Native Entity#getAirDrag and its overrides that exist on 1.21.1 entity classes. */
+    @Unique
+    private static double vbp$entityAirDrag(Entity entity) {
+        if (entity instanceof LivingEntity living) {
+            return vbp$airDrag(living);
+        }
+        if (entity instanceof AbstractArrow || entity instanceof LlamaSpit || entity instanceof ThrowableProjectile) {
+            return 0.99F;
+        }
+        if (entity instanceof Boat) {
+            return 1.0F;
+        }
+        if (entity instanceof AbstractMinecart) {
+            return 0.95F;
+        }
+        return 0.98F;
     }
 
     /**

@@ -20,10 +20,6 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
@@ -187,7 +183,7 @@ public final class NativeCloudRenderer extends SimplePreparableReloadListener<Op
             shader.getUniform("CloudColor").set((float) cloudColor.x, (float) cloudColor.y, (float) cloudColor.z, 0.8F);
         }
         if (shader.getUniform("CloudEnd") != null) {
-            shader.getUniform("CloudEnd").set(cloudFogEnd(minecraft, range));
+            shader.getUniform("CloudEnd").set(com.coolfreeze23.vbparity.rng.client.CloudFogEnd.compute(minecraft, range, partialTick));
         }
 
         RenderSystem.enableBlend();
@@ -208,23 +204,6 @@ public final class NativeCloudRenderer extends SimplePreparableReloadListener<Op
         RenderSystem.disableBlend();
         RenderSystem.defaultBlendFunc();
         return true;
-    }
-
-    /**
-     * Native AtmosphericFogEnvironment: {@code cloudEnd = min(cloudRange * 16, cloud_fog_end_distance 2048)}; under boss
-     * world fog, in a fluid or with blindness/darkness the cloud end follows the environment fog end (here the 1.21.1
-     * terrain fog end set just before the clouds are drawn).
-     */
-    private static float cloudFogEnd(Minecraft minecraft, int range) {
-        float end = Math.min(range * 16.0F, 2048.0F);
-        Entity camera = minecraft.gameRenderer.getMainCamera().getEntity();
-        boolean special = minecraft.gameRenderer.getMainCamera().getFluidInCamera() != FogType.NONE
-                || minecraft.gui.getBossOverlay().shouldCreateWorldFog()
-                || camera instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS));
-        if (special) {
-            end = Math.min(end, RenderSystem.getShaderFogEnd());
-        }
-        return end;
     }
 
     private void rebuild(RelativeCameraPos relativePos, int centerX, int centerZ, boolean extrude, int radiusCells) {

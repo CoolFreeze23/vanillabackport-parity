@@ -9,4 +9,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface SulfurCubeInvoker {
     @Invoker("equipItem")
     boolean vbp$equipItem(ItemStack stack);
+
+    @Invoker("primeTime")
+    void vbp$primeTime(boolean imminent);
 }

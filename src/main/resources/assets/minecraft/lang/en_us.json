@@ -14,5 +14,7 @@
   "subtitles.item.llama_carpet.unequip": "Carpet snips away",
   "subtitles.item.saddle.unequip": "Saddle snips away",
   "options.renderCloudsDistance": "Cloud Distance",
-  "commands.summon.failed.peaceful": "Monsters cannot be summoned in Peaceful difficulty"
+  "commands.summon.failed.peaceful": "Monsters cannot be summoned in Peaceful difficulty",
+  "gamerule.spawn_monsters": "Spawn Monsters",
+  "gamerule.spawn_monsters.description": "Controls whether monsters naturally spawn."
 }

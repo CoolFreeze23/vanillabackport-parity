@@ -1,6 +1,7 @@
 package com.coolfreeze23.vbparity.ghast.mixin;
 
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.happy_ghast.HappyGhast;
+import com.coolfreeze23.vbparity.rng.NativeMth;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.PathfinderMob;
@@ -21,7 +22,7 @@ public abstract class AnimalPanicMixin {
         target = "Lnet/minecraft/world/entity/ai/util/LandRandomPos;getPos(Lnet/minecraft/world/entity/PathfinderMob;II)Lnet/minecraft/world/phys/Vec3;"))
     private Vec3 vbp$ghastlingPanicsInTheAir(PathfinderMob mob, int maxDistance, int yRange, Operation<Vec3> original) {
         if (mob instanceof HappyGhast) {
-            Vec3 view = mob.getViewVector(0.0F);
+            Vec3 view = NativeMth.viewVector(mob, 0.0F);
             return AirAndWaterRandomPos.getPos(mob, 5, 4, 0, view.x, view.z, (float) (Math.PI / 2));
         }
 

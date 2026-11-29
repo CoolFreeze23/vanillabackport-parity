@@ -389,11 +389,6 @@
           ],
           "functions": [
             {
-              "decoration": "minecraft:abandoned_camp",
-              "destination": "minecraft:on_abandoned_camp_bamboo_jungle",
-              "function": "minecraft:exploration_map"
-            },
-            {
               "function": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.bamboo_camp_map"
@@ -401,13 +396,16 @@
               "target": "item_name"
             },
             {
-              "function": "minecraft:set_custom_model_data",
-              "value": 2633001
+              "decoration": "minecraft:abandoned_camp",
+              "destination": "minecraft:on_abandoned_camp_bamboo_jungle",
+              "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:filtered",
               "item_filter": {
-                "items": "minecraft:map"
+                "components": {
+                  "minecraft:map_decorations": {}
+                }
               },
               "modifier": {
                 "function": "minecraft:set_count",
@@ -415,7 +413,7 @@
               }
             }
           ],
-          "name": "minecraft:map"
+          "name": "minecraft:abandoned_camp_map"
         },
         {
           "type": "minecraft:item",
@@ -432,11 +430,6 @@
           ],
           "functions": [
             {
-              "decoration": "minecraft:abandoned_camp",
-              "destination": "minecraft:on_abandoned_camp_cherry_grove",
-              "function": "minecraft:exploration_map"
-            },
-            {
               "function": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.cherry_grove_camp_map"
@@ -444,13 +437,16 @@
               "target": "item_name"
             },
             {
-              "function": "minecraft:set_custom_model_data",
-              "value": 2633001
+              "decoration": "minecraft:abandoned_camp",
+              "destination": "minecraft:on_abandoned_camp_cherry_grove",
+              "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:filtered",
               "item_filter": {
-                "items": "minecraft:map"
+                "components": {
+                  "minecraft:map_decorations": {}
+                }
               },
               "modifier": {
                 "function": "minecraft:set_count",
@@ -458,7 +454,7 @@
               }
             }
           ],
-          "name": "minecraft:map"
+          "name": "minecraft:abandoned_camp_map"
         },
         {
           "type": "minecraft:item",
@@ -475,11 +471,6 @@
           ],
           "functions": [
             {
-              "decoration": "minecraft:abandoned_camp",
-              "destination": "minecraft:on_abandoned_camp_birch_forest",
-              "function": "minecraft:exploration_map"
-            },
-            {
               "function": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.birch_forest_camp_map"
@@ -487,13 +478,16 @@
               "target": "item_name"
             },
             {
-              "function": "minecraft:set_custom_model_data",
-              "value": 2633001
+              "decoration": "minecraft:abandoned_camp",
+              "destination": "minecraft:on_abandoned_camp_birch_forest",
+              "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:filtered",
               "item_filter": {
-                "items": "minecraft:map"
+                "components": {
+                  "minecraft:map_decorations": {}
+                }
               },
               "modifier": {
                 "function": "minecraft:set_count",
@@ -501,7 +495,7 @@
               }
             }
           ],
-          "name": "minecraft:map"
+          "name": "minecraft:abandoned_camp_map"
         },
         {
           "type": "minecraft:item",
@@ -518,11 +512,6 @@
           ],
           "functions": [
             {
-              "decoration": "minecraft:abandoned_camp",
-              "destination": "minecraft:on_abandoned_camp_dappled_forest",
-              "function": "minecraft:exploration_map"
-            },
-            {
               "function": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.dappled_forest_camp_map"
@@ -530,13 +519,16 @@
               "target": "item_name"
             },
             {
-              "function": "minecraft:set_custom_model_data",
-              "value": 2633001
+              "decoration": "minecraft:abandoned_camp",
+              "destination": "minecraft:on_abandoned_camp_dappled_forest",
+              "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:filtered",
               "item_filter": {
-                "items": "minecraft:map"
+                "components": {
+                  "minecraft:map_decorations": {}
+                }
               },
               "modifier": {
                 "function": "minecraft:set_count",
@@ -544,7 +536,7 @@
               }
             }
           ],
-          "name": "minecraft:map"
+          "name": "minecraft:abandoned_camp_map"
         },
         {
           "type": "minecraft:item",
@@ -561,11 +553,6 @@
           ],
           "functions": [
             {
-              "decoration": "minecraft:abandoned_camp",
-              "destination": "minecraft:on_abandoned_camp_flower_forest",
-              "function": "minecraft:exploration_map"
-            },
-            {
               "function": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.flower_forest_camp_map"
@@ -573,13 +560,16 @@
               "target": "item_name"
             },
             {
-              "function": "minecraft:set_custom_model_data",
-              "value": 2633001
+              "decoration": "minecraft:abandoned_camp",
+              "destination": "minecraft:on_abandoned_camp_flower_forest",
+              "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:filtered",
               "item_filter": {
-                "items": "minecraft:map"
+                "components": {
+                  "minecraft:map_decorations": {}
+                }
               },
               "modifier": {
                 "function": "minecraft:set_count",
@@ -587,7 +577,7 @@
               }
             }
           ],
-          "name": "minecraft:map"
+          "name": "minecraft:abandoned_camp_map"
         },
         {
           "type": "minecraft:item",
@@ -604,11 +594,6 @@
           ],
           "functions": [
             {
-              "decoration": "minecraft:abandoned_camp",
-              "destination": "minecraft:on_abandoned_camp_pale_garden",
-              "function": "minecraft:exploration_map"
-            },
-            {
               "function": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.pale_garden_camp_map"
@@ -616,13 +601,16 @@
               "target": "item_name"
             },
             {
-              "function": "minecraft:set_custom_model_data",
-              "value": 2633001
+              "decoration": "minecraft:abandoned_camp",
+              "destination": "minecraft:on_abandoned_camp_pale_garden",
+              "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:filtered",
               "item_filter": {
-                "items": "minecraft:map"
+                "components": {
+                  "minecraft:map_decorations": {}
+                }
               },
               "modifier": {
                 "function": "minecraft:set_count",
@@ -630,7 +618,7 @@
               }
             }
           ],
-          "name": "minecraft:map"
+          "name": "minecraft:abandoned_camp_map"
         },
         {
           "type": "minecraft:item",
@@ -647,11 +635,6 @@
           ],
           "functions": [
             {
-              "decoration": "minecraft:abandoned_camp",
-              "destination": "minecraft:on_abandoned_camp_swamp",
-              "function": "minecraft:exploration_map"
-            },
-            {
               "function": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.swamp_camp_map"
@@ -659,13 +642,16 @@
               "target": "item_name"
             },
             {
-              "function": "minecraft:set_custom_model_data",
-              "value": 2633001
+              "decoration": "minecraft:abandoned_camp",
+              "destination": "minecraft:on_abandoned_camp_swamp",
+              "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:filtered",
               "item_filter": {
-                "items": "minecraft:map"
+                "components": {
+                  "minecraft:map_decorations": {}
+                }
               },
               "modifier": {
                 "function": "minecraft:set_count",
@@ -673,7 +659,7 @@
               }
             }
           ],
-          "name": "minecraft:map"
+          "name": "minecraft:abandoned_camp_map"
         },
         {
           "type": "minecraft:item",
@@ -690,11 +676,6 @@
           ],
           "functions": [
             {
-              "decoration": "minecraft:abandoned_camp",
-              "destination": "minecraft:on_abandoned_camp_windswept",
-              "function": "minecraft:exploration_map"
-            },
-            {
               "function": "minecraft:set_name",
               "name": {
                 "translate": "filled_map.windswept_forest_camp_map"
@@ -702,13 +683,16 @@
               "target": "item_name"
             },
             {
-              "function": "minecraft:set_custom_model_data",
-              "value": 2633001
+              "decoration": "minecraft:abandoned_camp",
+              "destination": "minecraft:on_abandoned_camp_windswept",
+              "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:filtered",
               "item_filter": {
-                "items": "minecraft:map"
+                "components": {
+                  "minecraft:map_decorations": {}
+                }
               },
               "modifier": {
                 "function": "minecraft:set_count",
@@ -716,7 +700,7 @@
               }
             }
           ],
-          "name": "minecraft:map"
+          "name": "minecraft:abandoned_camp_map"
         }
       ],
       "rolls": 1.0

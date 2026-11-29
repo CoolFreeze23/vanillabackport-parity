@@ -1,5 +1,6 @@
 package com.coolfreeze23.vbparity.misc.client;
 
+import com.coolfreeze23.vbparity.rng.NativeMth;
 import com.blackgear.vanillabackport.common.api.modules.bundle_ui.BundleFeatures;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -84,14 +85,14 @@ public final class MiscClientModEvents {
                 // applyItemArmTransform
                 poseStack.translate(invert * 0.56F, -0.52F + equipProcess * -0.6F, -0.72F);
                 // swingArm
-                float x = -0.4F * Mth.sin(Mth.sqrt(swingProcess) * (float) Math.PI);
-                float y = 0.2F * Mth.sin(Mth.sqrt(swingProcess) * (float) (Math.PI * 2));
-                float z = -0.2F * Mth.sin(swingProcess * (float) Math.PI);
+                float x = -0.4F * NativeMth.sin(Mth.sqrt(swingProcess) * (float) Math.PI);
+                float y = 0.2F * NativeMth.sin(Mth.sqrt(swingProcess) * (float) (Math.PI * 2));
+                float z = -0.2F * NativeMth.sin(swingProcess * (float) Math.PI);
                 poseStack.translate(invert * x, y, z);
                 // applyItemArmAttackTransform
-                float f = Mth.sin(swingProcess * swingProcess * (float) Math.PI);
+                float f = NativeMth.sin(swingProcess * swingProcess * (float) Math.PI);
                 poseStack.mulPose(Axis.YP.rotationDegrees(invert * (45.0F + f * -20.0F)));
-                float f1 = Mth.sin(Mth.sqrt(swingProcess) * (float) Math.PI);
+                float f1 = NativeMth.sin(Mth.sqrt(swingProcess) * (float) Math.PI);
                 poseStack.mulPose(Axis.ZP.rotationDegrees(invert * f1 * -20.0F));
                 poseStack.mulPose(Axis.XP.rotationDegrees(f1 * -80.0F));
                 poseStack.mulPose(Axis.YP.rotationDegrees(invert * -45.0F));

@@ -5,12 +5,18 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BlockAttachedEntityAccessor",
+    "CartographyMapSlotMixin",
+    "CartographyTableMenuMixin",
     "CushionMixin",
+    "ExplorationMapFunctionMixin",
     "FeatureManagerMixin",
     "FlowingFluidMixin",
     "ItemEntityMixin",
+    "ItemFrameMapMixin",
+    "ItemStackMapMigrationMixin",
     "LevelMixin",
     "LivingEntityMixin",
+    "MapCloningRecipeMixin",
     "ModSurfaceRuleDataMixin",
     "PoplarSaplingBonemealMixin",
     "PoplarTrunkPlacerMixin",
@@ -23,6 +29,7 @@
     "WildernessBoundFeatureManagerMixin"
   ],
   "client": [
+    "client.CartographyTableScreenMixin",
     "client.CushionRendererMixin",
     "client.LevelRendererMixin",
     "client.StrawBedItemRendererMixin"

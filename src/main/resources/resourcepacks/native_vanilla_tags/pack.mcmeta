@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "VanillaBackport Parity: native vanilla block tags",
+    "pack_format": 48
+  }
+}

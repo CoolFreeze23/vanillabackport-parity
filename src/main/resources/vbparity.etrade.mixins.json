@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.etrade.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AgeableMobAgeLockMixin",
+    "AnimalAgeLockMixin",
+    "AnimalUsePlayerItemMixin",
+    "AxolotlAgeLockMixin",
+    "BeeOccupantAgeLockMixin",
+    "CamelAgeLockMixin",
+    "CamelGoldenDandelionMixin",
+    "ComposterRollMixin",
+    "HorseAgeLockMixin",
+    "HorseGoldenDandelionMixin",
+    "PandaAgeLockMixin",
+    "SheepAgeLockMixin",
+    "SulfurCubeAgeLockMixin",
+    "TadpoleAgeLockMixin",
+    "TraderLlamaAgeLockMixin",
+    "VbTradeIntegrationsMixin",
+    "WanderingTraderMixin",
+    "WolfFoodMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

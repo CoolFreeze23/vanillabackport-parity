@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "minecraft:golden_spear",
-    "minecraft:golden_nautilus_armor"
+    "minecraft:golden_nautilus_armor",
+    {
+      "id": "minecraft:golden_dandelion",
+      "required": false
+    }
   ]
 }

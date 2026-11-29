@@ -206,7 +206,12 @@ public class MayhemSpawnTests {
             boolean spear = zombie.getMainHandItem().is(ModItems.IRON_SPEAR.get());
             if (reason == MobSpawnType.CONVERSION) {
                 check(!spear, "a converted zombie villager got an iron spear");
-                check(random.intBounds.contains(3) && !random.intBounds.contains(6), "conversion weapon roll bounds " + random.intBounds);
+                if (com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_ZOMBIE_VILLAGER_CONVERSION.get()) {
+                    // SPAWN-13 (native conversion): no equipment roll at all.
+                    check(!random.intBounds.contains(3) && !random.intBounds.contains(6), "conversion rolled a weapon: bounds " + random.intBounds);
+                } else {
+                    check(random.intBounds.contains(3) && !random.intBounds.contains(6), "conversion weapon roll bounds " + random.intBounds);
+                }
             } else {
                 check(spear, "test setup: a natural zombie villager with roll 1 has no spear (" + zombie.getMainHandItem() + ")");
             }

@@ -10,7 +10,7 @@ cushion, abandoned camps) isn't in 26.2, so it is compared with **26.3-pre-1** i
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/status-dark.svg">
-  <img alt="Findings per area and what happened to them: 380 of 398 fixed" src="docs/charts/status-light.svg">
+  <img alt="Findings per area and what happened to them: 393 of 398 fixed" src="docs/charts/status-light.svg">
 </picture>
 
 ## Requirements
@@ -40,11 +40,11 @@ That produced **398 findings**:
 
 | | |
 |---|---|
-| Fixed | 380 |
-| Partly fixed | 4 |
-| Not possible on the 1.21.1 engine | 8 |
-| Not fixed | 1 |
+| Fixed | 393 |
 | The finding turned out to be wrong | 5 |
+
+Nothing is left as partial or "not possible on 1.21.1": where matching native meant porting a newer vanilla system
+(the wandering trader's offers, gamerules, mob caps, map items), it was ported.
 
 ### How far off VanillaBackport was
 
@@ -116,34 +116,49 @@ in [`docs/audit/`](docs/audit).
 
 ## Testing
 
-- **302 GameTests**, all passing on a dedicated server with VanillaBackport 1.2.2 and this add-on. Each group of tests
+- **365 GameTests**, all passing on a dedicated server with VanillaBackport 1.2.2 and this add-on. Each group of tests
   was also run with its fixes switched off, and every test of a fix fails there. So the tests catch VanillaBackport's
   old behaviour, not just the new one; only a few deliberate control tests pass either way.
 - **A client check** applies every mixin, client ones included, then loads a world with every backported mob (adult and
   baby) and block. It finishes without errors. Every mixin is `required`, so a target that no longer matches stops the
   game at startup instead of failing silently.
 
-## Known differences from native
+## Config: `vbparity-common.toml`
 
-These can't be matched on the 1.21.1 engine without changing vanilla behaviour for everything else:
+Some of these fixes change vanilla content too, because native Minecraft changed it in the same update. Each of those
+has a switch in `config/vbparity-common.toml`, all **on** by default (exactly like the current game). Turn one off to
+keep 1.21.1's vanilla behaviour for that part:
 
-- **Wandering trader:** 1.21.1 offers 6 trades from fixed pools; 26.2 offers 9 from per-world random sequences.
-- **Wolves:** wolves don't eat fish or rabbit stew, a vanilla change from 26.x.
-- **Mob spawning:**
-  - 1.21.1 re-checks the global mob cap at each chunk.
-  - Animals still appear in new chunks when `doMobSpawning` is off.
-  - Villagers that turn into zombie villagers can still arrive wearing armour.
-- **No `tntExplodes` gamerule:** adding one would change vanilla TNT too.
-- **Lunge enchantment:** its grace time after the dash only reaches players.
-- **Huge mushrooms** can overwrite resin clumps.
-- **Composting:** Wilderness Bound items roll their composter chance a different way, with the same odds.
-- **Dispenser shears** on a leashed sulfur cube cut the lead first.
-- **Witch-hut cats:** native's random-colour witch-hut cats come from a vanilla bug that NeoForge fixes. NeoForge's fix
-  is kept.
-- **Camp and secret maps** use the native names and icons, but they are filled maps, not separate map items.
-- **Copper golem statues** send one extra comparator update when their pose changes. No build can detect it.
+| Switch | What it does |
+|---|---|
+| `native_wandering_trader` | Native offers: 2 buying, 2 uncommon and 5 common trades, from per-world random sequences |
+| `native_wolf_food` | Wolves also eat fish and rabbit stew |
+| `golden_dandelion` | The golden dandelion and its baby age lock |
+| `native_composter_roll` | Native composter roll |
+| `native_mob_cap` | The global mob cap is checked once per tick |
+| `native_chunk_generation_spawns` | No animals spawn with new chunks while `doMobSpawning` is off |
+| `native_zombie_villager_conversion` | A converted zombie villager gets no new equipment roll |
+| `native_mob_conversions` | Every mob conversion carries over what the current game carries over |
+| `native_spawn_details` | Reinforcement kind, leader health, trial spawner placement, world-spawn distance rule |
+| `native_gamerules` | The `spawn_monsters` and `tnt_explodes` gamerules |
+| `native_gamerule_ids` | `/gamerule` accepts the current game's snake_case ids |
+| `native_witch_hut_cats` | Witch-hut cats get a random colour, as in the current game |
+| `native_huge_mushrooms` | Huge mushrooms only replace what the current game lets them |
+| `native_trees_replace_flowers` | Growing trees replace small flowers |
+| `native_sapling_bonemeal` | No bone meal on saplings whose tree would start above the build limit |
+| `native_block_bounce` | The current game's slime and bed bounce for every entity |
+| `native_dispenser_leash_shears` | Dispenser shears cut a mob's leash before shearing it |
+| `native_lunge_grace` | The lunge dash's fall-damage grace applies to every mob |
+| `native_vanilla_tags` | The current game's vanilla tags (including the `#dirt` split), with 1.21.1 code that read them redirected to the right tags |
+| `native_item_components` | Native item component changes (sword tool rules, armour enchantability) |
+| `native_hopper_defaults` | Native hopper cooldown default |
+| `native_frog_sensor_delay` | Frog and tadpole sensor start delays from the mob's own random |
+| `native_wolf_armor_shearing` | Wolf armour shearing as in the current game |
+| `native_fall_subtitles` | The current game's fall subtitles for vanilla blocks |
+| `native_baby_zombie_arms` | Baby zombies holding an item keep their arms down |
 
-Some visual details (sounds, particles, rendering offsets) are only checked against the code, not compared on screen.
+Some visual details (sounds, particles, rendering offsets) are checked against the code and in a client smoke test,
+not compared pixel by pixel on screen.
 
 ## Notes for packs and worlds
 

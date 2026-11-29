@@ -1,5 +1,6 @@
 package com.coolfreeze23.vbparity.mayhem.mixin.client;
 
+import com.coolfreeze23.vbparity.rng.NativeMth;
 import com.blackgear.vanillabackport.common.api.extensions.entity.arms.ArmPoses;
 import com.blackgear.vanillabackport.common.level.components.SwingAnimation;
 import com.blackgear.vanillabackport.common.level.components.SwingAnimationType;
@@ -61,15 +62,15 @@ public abstract class HumanoidModelStabMixin<T extends LivingEntity> extends Age
 
         HumanoidArm attackArm = hand == InteractionHand.MAIN_HAND ? entity.getMainArm() : entity.getMainArm().getOpposite();
         float attackTime = this.attackTime;
-        this.body.yRot = Mth.sin(Mth.sqrt(attackTime) * (float) (Math.PI * 2)) * 0.2F;
+        this.body.yRot = NativeMth.sin(Mth.sqrt(attackTime) * (float) (Math.PI * 2)) * 0.2F;
         if (attackArm == HumanoidArm.LEFT) {
             this.body.yRot *= -1.0F;
         }
 
-        this.rightArm.z = Mth.sin(this.body.yRot) * 5.0F;
-        this.rightArm.x = -Mth.cos(this.body.yRot) * 5.0F;
-        this.leftArm.z = -Mth.sin(this.body.yRot) * 5.0F;
-        this.leftArm.x = Mth.cos(this.body.yRot) * 5.0F;
+        this.rightArm.z = NativeMth.sin(this.body.yRot) * 5.0F;
+        this.rightArm.x = -NativeMth.cos(this.body.yRot) * 5.0F;
+        this.leftArm.z = -NativeMth.sin(this.body.yRot) * 5.0F;
+        this.leftArm.x = NativeMth.cos(this.body.yRot) * 5.0F;
         this.rightArm.yRot = this.rightArm.yRot + this.body.yRot;
         this.leftArm.yRot = this.leftArm.yRot + this.body.yRot;
         this.leftArm.xRot = this.leftArm.xRot + this.body.yRot;

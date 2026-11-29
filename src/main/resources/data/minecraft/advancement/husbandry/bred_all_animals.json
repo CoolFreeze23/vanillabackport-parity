@@ -385,7 +385,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "minecraft:nautilus"
+              "type": "minecraft:nautilus"
             }
           }
         ]

@@ -1,5 +1,6 @@
 package com.coolfreeze23.vbparity.variants.client.model;
 
+import com.coolfreeze23.vbparity.rng.NativeMth;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.CatModel;
@@ -108,20 +109,20 @@ public class BabyCatModel extends CatModel<Cat> {
             float speed = limbSwingAmount;
             float pos = limbSwing;
             if (this.sprinting) {
-                this.leftHindLeg.xRot = Mth.cos(pos * 0.6662F) * speed;
-                this.rightHindLeg.xRot = Mth.cos(pos * 0.6662F + 0.3F) * speed;
-                this.leftFrontLeg.xRot = Mth.cos(pos * 0.6662F + (float) Math.PI + 0.3F) * speed;
-                this.rightFrontLeg.xRot = Mth.cos(pos * 0.6662F + (float) Math.PI) * speed;
-                this.tail2.xRot = 1.7278761F + (float) (Math.PI / 10) * Mth.cos(pos) * speed;
+                this.leftHindLeg.xRot = NativeMth.cos(pos * 0.6662F) * speed;
+                this.rightHindLeg.xRot = NativeMth.cos(pos * 0.6662F + 0.3F) * speed;
+                this.leftFrontLeg.xRot = NativeMth.cos(pos * 0.6662F + (float) Math.PI + 0.3F) * speed;
+                this.rightFrontLeg.xRot = NativeMth.cos(pos * 0.6662F + (float) Math.PI) * speed;
+                this.tail2.xRot = 1.7278761F + (float) (Math.PI / 10) * NativeMth.cos(pos) * speed;
             } else {
-                this.leftHindLeg.xRot = Mth.cos(pos * 0.6662F) * speed;
-                this.rightHindLeg.xRot = Mth.cos(pos * 0.6662F + (float) Math.PI) * speed;
-                this.leftFrontLeg.xRot = Mth.cos(pos * 0.6662F + (float) Math.PI) * speed;
-                this.rightFrontLeg.xRot = Mth.cos(pos * 0.6662F) * speed;
+                this.leftHindLeg.xRot = NativeMth.cos(pos * 0.6662F) * speed;
+                this.rightHindLeg.xRot = NativeMth.cos(pos * 0.6662F + (float) Math.PI) * speed;
+                this.leftFrontLeg.xRot = NativeMth.cos(pos * 0.6662F + (float) Math.PI) * speed;
+                this.rightFrontLeg.xRot = NativeMth.cos(pos * 0.6662F) * speed;
                 if (!this.crouching) {
-                    this.tail2.xRot = 1.7278761F + (float) (Math.PI / 4) * Mth.cos(pos) * speed;
+                    this.tail2.xRot = 1.7278761F + (float) (Math.PI / 4) * NativeMth.cos(pos) * speed;
                 } else {
-                    this.tail2.xRot = 1.7278761F + 0.47123894F * Mth.cos(pos) * speed;
+                    this.tail2.xRot = 1.7278761F + 0.47123894F * NativeMth.cos(pos) * speed;
                 }
             }
         } else {

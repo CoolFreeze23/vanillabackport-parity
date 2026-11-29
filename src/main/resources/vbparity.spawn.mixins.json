@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.spawn.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CatSpawnerNativeMixin",
+    "ChunkGenerationSpawnsMixin",
+    "ConversionAgeableAccessor",
+    "ConversionEntityAccessor",
+    "ConversionLivingAccessor",
+    "ConversionMobAccessor",
+    "CreakingHeartSpawnMonstersMixin",
+    "GameRulesAccessor",
+    "GameRulesRegisterMixin",
+    "MobConvertToMixin",
+    "MobTrialSpawnerRuleMixin",
+    "MushroomCowConversionMixin",
+    "NetherPortalRuleMixin",
+    "PigConversionMixin",
+    "ServerChunkCacheMixin",
+    "SlimeSplitConversionMixin",
+    "SpawnPointDistanceMixin",
+    "SpawnStateMixin",
+    "TadpoleConversionMixin",
+    "ThrownEnderpearlRuleMixin",
+    "VillagerWitchConversionMixin",
+    "ZombieReinforcementRuleMixin",
+    "ZombieSpawnDetailsMixin",
+    "ZombieTypeConversionMixin",
+    "ZombieVillagerConversionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -512,7 +512,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "minecraft:camel_husk"
+              "type": "minecraft:camel_husk"
             }
           }
         ]
@@ -526,7 +526,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "minecraft:creaking"
+              "type": "minecraft:creaking"
             }
           }
         ]
@@ -540,7 +540,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "minecraft:parched"
+              "type": "minecraft:parched"
             }
           }
         ]
@@ -554,7 +554,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "minecraft:zombie_horse"
+              "type": "minecraft:zombie_horse"
             }
           }
         ]
@@ -568,7 +568,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "minecraft:zombie_nautilus"
+              "type": "minecraft:zombie_nautilus"
             }
           }
         ]
