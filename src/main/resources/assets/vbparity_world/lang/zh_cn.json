@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%1$s被%2$s一锤毙命",
+  "death.attack.mace_smash.item": "%1$s被%2$s用%3$s一锤毙命",
+  "advancements.adventure.use_lodestone.title": "天涯共此石",
+  "advancements.adventure.use_lodestone.description": "对着磁石使用指南针"
+}

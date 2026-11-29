@@ -1,0 +1,49 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.hostile.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BannerBlockEntityLoadMixin",
+    "BreezeAiMixin",
+    "BreezeAnimationStateMixin",
+    "BreezeFiringPositionMixin",
+    "BreezeLongJumpMixin",
+    "BreezeShootMixin",
+    "CreeperHeadsMixin",
+    "DimensionTypeCodecMixin",
+    "DragonKnockbackMixin",
+    "EndDragonFightMixin",
+    "EndPodiumDropsMixin",
+    "EnderDragonMixin",
+    "EnderManDisguiseMixin",
+    "EndermiteSpawnRuleMixin",
+    "EntityKilledEntityMixin",
+    "FireballRenderMixin",
+    "FlyingMobTravelMixin",
+    "GhastMoveControlMixin",
+    "HurtingProjectileTickMixin",
+    "ItemStackOminousBannerMixin",
+    "LevelLightMixin",
+    "LivingEntityDieMixin",
+    "PatrolSpawnerMixin",
+    "PhantomSpawnerMixin",
+    "RavagerRoarMixin",
+    "ServerLevelDragonFightMixin",
+    "ShulkerBulletTickMixin",
+    "ShulkerMixin",
+    "SilverfishSpawnRuleMixin",
+    "SlimeMixin",
+    "SwellGoalMixin",
+    "VexOwnerMixin",
+    "WallClimberArrivalMixin",
+    "WitchThrowMixin",
+    "WitherSkullSpawnMixin"
+  ],
+  "client": [
+    "client.BreezeModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

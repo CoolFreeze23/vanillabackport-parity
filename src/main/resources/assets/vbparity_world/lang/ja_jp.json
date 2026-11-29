@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%1$sは%2$sに叩き潰された",
+  "death.attack.mace_smash.item": "%1$sは%2$sの%3$sで叩き潰された",
+  "advancements.adventure.use_lodestone.title": "この道をずっとゆけば",
+  "advancements.adventure.use_lodestone.description": "コンパスの指し示す先をロードストーンに固定する"
+}

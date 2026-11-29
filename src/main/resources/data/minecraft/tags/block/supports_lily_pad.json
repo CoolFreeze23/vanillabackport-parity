@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:ice",
+      "required": false
+    },
+    {
+      "id": "minecraft:frosted_ice",
+      "required": false
+    }
+  ]
+}

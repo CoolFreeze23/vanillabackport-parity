@@ -21,13 +21,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * leave alone) and for temperate cows (which it does not swap).
  */
 @Mixin(LivingEntityRenderer.class)
-public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> {
+public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> implements BabyRendering.KitHolder {
     @Shadow
     protected M model;
     @Unique
     private BabyRendering.Kit vbp$kit;
     @Unique
     private M vbp$swappedOut;
+
+    @Override
+    public BabyRendering.Kit vbp$kit() {
+        return this.vbp$kit;
+    }
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void vbp$createKit(EntityRendererProvider.Context context, M model, float shadowRadius, CallbackInfo ci) {

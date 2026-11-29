@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.vengine.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BakedRenderShapeMixin"
+  ],
+  "client": [
+    "client.BedRendererBakedMixin",
+    "client.BlockElementAngleMixin",
+    "client.SignRendererBakedMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

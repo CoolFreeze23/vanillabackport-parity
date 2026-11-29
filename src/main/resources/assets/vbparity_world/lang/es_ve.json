@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%1$s fue aplastado/a por %2$s",
+  "death.attack.mace_smash.item": "%1$s fue aplastado por %2$s usando su %3$s",
+  "advancements.adventure.use_lodestone.title": "Magnetismo, llévame a mi ranchito",
+  "advancements.adventure.use_lodestone.description": "Usa una brújula en un bloque de magnetita"
+}

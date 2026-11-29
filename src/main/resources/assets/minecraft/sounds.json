@@ -1032,5 +1032,167 @@
       "item/golden_dandelion/unuse"
     ],
     "subtitle": "subtitles.item.golden_dandelion.unuse"
+  },
+  "block.spawner.break": {
+    "sounds": [
+      "block/spawner/break1",
+      "block/spawner/break2",
+      "block/spawner/break3",
+      "block/spawner/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.spawner.step": {
+    "sounds": [
+      "block/spawner/step1",
+      "block/spawner/step2",
+      "block/spawner/step3",
+      "block/spawner/step4",
+      "block/spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.spawner.place": {
+    "sounds": [
+      "block/spawner/break1",
+      "block/spawner/break2",
+      "block/spawner/break3",
+      "block/spawner/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.spawner.hit": {
+    "sounds": [
+      "block/spawner/step1",
+      "block/spawner/step2",
+      "block/spawner/step3",
+      "block/spawner/step4",
+      "block/spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.spawner.fall": {
+    "sounds": [
+      "block/spawner/step1",
+      "block/spawner/step2",
+      "block/spawner/step3",
+      "block/spawner/step4",
+      "block/spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.creaking_heart.idle": {
+    "replace": true,
+    "sounds": [
+      "block/creaking_heart/idle/creaking_heart_idle1",
+      "block/creaking_heart/idle/creaking_heart_idle2",
+      "block/creaking_heart/idle/creaking_heart_idle3",
+      "block/creaking_heart/idle/creaking_heart_idle4"
+    ],
+    "subtitle": "subtitles.ambient.sound"
+  },
+  "block.pale_hanging_moss.idle": {
+    "replace": true,
+    "sounds": [
+      "block/pale_hanging_moss/pale_hanging_moss1",
+      "block/pale_hanging_moss/pale_hanging_moss2",
+      "block/pale_hanging_moss/pale_hanging_moss3",
+      "block/pale_hanging_moss/pale_hanging_moss4",
+      "block/pale_hanging_moss/pale_hanging_moss5",
+      "block/pale_hanging_moss/pale_hanging_moss6",
+      "block/pale_hanging_moss/pale_hanging_moss7",
+      "block/pale_hanging_moss/pale_hanging_moss8",
+      "block/pale_hanging_moss/pale_hanging_moss9",
+      "block/pale_hanging_moss/pale_hanging_moss10",
+      "block/pale_hanging_moss/pale_hanging_moss11",
+      "block/pale_hanging_moss/pale_hanging_moss12",
+      "block/pale_hanging_moss/pale_hanging_moss13",
+      "block/pale_hanging_moss/pale_hanging_moss14",
+      "block/pale_hanging_moss/pale_hanging_moss15"
+    ],
+    "subtitle": "subtitles.ambient.sound"
+  },
+  "ui.hud.bubble_pop": {
+    "sounds": [
+      "ui/hud/hud_bubble"
+    ],
+    "subtitle": "subtitles.ui.hud.bubble_pop"
+  },
+  "block.iron.break": {
+    "sounds": [
+      "block/iron/break1",
+      "block/iron/break2",
+      "block/iron/break3",
+      "block/iron/break4",
+      "block/iron/break5",
+      "block/iron/break6",
+      "block/iron/break7",
+      "block/iron/break8"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.iron.fall": {
+    "sounds": [
+      "block/iron/step1",
+      "block/iron/step2",
+      "block/iron/step3",
+      "block/iron/step4"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.iron.hit": {
+    "sounds": [
+      "block/iron/step1",
+      "block/iron/step2",
+      "block/iron/step3",
+      "block/iron/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.iron.place": {
+    "sounds": [
+      "block/iron/break1",
+      "block/iron/break2",
+      "block/iron/break3",
+      "block/iron/break4",
+      "block/iron/break5",
+      "block/iron/break6",
+      "block/iron/break7",
+      "block/iron/break8"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.iron.step": {
+    "sounds": [
+      "block/iron/step1",
+      "block/iron/step2",
+      "block/iron/step3",
+      "block/iron/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.note_block.trumpet": {
+    "sounds": [
+      "note/trumpet"
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "block.note_block.trumpet_exposed": {
+    "sounds": [
+      "note/trumpet_exposed"
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "block.note_block.trumpet_oxidized": {
+    "sounds": [
+      "note/trumpet_oxidized"
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "block.note_block.trumpet_weathered": {
+    "sounds": [
+      "note/trumpet_weathered"
+    ],
+    "subtitle": "subtitles.block.note_block.note"
   }
 }

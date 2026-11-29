@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.systems.time.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockInputAccessor",
+    "BorderSettingsInvoker",
+    "BorderSettingsMixin",
+    "CloneCommandsMixin",
+    "EndClockMixin",
+    "FillCommandMixin",
+    "LevelChunkPlacementMixin",
+    "LevelOutputSignalMixin",
+    "MovingBorderExtentMixin",
+    "PlaceCommandMixin",
+    "PlayerListTimeMixin",
+    "ServerLevelNeighbourMixin",
+    "ServerLevelTimeMixin",
+    "SetBlockCommandMixin",
+    "TimeCommandMixin",
+    "TimeSyncMixin",
+    "VillageSiegeMixin",
+    "WorldBorderCommandMixin",
+    "WorldBorderMixin"
+  ],
+  "client": [
+    "client.ClientLevelBorderMixin",
+    "client.GuiBorderVignetteMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

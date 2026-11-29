@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%2$s je razbio/la %1$s",
+  "death.attack.mace_smash.item": "%2$s je razbio/la %1$s koristeći %3$s",
+  "advancements.adventure.use_lodestone.title": "Vodi me doma",
+  "advancements.adventure.use_lodestone.description": "Upotrijebi kompas na magnetitu"
+}

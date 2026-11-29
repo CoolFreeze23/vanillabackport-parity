@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "c:rods/wooden"
+    },
+    "X": [
+      {
+        "tag": "minecraft:iron_tool_materials"
+      },
+      {
+        "tag": "c:ingots/iron"
+      }
+    ]
+  },
+  "pattern": [
+    "XX",
+    " #",
+    " #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:iron_hoe"
+  }
+}

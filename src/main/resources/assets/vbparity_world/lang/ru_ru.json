@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%1$s был сокрушён %2$s",
+  "death.attack.mace_smash.item": "%1$s был сокрушён %2$s с помощью %3$s",
+  "advancements.adventure.use_lodestone.title": "Путеводный камень",
+  "advancements.adventure.use_lodestone.description": "Используйте компас на магнетите"
+}

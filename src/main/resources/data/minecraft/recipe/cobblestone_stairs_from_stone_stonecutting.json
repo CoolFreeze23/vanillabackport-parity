@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:stone"
+  },
+  "result": {
+    "id": "minecraft:cobblestone_stairs",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "vbparity:world_config",
+      "switch": "native_stonecutting"
+    }
+  ]
+}

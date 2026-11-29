@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.village.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractVillagerMixin",
+    "EntityTypeVariantMixin",
+    "EventHooksLootMixin",
+    "GiveGiftToHeroMixin",
+    "GolemRandomStrollInVillageGoalMixin",
+    "GossipContainerAccessor",
+    "GoToWantedItemMixin",
+    "MerchantMenuMixin",
+    "MobInvoker",
+    "ObtainRaidLeaderBannerGoalMixin",
+    "RaiderAccessor",
+    "RaiderMixin",
+    "RaidMixin",
+    "ReloadableServerRegistriesMixin",
+    "SpawnEggOffspringVariantMixin",
+    "TraderLlamaMixin",
+    "TradeWithVillagerMixin",
+    "ValidateNearbyPoiMixin",
+    "VillagerGoalPackagesMixin",
+    "VillagerMixin",
+    "WanderingTraderSpawnerMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

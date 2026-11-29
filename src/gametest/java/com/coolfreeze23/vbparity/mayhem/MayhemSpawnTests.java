@@ -157,7 +157,16 @@ public class MayhemSpawnTests {
         }
         check(husk.requiresCustomPersistence(), "a leashed camel husk can despawn");
         check(horse.requiresCustomPersistence(), "a leashed zombie horse can despawn");
-        check(!pig.requiresCustomPersistence(), "the pig changed (native 1.21.1 vanilla left alone)");
+        // HOS-S02: natively every leashed mob is persistent; with native_leash_persistence off the pig keeps 1.21.1.
+        check(pig.requiresCustomPersistence(), "a leashed pig can despawn (native_leash_persistence)");
+        boolean previous = com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_LEASH_PERSISTENCE.get();
+        com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_LEASH_PERSISTENCE.set(false);
+        try {
+            check(!pig.requiresCustomPersistence(), "switch off: the pig keeps 1.21.1 despawning");
+            check(husk.requiresCustomPersistence() && horse.requiresCustomPersistence(), "switch off: VB mounts stay persistent (SPAWN-09)");
+        } finally {
+            com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_LEASH_PERSISTENCE.set(previous);
+        }
         helper.succeed();
     }
 

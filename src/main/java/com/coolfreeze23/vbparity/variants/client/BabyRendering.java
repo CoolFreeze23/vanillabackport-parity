@@ -172,6 +172,23 @@ public final class BabyRendering {
     public abstract static class Kit {
         @Nullable
         public abstract EntityModel<?> select(LivingEntity entity, EntityModel<?> current, float partialTick);
+
+        /** The native texture to use with the model chosen by {@link #select}, or null to keep the renderer's. */
+        @Nullable
+        public ResourceLocation texture(LivingEntity entity) {
+            return null;
+        }
+
+        /** Whether the renderer's own scale() must be skipped for this entity (native baby models are already baby-sized). */
+        public boolean skipScale(LivingEntity entity) {
+            return false;
+        }
+    }
+
+    /** Gives access to the renderer's kit (implemented by LivingEntityRendererMixin). */
+    public interface KitHolder {
+        @Nullable
+        Kit vbp$kit();
     }
 
     @Nullable
@@ -239,7 +256,7 @@ public final class BabyRendering {
                 }
             };
         }
-        return null;
+        return com.coolfreeze23.vbparity.vbabies.NativeBabies.create(renderer, context, vanillaModel);
     }
 
     private static Kit simple(EntityModel<?> baby) {

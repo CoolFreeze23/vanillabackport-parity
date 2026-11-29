@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%1$s 被 %2$s 錘爆了",
+  "death.attack.mace_smash.item": "%1$s 被 %2$s 用 %3$s 錘爆了",
+  "advancements.adventure.use_lodestone.title": "天涯共此石",
+  "advancements.adventure.use_lodestone.description": "對磁石使用羅盤"
+}

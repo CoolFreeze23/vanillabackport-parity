@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:shearing",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "type_specific": {
+                      "type": "minecraft:mooshroom",
+                      "variant": "red"
+                    }
+                  }
+                }
+              ],
+              "value": "minecraft:shearing/mooshroom/red"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "type_specific": {
+                      "type": "minecraft:mooshroom",
+                      "variant": "brown"
+                    }
+                  }
+                }
+              ],
+              "value": "minecraft:shearing/mooshroom/brown"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "minecraft:shearing/mooshroom"
+}

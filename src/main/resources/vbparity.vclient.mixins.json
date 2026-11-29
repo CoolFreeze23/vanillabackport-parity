@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.vclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractHorseSaddleVolumeMixin",
+    "BlockBehaviourSoundMixin",
+    "BlockStateInstrumentMixin",
+    "HorseArmorVolumeMixin",
+    "NoteBlockInstrumentAccessor",
+    "NoteBlockInstrumentMixin",
+    "SaddleVolumeMixin"
+  ],
+  "client": [
+    "client.AbstractWidgetCursorMixin",
+    "client.ChatScreenCursorMixin",
+    "client.ContainerScreenAccessor",
+    "client.CreativeScreenCursorMixin",
+    "client.EditBoxCursorMixin",
+    "client.FogRendererNativeMixin",
+    "client.GameRendererCursorMixin",
+    "client.GuiBorderVignetteMixin",
+    "client.GuiBreathBarMixin",
+    "client.KeyboardHandlerInputMixin",
+    "client.LevelRendererBorderLerpMixin",
+    "client.LightTextureNativeMixin",
+    "client.MinecraftFramerateMixin",
+    "client.MouseHandlerInputMixin",
+    "client.ShaderInstanceFogMixin",
+    "client.WindowBorderlessMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

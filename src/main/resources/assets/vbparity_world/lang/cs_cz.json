@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "Hráč %1$s byl rozdrcen entitou %2$s",
+  "death.attack.mace_smash.item": "Hráč %1$s byl rozdrcen entitou %2$s pomocí %3$s",
+  "advancements.adventure.use_lodestone.title": "Kde domov můj?",
+  "advancements.adventure.use_lodestone.description": "Použij kompas na navigační kámen"
+}

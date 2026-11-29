@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%1$s ถูกทุบโดย %2$s",
+  "death.attack.mace_smash.item": "%1$s ถูกทุบโดย %2$s ด้วย %3$s",
+  "advancements.adventure.use_lodestone.title": "หินนำทางเอ๋ย ช่วยพาฉันกลับบ้านที",
+  "advancements.adventure.use_lodestone.description": "ใช้เข็มทิศคลิกที่หินนำทาง"
+}

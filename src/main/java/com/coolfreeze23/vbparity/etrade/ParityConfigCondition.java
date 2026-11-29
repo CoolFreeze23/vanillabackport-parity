@@ -10,10 +10,13 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 
 /** {@code vbparity:parity_config}: true while the named {@link ParityConfig} switch is on (read when data loads). */
 public record ParityConfigCondition(String key) implements ICondition {
-    private static final Map<String, BooleanSupplier> SWITCHES = Map.of(
-        "golden_dandelion", () -> ParityConfig.GOLDEN_DANDELION.get(),
-        "native_wandering_trader", () -> ParityConfig.NATIVE_WANDERING_TRADER.get(),
-        "native_wolf_food", () -> ParityConfig.NATIVE_WOLF_FOOD.get());
+    private static final Map<String, BooleanSupplier> SWITCHES = Map.ofEntries(
+        Map.entry("golden_dandelion", () -> ParityConfig.GOLDEN_DANDELION.get()),
+        Map.entry("native_wandering_trader", () -> ParityConfig.NATIVE_WANDERING_TRADER.get()),
+        Map.entry("native_wolf_food", () -> ParityConfig.NATIVE_WOLF_FOOD.get()),
+        Map.entry("native_sheep_loot", () -> ParityConfig.NATIVE_SHEEP_LOOT.get()),
+        Map.entry("native_shearing_loot", () -> ParityConfig.NATIVE_SHEARING_LOOT.get()),
+        Map.entry("native_mob_data", () -> ParityConfig.NATIVE_MOB_DATA.get()));
 
     public static final MapCodec<ParityConfigCondition> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.validate(k -> SWITCHES.containsKey(k)

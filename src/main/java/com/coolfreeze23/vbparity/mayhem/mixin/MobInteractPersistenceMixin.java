@@ -13,21 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Natively camel husks, zombie horses and (zombie) nautiluses become persistent on any player interaction: they
  * override Entity.interact with setPersistenceRequired() before anything else. VB only did it in mobInteract, which
- * leashing, name tags and spawn eggs never reach.
+ * leashing, name tags and spawn eggs never reach. (SPAWN-09, leashed mounts never despawning, is undead's
+ * MobUndeadMixin.vbp$leashedStays, the one requiresCustomPersistence hook.)
  */
 @Mixin(Mob.class)
 public abstract class MobInteractPersistenceMixin {
     @Inject(method = "interact", at = @At("HEAD"))
     private void vbp$persistOnInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         MayhemParity.persistOnInteract((Mob) (Object) this);
-    }
-
-    /** SPAWN-09: native Mob.requiresCustomPersistence is isPassenger() || isLeashed(); scoped to the VB mounts. */
-    @Inject(method = "requiresCustomPersistence", at = @At("RETURN"), cancellable = true)
-    private void vbp$leashedMountsStay(CallbackInfoReturnable<Boolean> cir) {
-        Mob self = (Mob) (Object) this;
-        if (!cir.getReturnValueZ() && self.isLeashed() && MayhemParity.isVbMount(self)) {
-            cir.setReturnValue(true);
-        }
     }
 }

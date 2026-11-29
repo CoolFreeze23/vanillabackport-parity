@@ -43,7 +43,14 @@ public final class DevCheck {
     static final String WORLD = "vbp_devcheck";
     static final List<String> MOBS = List.of(
         "creaking", "happy_ghast", "copper_golem", "parched", "camel_husk", "nautilus", "zombie_nautilus", "sulfur_cube",
-        "cow", "pig", "chicken", "wolf", "cat", "sheep", "zombie_horse", "frog", "zombie", "drowned", "husk", "skeleton");
+        "cow", "pig", "chicken", "wolf", "cat", "sheep", "zombie_horse", "frog", "zombie", "drowned", "husk", "skeleton",
+        "rabbit", "goat", "panda", "hoglin", "zoglin", "strider", "turtle", "polar_bear", "bee", "magma_cube",
+        "ocelot", "camel", "dolphin", "squid", "armadillo");
+    /** Client-slice blocks (native block models, retextures, iron sounds), on a second row. */
+    static final List<String> CLIENT_BLOCKS = List.of(
+        "torch", "soul_torch", "redstone_torch", "repeater", "comparator", "tripwire", "nether_bricks", "red_nether_bricks",
+        "purpur_pillar", "quartz_pillar", "potted_poppy", "dragon_egg", "iron_block", "iron_bars", "respawn_anchor", "frogspawn",
+        "small_dripleaf", "vault", "lectern", "spawner", "copper_block", "note_block", "red_bed", "oak_sign", "cherry_hanging_sign", "beehive");
     static final List<String> BLOCKS = List.of(
         "creaking_heart", "pale_moss_block", "open_eyeblossom", "pale_hanging_moss", "resin_clump", "copper_chest",
         "oak_shelf", "copper_golem_statue", "copper_lantern", "lightning_rod", "potent_sulfur", "leaf_litter",
@@ -70,6 +77,12 @@ public final class DevCheck {
         try {
             MixinEnvironment.getCurrentEnvironment().audit();
             LOG.info("MIXIN AUDIT OK");
+            try {
+                DevLayerDump.dumpClient(new java.io.File(Minecraft.getInstance().gameDirectory, "layers121.txt"));
+                LOG.info("LAYER DUMP OK");
+            } catch (Throwable t) {
+                LOG.error("LAYER DUMP FAILED", t);
+            }
         } catch (Throwable t) {
             LOG.error("MIXIN AUDIT FAILED", t);
         }
@@ -98,6 +111,9 @@ public final class DevCheck {
         worldTicks++;
         if (worldTicks == 60) {
             mc.getSingleplayerServer().execute(DevCheck::stage);
+        }
+        if (worldTicks == 156 || worldTicks == 216 || worldTicks == 276) {
+            mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().get(0).setAirSupply(110));
         }
         if (worldTicks == 160 || worldTicks == 220) {
             shot(mc);
@@ -166,6 +182,16 @@ public final class DevCheck {
             level.setBlock(origin.offset(-11 + bx, 0, 4), block.defaultBlockState(), 3);
             bx++;
         }
+        int cx = 0;
+        for (String id : CLIENT_BLOCKS) {
+            Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(id));
+            level.setBlock(origin.offset(-11 + cx, 0, 6), block.defaultBlockState(), 3);
+            cx++;
+        }
+        // CL-01: survival HUD with a partly spent breath bar (empty bubbles), still flying for the shots.
+        player.setGameMode(GameType.SURVIVAL);
+        player.getAbilities().mayfly = true;
+        player.setAirSupply(110);
         for (String id : ITEMS) {
             player.getInventory().add(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(id))));
         }

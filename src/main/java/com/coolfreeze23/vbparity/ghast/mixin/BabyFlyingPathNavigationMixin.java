@@ -1,5 +1,7 @@
 package com.coolfreeze23.vbparity.ghast.mixin;
 
+import com.coolfreeze23.vbparity.garden.mixin.PathFinderAccessor;
+import com.coolfreeze23.vbparity.garden.mixin.PathNavigationAccessor;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -44,7 +46,7 @@ public abstract class BabyFlyingPathNavigationMixin extends FlyingPathNavigation
     @Override
     protected Path createPath(Set<BlockPos> targets, int regionOffset, boolean offsetUpward, int accuracy, float followRange) {
         float maxPathLength = Math.max((float) this.mob.getAttributeValue(Attributes.FOLLOW_RANGE), VBP$REQUIRED_PATH_LENGTH);
-        ((PathFinderAccessor) ((PathNavigationAccessor) this).vbp$getPathFinder()).vbp$setMaxVisitedNodes(Mth.floor(maxPathLength * 16.0F));
+        ((PathFinderAccessor) ((PathNavigationAccessor) this).vbparity$garden$pathFinder()).vbparity$garden$setMaxVisitedNodes(Mth.floor(maxPathLength * 16.0F));
         return super.createPath(targets, regionOffset, offsetUpward, accuracy, followRange);
     }
 }

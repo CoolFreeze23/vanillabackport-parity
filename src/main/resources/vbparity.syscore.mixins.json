@@ -1,0 +1,49 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.systems.core.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BaseCommandBlockRuleMixin",
+    "BaseSpawnerRuleMixin",
+    "DedicatedServerPropertiesMixin",
+    "DistanceManagerAccessor",
+    "DistanceManagerCountdownMixin",
+    "EntityNetherPortalRuleMixin",
+    "EntityTypeDimensionsMixin",
+    "FireBlockSpreadMixin",
+    "GameRuleCommandMixin",
+    "GameRuleIntegerValueMixin",
+    "GameRuleTypeAccessor",
+    "GameRuleTypeDefaultMixin",
+    "GameRuleValueInvoker",
+    "GameRulesNativeMixin",
+    "GameRulesTypesAccessor",
+    "LavaFluidSpreadMixin",
+    "LightningBoltSpreadMixin",
+    "LivingEntityRabbitBabyMixin",
+    "MinecraftServerAccessor",
+    "MinecraftServerSystemsMixin",
+    "ServerChunkCacheClosingMixin",
+    "ServerGamePacketListenerSystemsMixin",
+    "ServerLevelEmptyTimeAccessor",
+    "ServerLevelSystemsMixin",
+    "ServerPlayerSystemsMixin",
+    "SpawnEggSpawnerRuleMixin",
+    "TemptGoalRangeMixin",
+    "TemptingSensorRangeMixin",
+    "ThrownEnderpearlDamageMixin",
+    "TicketAccessor",
+    "TrialSpawnerRuleMixin",
+    "VbTemptGoalRangeMixin"
+  ],
+  "client": [
+    "client.CameraDistanceMixin",
+    "client.ClientPacketListenerLoadedMixin",
+    "client.NameplateDistanceMixin",
+    "client.PlayerRendererBelowNameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

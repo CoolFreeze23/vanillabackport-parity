@@ -8,7 +8,6 @@
     "AbstractHorseRiderMixin",
     "AbstractMinecartSpeedMixin",
     "AbstractNautilusMixin",
-    "AgeableMobMixin",
     "ApplyEntityImpulseMixin",
     "AttackRangeMixin",
     "CamelHuskMixin",

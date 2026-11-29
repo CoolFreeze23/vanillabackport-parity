@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.systems.command.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AttributeMapAccessor",
+    "ExecuteStopwatchMixin",
+    "GameModeDefaultMixin",
+    "IdleTimeoutMessageMixin",
+    "LootMessagesMixin",
+    "PlayerListSpawnMixin",
+    "PublishMessagesMixin",
+    "ScheduleMacroMixin",
+    "ServerLevelSpawnMixin",
+    "ServerPlayerRespawnMixin",
+    "SetSpawnCommandInvoker",
+    "SetWorldSpawnCommandInvoker",
+    "SpawnProtectionMixin",
+    "SpectateMixin",
+    "TeamColorMixin"
+  ],
+  "client": [
+    "ScreenInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

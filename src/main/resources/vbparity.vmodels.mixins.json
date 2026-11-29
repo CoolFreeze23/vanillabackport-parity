@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.vmodels.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MobRabbitAnimationMixin",
+    "RabbitAnimationMixin"
+  ],
+  "client": [
+    "client.LavaSlimeModelMixin",
+    "client.RabbitRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

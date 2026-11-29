@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/beehive",
+  "overrides": [
+    { "predicate": { "vbparity:honey_level": 1 }, "model": "minecraft:block/beehive_honey" }
+  ]
+}

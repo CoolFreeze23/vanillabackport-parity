@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.animals.bee.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BeeAccess",
+    "BeeForagingMixin",
+    "BeeGoToHiveGoalMixin",
+    "BeeGrowCropGoalMixin",
+    "BeeKnownFlowerGoalMixin",
+    "BeePollinateGoalNativeMixin",
+    "BeeWanderGoalMixin",
+    "BeehiveBlockEntityMixin",
+    "BeehiveBlockMixin",
+    "BeehiveDecoratorMixin",
+    "FlyingDragMixin",
+    "FollowRangeLoadMixin",
+    "FollowRangeMobMixin",
+    "PathNavigationRequiredLengthMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

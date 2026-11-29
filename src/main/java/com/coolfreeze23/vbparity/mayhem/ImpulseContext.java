@@ -14,4 +14,7 @@ public interface ImpulseContext {
 
     @Nullable
     Vec3 vbparity$impulseImpactPos();
+
+    /** Native setIgnoreFallDamageFromCurrentImpulse(true, pos): grace time at least 40 ticks, impact position set. */
+    void vbparity$setIgnoreFallDamageFromCurrentImpulse(Vec3 impactPos);
 }

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:paper"
+    },
+    "X": {
+      "tag": "minecraft:metal_nuggets"
+    }
+  },
+  "pattern": [
+    " X",
+    "# "
+  ],
+  "result": {
+    "id": "minecraft:name_tag",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "vbparity:world_config",
+      "switch": "native_name_tag_recipe"
+    }
+  ]
+}

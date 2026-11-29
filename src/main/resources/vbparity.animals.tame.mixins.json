@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.animals.tame.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BeeAngerMixin",
+    "CollarDyeTagMixin",
+    "EnderManAngerMixin",
+    "FoxNativeMixin",
+    "FoxPounceGoalMixin",
+    "IronGolemAngerMixin",
+    "PandaGroundFoodMixin",
+    "ParrotImitationMixin",
+    "PetAllianceMixin",
+    "PlayerShoulderParrotMixin",
+    "PolarBearAngerMixin",
+    "PolarBearCubsMixin",
+    "SitWhenOrderedToGoalMixin",
+    "TamableAnimalNativeMixin",
+    "WolfAngerMixin",
+    "WolfArmorShearingMixin",
+    "ZombifiedPiglinAngerMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

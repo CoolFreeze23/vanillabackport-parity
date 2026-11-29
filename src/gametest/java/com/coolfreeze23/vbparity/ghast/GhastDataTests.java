@@ -5,7 +5,7 @@ import com.blackgear.platform.core.mixin.neoforge.access.LootTableAccessor;
 import com.blackgear.vanillabackport.common.level.blocks.DriedGhastBlock;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.entities.ModEntityTypes;
-import com.coolfreeze23.vbparity.ghast.mixin.LootItemAccessor;
+import com.coolfreeze23.vbparity.data.mixin.LootItemAccessor;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Optional;
@@ -143,7 +143,7 @@ public final class GhastDataTests {
         int ghast = -1;
         for (int i = 0; i < entries.size(); i++) {
             if (entries.get(i) instanceof LootItem item) {
-                Item it = ((LootItemAccessor) item).vbp$getItem().value();
+                Item it = ((LootItemAccessor) item).vbparity$data$getItem().value();
                 if (it == Items.ENDER_PEARL) {
                     pearl = i;
                 } else if (it == ModBlocks.DRIED_GHAST.get().asItem()) {

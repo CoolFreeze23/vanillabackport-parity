@@ -54,6 +54,12 @@ public abstract class LivingEntityImpulseMixin extends Entity implements Impulse
         return this.vbparity$impactPos;
     }
 
+    @Override
+    public void vbparity$setIgnoreFallDamageFromCurrentImpulse(Vec3 impactPos) {
+        this.vbparity$applyPostImpulseGraceTime(40);
+        this.vbparity$impactPos = impactPos;
+    }
+
     @Unique
     private boolean vbparity$nativeContext() {
         return !((Object) this instanceof Player) && ParityConfig.NATIVE_LUNGE_GRACE.get();

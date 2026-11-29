@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * AI-MNT-06 (VB side): VB burns zombie horses after the whole horse aiStep. The burn now runs inside Mob.aiStep
- * ({@link MobSunBurnMixin}), where native Mob.burnUndead runs, so VB's late roll is switched off without drawing.
+ * (undead MobNativeBurnMixin), where native Mob.burnUndead runs, so VB's late roll is switched off without drawing.
  * Applied after VB's mixin (priority) so its merged aiStep exists.
  */
 @Mixin(value = ZombieHorse.class, priority = 1500)

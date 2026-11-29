@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.animals.mount.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GoatAiNativeMixin",
+    "GoatNativeMixin",
+    "HorseArmorSoundMixin",
+    "HorseFallDamageMixin",
+    "LlamaFallDamageMixin",
+    "SkeletonHorseNativeMixin",
+    "StriderWarmthMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

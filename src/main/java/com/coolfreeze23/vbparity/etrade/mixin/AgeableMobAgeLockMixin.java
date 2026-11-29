@@ -79,6 +79,12 @@ public abstract class AgeableMobAgeLockMixin extends PathfinderMob implements Ag
     /** Native aiStep: {@code if (canAgeUp()) setAge(++age)}; a locked baby (or a skeleton/zombie horse foal) stays put. */
     @WrapWithCondition(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/AgeableMob;setAge(I)V", ordinal = 0))
     private boolean vbp$growOnlyWhenCanAgeUp(AgeableMob self, int age) {
+        // MAYHEM-25: a zombie horse foal never grows (VB content, whatever golden_dandelion says); the one canAgeUp hook.
+        // PAS-BE-16: a skeleton horse foal never grows natively either (native_skeleton_horse).
+        if (self instanceof net.minecraft.world.entity.animal.horse.ZombieHorse
+            || self instanceof net.minecraft.world.entity.animal.horse.SkeletonHorse && com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_SKELETON_HORSE.get()) {
+            return false;
+        }
         return !AgeLock.on() || AgeLock.canAgeUp(self);
     }
 

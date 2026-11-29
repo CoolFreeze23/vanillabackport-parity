@@ -2,8 +2,8 @@ package com.coolfreeze23.vbparity.ghast;
 
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.happy_ghast.HappyGhast;
 import com.blackgear.vanillabackport.core.util.WorldUtilities;
-import com.coolfreeze23.vbparity.ghast.mixin.PathFinderAccessor;
-import com.coolfreeze23.vbparity.ghast.mixin.PathNavigationAccessor;
+import com.coolfreeze23.vbparity.garden.mixin.PathFinderAccessor;
+import com.coolfreeze23.vbparity.garden.mixin.PathNavigationAccessor;
 import java.util.Optional;
 import com.blackgear.vanillabackport.common.registries.entities.ModSensorTypes;
 import java.lang.reflect.Method;
@@ -12,6 +12,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.behavior.AnimalPanic;
 import net.minecraft.world.entity.ai.sensing.Sensor;
+import com.coolfreeze23.vbparity.ai.mixin.BrainAccessor;
+import com.coolfreeze23.vbparity.ai.mixin.SensorAccessor;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
@@ -46,7 +48,7 @@ public final class GhastlingTests {
     public static void ghast_ghastlingPathLength(GameTestHelper helper) {
         HappyGhast baby = GhastTestUtil.ghast(helper, new Vec3(4.5, 2, 4.5), true);
         baby.setNoAi(true);
-        int nodes = ((PathFinderAccessor) ((PathNavigationAccessor) baby.getNavigation()).vbp$getPathFinder()).vbp$getMaxVisitedNodes();
+        int nodes = ((PathFinderAccessor) ((PathNavigationAccessor) baby.getNavigation()).vbparity$garden$pathFinder()).vbparity$garden$maxVisitedNodes();
         helper.assertTrue(nodes == 768, "Ghastling path finder visits 768 nodes, saw " + nodes);
         helper.succeed();
     }
@@ -97,17 +99,27 @@ public final class GhastlingTests {
     }
 
     /** GHAST-13 and GHAST-14: a ghastling 4.5 blocks from an adult follows it (from 3 blocks, not 5), toward its eyes. */
-    @GameTest(template = "ghast_big", batch = "ghast_ai_adult", timeoutTicks = 300, attempts = 3, requiredSuccesses = 1)
+    @GameTest(template = "ghast_big", batch = "ghast_ai_adult", timeoutTicks = 300)
     public static void ghast_ghastlingFollowsAdult(GameTestHelper helper) {
         HappyGhast adult = GhastTestUtil.ghast(helper, new Vec3(8.5, 2, 12.5), false);
         adult.setNoAi(true);
         adult.setNoGravity(true);
         HappyGhast baby = GhastTestUtil.ghast(helper, new Vec3(13.0, 2, 12.5), true);
         baby.setNoGravity(true);
+        // Following needs an empty walk target, and the idle stroll (priority 4) takes one on the first brain tick
+        // when the adult is not sensed yet: the sensors' start delays are random (up to 20 ticks each, the adult
+        // sensor reads the living-entities scan). A stroll can then last past the timeout or end within 3 blocks of
+        // the adult. Scan on the first brain tick, so following (priority 3) is decided before any stroll.
+        for (Sensor<?> sensor : ((BrainAccessor) baby.getBrain()).vbp$sensors().values()) {
+            ((SensorAccessor) sensor).vbp$setTimeToTick(0);
+        }
         helper.succeedWhen(() -> {
             Optional<WalkTarget> walk = baby.getBrain().getMemory(MemoryModuleType.WALK_TARGET);
             helper.assertTrue(walk.isPresent() && walk.get().getTarget() instanceof EntityTracker tracker && tracker.getEntity() == adult,
-                "The ghastling follows the adult");
+                "The ghastling follows the adult (walk " + walk.map(w -> w.getTarget().currentBlockPosition().toShortString()).orElse("none")
+                    + ", adult sensed " + baby.getBrain().hasMemoryValue(MemoryModuleType.NEAREST_VISIBLE_ADULT)
+                    + ", player " + baby.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_PLAYER).map(pl -> pl.getGameProfile().getName()).orElse("none")
+                    + ", " + String.format("%.2f", baby.distanceTo(adult)) + " from the adult)");
             BlockPos target = walk.get().getTarget().currentBlockPosition();
             BlockPos eyes = BlockPos.containing(adult.getEyePosition());
             helper.assertTrue(target.equals(eyes), "The walk target is the adult's eye block " + eyes + ", saw " + target);

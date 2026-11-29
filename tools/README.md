@@ -26,3 +26,15 @@ Run every script from the project root:
 | `gen_native_features.py` | `vbparity/native_biome_features.json` (native feature order and decoration seeds) |
 | `datasweep/` | effective-vs-native comparisons and the translation generator |
 | `charts/make_charts.py` | the README charts, from `docs/data/*.csv` |
+
+More generators added for the vanilla-wide work (same `VBP_REF` convention):
+
+| Script | Writes |
+|---|---|
+| `gen_etrade.py` | native wandering trader trade data |
+| `gen_village.py` | native villager trade data |
+| `gen_world.py` | trial chamber templates, loot, recipes and world data |
+| `gen_vblocks_tags.py`, `gen_vblocks_structure.py` | native block behaviour tags and structure fixes |
+| `native_vanilla_tags.py` | the built-in pack with the current game's vanilla tags (including the `#dirt` split) |
+| `player_data.py` | player, item and combat data |
+| `config_doc.py` | `docs/config.md`, the full switch reference |

@@ -44,7 +44,11 @@ public final class MiscContent {
     public static final ResourceLocation SADDLE_UNEQUIP = ResourceLocation.withDefaultNamespace("item.saddle.unequip");
     public static final ResourceLocation HORSE_ARMOR_UNEQUIP = ResourceLocation.withDefaultNamespace("item.horse_armor.unequip");
     public static final ResourceLocation LLAMA_CARPET_UNEQUIP = ResourceLocation.withDefaultNamespace("item.llama_carpet.unequip");
-    static final List<ResourceLocation> SOUND_IDS = List.of(LEAD_TIED, LEAD_UNTIED, SHEARS_SNIP, SADDLE_UNEQUIP, HORSE_ARMOR_UNEQUIP, LLAMA_CARPET_UNEQUIP);
+    /**
+     * The sound events this area registers. The lead and shears sounds are registered by GhastSounds and the saddle
+     * sound by MayhemParity (one registration per id); {@link #sound} looks them all up by id.
+     */
+    static final List<ResourceLocation> SOUND_IDS = List.of(HORSE_ARMOR_UNEQUIP, LLAMA_CARPET_UNEQUIP);
 
     public static Item fieldMasonedBannerPattern;
     public static Item bordureIndentedBannerPattern;

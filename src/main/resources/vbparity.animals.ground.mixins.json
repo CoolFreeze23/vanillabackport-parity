@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.animals.ground.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AllayDuplicationTagMixin",
+    "AnimalDismountMixin",
+    "ArmadilloLootMixin",
+    "AxolotlRandomMixin",
+    "BabyAgeScaleMixin",
+    "BabyDimensionsAddedMixin",
+    "BabyDimensionsMixin",
+    "BatSpawnMixin",
+    "FrogLaySpawnTagMixin",
+    "FrogspawnTagMixin",
+    "GoatAgeScaleMixin",
+    "MooshroomShearLootMixin",
+    "MooshroomStewMixin",
+    "PigSaddleDropMixin",
+    "PolarBearBabyMixin",
+    "RabbitHopsMixin",
+    "RabbitMoveControlMixin",
+    "SheepGrazingMixin",
+    "SheepLootMixin",
+    "StriderSaddleDropMixin",
+    "TurtleNativeMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

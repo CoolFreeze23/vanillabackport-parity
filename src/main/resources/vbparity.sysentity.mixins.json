@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.systems.entity.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockEntityNativeNbtMixin",
+    "BoatVariantLockMixin",
+    "CustomBoatLockMixin",
+    "CustomChestBoatLockMixin",
+    "EntityNativeNbtMixin",
+    "EntityTypeFieldAccessor",
+    "FurnaceDurationAccessor",
+    "LockCodeNativeMixin",
+    "MinecartTntPowerMixin",
+    "PrimedTntPowerMixin",
+    "SavedDataNativePathMixin",
+    "ServerLevelNativeTypeMixin",
+    "ThrownPotionTypeMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

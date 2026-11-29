@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%2$s ha fracassato %1$s",
+  "death.attack.mace_smash.item": "%2$s ha fracassato %1$s con %3$s",
+  "advancements.adventure.use_lodestone.title": "La diritta via non è smarrita",
+  "advancements.adventure.use_lodestone.description": "Usa una bussola su un blocco di magnetite"
+}

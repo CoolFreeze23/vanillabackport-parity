@@ -4,7 +4,7 @@ import com.blackgear.platform.common.data.neoforge.LootPoolAccess;
 import com.blackgear.platform.core.mixin.neoforge.access.LootTableAccessor;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
-import com.coolfreeze23.vbparity.ghast.mixin.LootItemAccessor;
+import com.coolfreeze23.vbparity.data.mixin.LootItemAccessor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -88,7 +88,7 @@ public final class GhastParity {
 
         private static int indexOf(List<LootPoolEntryContainer> entries, Item item) {
             for (int i = 0; i < entries.size(); i++) {
-                if (entries.get(i) instanceof LootItem lootItem && ((LootItemAccessor) lootItem).vbp$getItem().value() == item) {
+                if (entries.get(i) instanceof LootItem lootItem && ((LootItemAccessor) lootItem).vbparity$data$getItem().value() == item) {
                     return i;
                 }
             }

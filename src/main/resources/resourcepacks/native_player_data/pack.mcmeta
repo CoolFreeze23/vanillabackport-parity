@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "VanillaBackport Parity: native player data (Soul Speed gate, tag-based tool recipes and unlocks, damage type tags)",
+    "pack_format": 48
+  }
+}

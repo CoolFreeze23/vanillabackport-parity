@@ -281,7 +281,7 @@ public class AiGameTests {
     }
 
     /** Native sweep: the cube is hurt first, then pushed with the archetype knockback (twice the hit's own push). */
-    @GameTest(template = BOX, timeoutTicks = 60, attempts = 3, requiredSuccesses = 1)
+    @GameTest(template = BOX, timeoutTicks = 60)
     public static void ai_sulfur_sweep_hurts_then_pushes(GameTestHelper helper) {
         Zombie target = still(helper, EntityType.ZOMBIE, new Vec3(3.5, 2.0, 4.5));
         SulfurCube cube = blockCube(helper, new Vec3(4.6, 2.0, 4.5));
@@ -294,7 +294,16 @@ public class AiGameTests {
             player.setSpeed(0.1F); // the sweep needs walked distance < speed; a mock player never ran aiStep
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
             AiTestUtil.set(player, LivingEntity.class, "attackStrengthTicker", 1000);
+            // The cube's own AI can hop it out of the sweep box during the delay: pin it in place first.
+            cube.setNoAi(true);
+            Vec3 c = helper.absoluteVec(new Vec3(4.6, 2.0, 4.5));
+            cube.moveTo(c.x, c.y, c.z, 0.0F, 0.0F);
             cube.setDeltaMovement(Vec3.ZERO);
+            // The open box is in daylight: the zombie catches fire on a random tick (Mob.isSunBurnTick) and the 1.0
+            // fire hit leaves it in hurt cooldown. The mock player never ticks, so the sword's attributes are not
+            // applied and its 1.0 fist hit is refused (amount <= lastHurt): no hit, no sweep. Start from a clean target.
+            target.clearFire();
+            target.invulnerableTime = 0;
             player.attack(target);
             Vec3 swept = cube.getDeltaMovement();
             float damage = (float) AiTestUtil.get(cube, SulfurCube.class, "pendingKnockbackDamage");

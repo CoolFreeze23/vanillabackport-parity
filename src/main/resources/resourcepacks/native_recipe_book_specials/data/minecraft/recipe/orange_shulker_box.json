@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "group": "shulker_box_dye",
+  "input": {
+    "tag": "minecraft:shulker_boxes"
+  },
+  "material": {
+    "item": "minecraft:orange_dye"
+  },
+  "result": {
+    "id": "minecraft:orange_shulker_box"
+  }
+}

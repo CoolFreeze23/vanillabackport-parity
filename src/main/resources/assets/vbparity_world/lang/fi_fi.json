@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%2$s murskasi pelaajan %1$s",
+  "death.attack.mace_smash.item": "%2$s murskasi pelaajan %1$s käyttäen esinettä %3$s",
+  "advancements.adventure.use_lodestone.title": "Anna mun ajaa mökkitie",
+  "advancements.adventure.use_lodestone.description": "Käytä kompassia magneettikiveen"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": {
+    "tag": "minecraft:dyes"
+  },
+  "group": "dyed_armor",
+  "result": {
+    "id": "minecraft:wolf_armor"
+  },
+  "target": {
+    "item": "minecraft:wolf_armor"
+  }
+}

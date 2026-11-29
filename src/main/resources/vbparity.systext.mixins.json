@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.systems.text.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockEntityTextNbtMixin",
+    "ComponentArgumentMixin",
+    "ComponentSerializationMixin",
+    "EntityTextNbtMixin",
+    "SignClickMixin",
+    "StringTagMixin",
+    "StringTagVisitorMixin",
+    "StyleAccessor",
+    "StyleMixin",
+    "StyleSerializerMixin",
+    "TagParserMixin"
+  ],
+  "client": [
+    "client.FontAccessor",
+    "client.FontShadowPassMixin",
+    "client.ScreenClickMixin",
+    "client.StringRenderOutputMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

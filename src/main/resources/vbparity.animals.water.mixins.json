@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.animals.water.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AxolotlBucketLeashMixin",
+    "BreathAirGoalMixin",
+    "DolphinMixin",
+    "DolphinPlayWithItemsGoalMixin",
+    "EntityTypeCreateSoundMixin",
+    "MobBucketItemMixin",
+    "SalmonSizeMixin",
+    "SquidMixin",
+    "WaterAnimalBabyMixin",
+    "access.WaterMobGoalsAccessor"
+  ],
+  "client": [
+    "client.DolphinRendererMixin",
+    "client.GlowSquidRendererMixin",
+    "client.LivingEntityRendererWaterBabyMixin",
+    "client.SalmonRendererMixin",
+    "client.SquidRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

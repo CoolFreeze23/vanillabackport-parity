@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.vbabies.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "client.LivingEntityRendererBabyTextureMixin",
+    "client.LivingEntityRendererBabyWalkMixin",
+    "client.PolarBearRendererBabyScaleMixin",
+    "client.StriderRendererBabyScaleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "death.attack.mace_smash": "%1$s이(가) %2$s에게 강타당했습니다",
+  "death.attack.mace_smash.item": "%1$s이(가) %3$s을(를) 사용한 %2$s에게 강타당했습니다",
+  "advancements.adventure.use_lodestone.title": "집으로 이끌려가네",
+  "advancements.adventure.use_lodestone.description": "자석석에 나침반을 사용하세요"
+}

@@ -2,8 +2,8 @@ package com.coolfreeze23.vbparity.ghast;
 
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.happy_ghast.HappyGhast;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
-import com.coolfreeze23.vbparity.ghast.mixin.PathFinderAccessor;
-import com.coolfreeze23.vbparity.ghast.mixin.PathNavigationAccessor;
+import com.coolfreeze23.vbparity.garden.mixin.PathFinderAccessor;
+import com.coolfreeze23.vbparity.garden.mixin.PathNavigationAccessor;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +28,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class GhastPass2Tests {
     private static int nodes(HappyGhast ghast) {
-        return ((PathFinderAccessor) ((PathNavigationAccessor) ghast.getNavigation()).vbp$getPathFinder()).vbp$getMaxVisitedNodes();
+        return ((PathFinderAccessor) ((PathNavigationAccessor) ghast.getNavigation()).vbparity$garden$pathFinder()).vbparity$garden$maxVisitedNodes();
     }
 
     /** GHAST-11: the node budget follows the follow range above 48, as native floor(max(FOLLOW_RANGE, 48) * 16). */

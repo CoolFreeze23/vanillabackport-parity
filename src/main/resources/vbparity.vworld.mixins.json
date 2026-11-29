@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.vworld.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractHorseCarrotMixin",
+    "EnderPearlDamageMixin",
+    "LargeDripstoneFeatureMixin",
+    "LevelBorderMixin",
+    "LevelWeatherMixin",
+    "MatchingBlocksPredicateMixin",
+    "MinecraftServerBorderMixin",
+    "MobMaceSmashMixin",
+    "PlayerListBorderMixin",
+    "PlayerMaceSmashMixin",
+    "ServerLevelWeatherMixin",
+    "ServerPlayerPearlMixin",
+    "SpawnFinderMixin",
+    "WindOffsetterMixin",
+    "WorldBorderCommandMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

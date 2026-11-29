@@ -1,0 +1,40 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.undead.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractPiglinPeacefulSoundMixin",
+    "AbstractSkeletonSunBurnMixin",
+    "DoorInteractGoalAmphibiousMixin",
+    "DrownedBeachGoalMixin",
+    "DrownedNativeMixin",
+    "EntityTypeImmunityMixin",
+    "ItemEntityMobGriefingMixin",
+    "LivingEntityPlayerCreditMixin",
+    "LivingEntityUndeadMixin",
+    "MaceKnockbackPredicateMixin",
+    "MobItemPickupMixin",
+    "MobMaceAttackMixin",
+    "MobNativeBurnMixin",
+    "MobSunDayMixin",
+    "MobUndeadMixin",
+    "PhantomSunBurnMixin",
+    "PiglinAiInvoker",
+    "PiglinAiNativeMixin",
+    "PiglinNativeMixin",
+    "StartHuntingHoglinMixin",
+    "ThrownTridentMobReturnMixin",
+    "ZombieBabyMixin",
+    "ZombieDrownedDoorsMixin",
+    "ZombieNautilusSunBurnMixin",
+    "ZombieSunBurnMixin",
+    "ZombieVillagerTypeMixin",
+    "ZombifiedPiglinBabyMixin",
+    "ZombifiedPiglinCreditMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

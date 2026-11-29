@@ -1,5 +1,6 @@
 package com.coolfreeze23.vbparity.ghast.mixin;
 
+import com.coolfreeze23.vbparity.garden.mixin.BlockBehaviourAccessor;
 import com.blackgear.vanillabackport.common.level.blocks.DriedGhastBlock;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -24,7 +25,7 @@ public abstract class DriedGhastBlockMixin {
      */
     @Inject(method = "<init>", at = @At("RETURN"))
     private void vbp$forceSolidOn(BlockBehaviour.Properties properties, CallbackInfo ci) {
-        ((BlockBehaviourAccessor) this).vbp$getProperties().forceSolidOn();
+        ((BlockBehaviourAccessor) this).vbparity$garden$getProperties().forceSolidOn();
     }
 
     /** GHAST-22: both ambient sounds belong to the Blocks volume slider. */
