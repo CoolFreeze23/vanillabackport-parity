@@ -135,6 +135,31 @@
             "values": [
                 0
             ]
+        },
+        {
+            "name": "ChunkVisibility",
+            "type": "float",
+            "count": 1,
+            "values": [
+                1.0
+            ]
+        },
+        {
+            "name": "VbpTextureSize",
+            "type": "float",
+            "count": 2,
+            "values": [
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "name": "VbpTerrainSampling",
+            "type": "int",
+            "count": 1,
+            "values": [
+                0
+            ]
         }
     ]
 }

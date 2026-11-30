@@ -15,6 +15,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class EnvironmentUtilsMixin {
     @Inject(method = "isInClouds", at = @At("HEAD"), cancellable = true)
     private static void vbp$cloudBand(Entity entity, CallbackInfoReturnable<Boolean> cir) {
+        com.coolfreeze23.vbparity.sweep.env.EnvSystem env = com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(entity.level());
+        if (env != null) {
+            // Native Entity.isInClouds: no clouds where visual/cloud_color is transparent; the band starts at visual/cloud_height.
+            if (com.coolfreeze23.vbparity.sweep.env.NArgb.alpha(env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.CLOUD_COLOR, entity.position())) == 0) {
+                cir.setReturnValue(false);
+                return;
+            }
+            float bottom = env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.CLOUD_HEIGHT, entity.position());
+            cir.setReturnValue(entity.getY() + entity.getBbHeight() >= bottom && entity.getY() <= bottom + 4.0F);
+            return;
+        }
         if (!entity.level().dimensionType().natural()) {
             cir.setReturnValue(false);
             return;

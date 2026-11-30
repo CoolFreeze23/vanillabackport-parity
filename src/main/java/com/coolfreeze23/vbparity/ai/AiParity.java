@@ -54,7 +54,8 @@ public final class AiParity {
      */
     public static boolean followRangeSensors(@Nullable Entity entity) {
         return entity instanceof HappyGhast || entity instanceof AbstractNautilus || entity instanceof CamelHusk
-            || com.coolfreeze23.vbparity.undead.UndeadParity.nativeBrainRange(entity);
+            || com.coolfreeze23.vbparity.undead.UndeadParity.nativeBrainRange(entity)
+            || (entity instanceof LivingEntity && com.coolfreeze23.vbparity.shared.ParityConfig.on(com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_SENSOR_RANGES));
     }
 
     public static double followRange(LivingEntity body) {

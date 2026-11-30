@@ -24,6 +24,9 @@ public abstract class PathNavigationRequiredLengthMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;getAttributeValue(Lnet/minecraft/core/Holder;)D")
     )
     private double vbp$requiredPathLength(double followRange) {
-        return Math.max(followRange, FollowRanges.requiredPathLength(this.mob));
+        // RES-ENT-N02: native requiredPathLength defaults to 16 for every navigation (native_path_budget)
+        float required = com.coolfreeze23.vbparity.rentity.PathBudget.on()
+            ? com.coolfreeze23.vbparity.rentity.PathBudget.requiredPathLength(this.mob) : FollowRanges.requiredPathLength(this.mob);
+        return Math.max(followRange, required);
     }
 }

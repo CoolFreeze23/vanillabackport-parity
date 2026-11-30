@@ -60,6 +60,7 @@ public final class DevCheck {
     static boolean started;
     static int worldTicks;
     static int shots;
+    static DevScene scene;
 
     private DevCheck() {
     }
@@ -109,6 +110,22 @@ public final class DevCheck {
             return;
         }
         worldTicks++;
+        if (worldTicks == 1) {
+            scene = DevScene.load();
+            if (scene != null) {
+                LOG.info("DEVCHECK SCENE {}", scene.getClass().getSimpleName());
+            }
+        }
+        if (scene != null) {
+            if (worldTicks == 60) {
+                ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+                mc.getSingleplayerServer().execute(() -> scene.stage(p));
+            } else if (worldTicks > 60 && scene.tick(mc, worldTicks)) {
+                LOG.info("DEVCHECK DONE after {} world ticks", worldTicks);
+                mc.stop();
+            }
+            return;
+        }
         if (worldTicks == 60) {
             mc.getSingleplayerServer().execute(DevCheck::stage);
         }
@@ -124,7 +141,7 @@ public final class DevCheck {
         if (worldTicks == 280) {
             shot(mc);
         }
-        if (worldTicks == 300) {
+        if (worldTicks >= 300 && DevUiShots.tick(mc, worldTicks)) {
             LOG.info("DEVCHECK DONE after {} world ticks", worldTicks);
             mc.stop();
         }

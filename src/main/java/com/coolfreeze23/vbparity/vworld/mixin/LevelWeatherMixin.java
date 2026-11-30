@@ -39,6 +39,14 @@ public abstract class LevelWeatherMixin {
     @Inject(method = "updateSkyBrightness", at = @At("HEAD"), cancellable = true)
     private void vbp$nativeSkyDarken(CallbackInfo ci) {
         Level self = (Level) (Object) this;
+        com.coolfreeze23.vbparity.sweep.env.EnvSystem env = WorldSwitches.on(ParityConfig.NATIVE_SKY_DARKEN)
+                ? com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(self) : null;
+        if (env != null) {
+            // Native Level.updateSkyBrightness: (int)(15 - sky_light_level), the dimension value of the attribute system.
+            this.skyDarken = (int) (15.0F - env.getDimensionValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.SKY_LIGHT_LEVEL));
+            ci.cancel();
+            return;
+        }
         if (!self.dimensionType().hasFixedTime() && WorldSwitches.on(ParityConfig.NATIVE_SKY_DARKEN)) {
             boolean weather = !NativeWeather.endWeatherOn() || NativeWeather.canHaveWeather(self);
             this.skyDarken = NativeWeather.skyDarken(this.getDayTime(), this.getRainLevel(1.0F), this.getThunderLevel(1.0F), weather);

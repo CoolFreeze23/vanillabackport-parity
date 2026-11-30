@@ -308,6 +308,8 @@ public final class ServerClocks {
     /** Native modifyClock tail: mark dirty and send the new clock state to every player. */
     private static void changed(MinecraftServer server, ResourceKey<WorldClockDef> clock) {
         data(server).setDirty();
+        // Native modifyClock: environment attributes see the new time at once.
+        com.coolfreeze23.vbparity.sweep.env.EnvRuntime.invalidateAllTicks(server);
         if (isOverworld(clock)) {
             server.forceTimeSynchronization();
         } else if (isEnd(clock)) {
@@ -348,29 +350,36 @@ public final class ServerClocks {
         /** Native ServerClockManager.tick for datapack clocks (the overworld and End clocks tick where 1.21.1 ticks them). */
         @SubscribeEvent
         public static void onServerTick(ServerTickEvent.Pre event) {
-            MinecraftServer server = event.getServer();
-            if (!enabled() || !server.tickRateManager().runsNormally() || !advanceTime(server)) {
-                return;
+            // ENG-A01: with native_clock_before_levels the clocks tick in tickChildren, after the tick functions.
+            if (!com.coolfreeze23.vbparity.engine.EngineClock.on()) {
+                tickDatapackClocks(event.getServer());
             }
-            Registry<WorldClockDef> clocks = clockRegistry(server);
-            if (clocks == null) {
-                return;
+        }
+    }
+
+    /** Native ServerClockManager.tick for datapack clocks (the overworld and End clocks are advanced by their own owners). */
+    public static void tickDatapackClocks(MinecraftServer server) {
+        if (!enabled() || !server.tickRateManager().runsNormally() || !advanceTime(server)) {
+            return;
+        }
+        Registry<WorldClockDef> clocks = clockRegistry(server);
+        if (clocks == null) {
+            return;
+        }
+        Data data = data(server);
+        boolean any = false;
+        for (ResourceKey<WorldClockDef> key : clocks.registryKeySet()) {
+            if (!isOverworld(key) && !isEnd(key)) {
+                data.instance(key.location()).tick();
+                any = true;
             }
-            Data data = data(server);
-            boolean any = false;
-            for (ResourceKey<WorldClockDef> key : clocks.registryKeySet()) {
-                if (!isOverworld(key) && !isEnd(key)) {
-                    data.instance(key.location()).tick();
-                    any = true;
-                }
-            }
-            if (any) {
-                data.setDirty();
-            }
-            // A clock at a rate other than 1 drifts from the client's rate-1 copy; resend the End clock once a second.
-            if (server.getTickCount() % 20 == 0 && getRate(server, TimeRegistries.THE_END) != 1.0F) {
-                sendEndClock(server);
-            }
+        }
+        if (any) {
+            data.setDirty();
+        }
+        // A clock at a rate other than 1 drifts from the client's rate-1 copy; resend the End clock once a second.
+        if (server.getTickCount() % 20 == 0 && getRate(server, TimeRegistries.THE_END) != 1.0F) {
+            sendEndClock(server);
         }
     }
 }

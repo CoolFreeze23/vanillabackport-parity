@@ -22,7 +22,14 @@ public abstract class PatrolSpawnerMixin {
     }
 
     @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Holder;is(Lnet/minecraft/tags/TagKey;)Z"))
-    private boolean vbp$earlyGameWithBiome(boolean withoutPatrols, @Local(argsOnly = true) ServerLevel level) {
+    private boolean vbp$earlyGameWithBiome(boolean withoutPatrols, @Local(argsOnly = true) ServerLevel level,
+                                           @Local net.minecraft.core.BlockPos.MutableBlockPos spawnPos) {
+        com.coolfreeze23.vbparity.sweep.env.EnvSystem env = ParityConfig.NATIVE_PATROL_SPAWNER.get()
+                ? com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(level) : null;
+        if (env != null) {
+            // Native: gameplay/can_pillager_patrol_spawn at the spawn position (biome, then early_game timeline AND).
+            return !env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.CAN_PILLAGER_PATROL_SPAWN, spawnPos);
+        }
         return withoutPatrols || ParityConfig.NATIVE_PATROL_SPAWNER.get() && level.getDayTime() / 24000L < 5L;
     }
 }

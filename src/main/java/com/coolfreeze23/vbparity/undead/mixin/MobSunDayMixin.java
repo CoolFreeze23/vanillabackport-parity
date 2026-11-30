@@ -19,6 +19,11 @@ public abstract class MobSunDayMixin {
     @WrapOperation(method = "isSunBurnTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;isDay()Z"))
     private boolean vbp$monstersBurn(Level level, Operation<Boolean> original) {
         if (UndeadParity.on(ParityConfig.NATIVE_SUN_BURN)) {
+            com.coolfreeze23.vbparity.sweep.env.EnvSystem env = com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(level);
+            if (env != null) {
+                // Native Mob.isSunBurnTick: gameplay/monsters_burn at the mob's position.
+                return env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.MONSTERS_BURN, ((net.minecraft.world.entity.Entity) (Object) this).position());
+            }
             return UndeadParity.monstersBurn(level);
         }
         return original.call(level);

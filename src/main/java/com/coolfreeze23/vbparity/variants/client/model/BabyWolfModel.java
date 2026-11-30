@@ -136,7 +136,7 @@ public class BabyWolfModel extends WolfModel<Wolf> {
             this.leftFrontLeg.xRot = 5.811947F;
             this.leftFrontLeg.x -= 0.01F * AGE_SCALE;
             this.leftFrontLeg.y += 1.0F * AGE_SCALE;
-            this.body.xRot--;
+            this.body.xRot -= (float) (Math.PI / 2);
         } else {
             this.rightHindLeg.xRot = NativeMth.cos(pos * 0.6662F) * 1.4F * speed;
             this.leftHindLeg.xRot = NativeMth.cos(pos * 0.6662F + (float) Math.PI) * 1.4F * speed;

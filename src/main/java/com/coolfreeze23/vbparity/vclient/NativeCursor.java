@@ -38,7 +38,7 @@ public final class NativeCursor {
     }
 
     public static void endFrame() {
-        int shape = ParityConfig.NATIVE_CURSOR_SHAPES.get() ? pending : DEFAULT;
+        int shape = ParityConfig.NATIVE_CURSOR_SHAPES.get() && com.coolfreeze23.vbparity.vui.NativeOptions.allowCursorChanges() ? pending : DEFAULT;
         if (shape == current) {
             return;
         }

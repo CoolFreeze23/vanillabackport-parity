@@ -24,9 +24,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * (VillagerDataHolder.finalizeVillagerType). Saved as VillagerDataFinalized like natively; 1.21.1 ignores the key.
  */
 @Mixin(ZombieVillager.class)
-public abstract class ZombieVillagerTypeMixin {
+public abstract class ZombieVillagerTypeMixin implements com.coolfreeze23.vbparity.sweep.sys.VillagerDataFinalized {
     @Unique
     private boolean vbp$villagerDataFinalized;
+
+    @Override
+    public boolean vbp$villagerDataFinalized() {
+        return this.vbp$villagerDataFinalized;
+    }
+
+    @Override
+    public void vbp$setVillagerDataFinalized(boolean finalized) {
+        this.vbp$villagerDataFinalized = finalized;
+    }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void vbp$readFinalized(CompoundTag tag, CallbackInfo ci) {

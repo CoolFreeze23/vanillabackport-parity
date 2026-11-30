@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.vadult.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AxolotlAnimatorsMixin"
+  ],
+  "client": [
+    "client.AxolotlModelMixin",
+    "client.BeeModelMixin",
+    "client.CapeLayerMixin",
+    "client.DragonModelMixin",
+    "client.GuardianModelMixin",
+    "client.HumanoidModelMixin",
+    "client.ParrotModelMixin",
+    "client.PiglinModelMixin",
+    "client.PiglinRendererEarMixin",
+    "client.PlayerModelAccessor",
+    "client.PufferfishMidModelMixin",
+    "client.SkeletonModelParchedMixin",
+    "client.TurtleModelMixin",
+    "client.WitchModelMixin",
+    "client.WolfModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

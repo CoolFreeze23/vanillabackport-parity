@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class AnimalPanicStopMixin {
     @Inject(method = "start(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/PathfinderMob;J)V", at = @At("TAIL"))
     private void vbp$stopPath(ServerLevel level, PathfinderMob entity, long gameTime, CallbackInfo ci) {
-        if (AiParity.isVbAdded(entity)) {
+        // RES-ENT-B01: vanilla brain mobs too, behind native_panic_stops_path
+        if (AiParity.isVbAdded(entity) || com.coolfreeze23.vbparity.shared.ParityConfig.on(com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_PANIC_STOPS_PATH)) {
             entity.getNavigation().stop();
         }
     }

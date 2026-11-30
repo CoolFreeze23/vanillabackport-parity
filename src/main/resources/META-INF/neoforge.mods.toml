@@ -65,6 +65,21 @@ config="vbparity.vclient.mixins.json"
 config="vbparity.vbabies.mixins.json"
 
 [[mixins]]
+config="vbparity.vbabiesa.mixins.json"
+
+[[mixins]]
+config="vbparity.vbabieshumanoid.mixins.json"
+
+[[mixins]]
+config="vbparity.vhand.mixins.json"
+
+[[mixins]]
+config="vbparity.vber.mixins.json"
+
+[[mixins]]
+config="vbparity.vadult.mixins.json"
+
+[[mixins]]
 config="vbparity.vmodels.mixins.json"
 
 [[mixins]]
@@ -87,6 +102,9 @@ config="vbparity.systime.mixins.json"
 
 [[mixins]]
 config="vbparity.systext.mixins.json"
+
+[[mixins]]
+config="vbparity.rentity.mixins.json"
 
 [[mixins]]
 config="vbparity.syscomponent.mixins.json"
@@ -124,6 +142,12 @@ config="vbparity.animals.ground.mixins.json"
 [[mixins]]
 config="vbparity.animals.mount.mixins.json"
 
+[[mixins]]
+config="vbparity.sweepenv.mixins.json"
+
+[[mixins]]
+config="vbparity.sweepmobs.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
@@ -145,3 +169,12 @@ type="required"
 versionRange="[${vb_version}]"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="vbparity.sweepsys.mixins.json"
+
+[[mixins]]
+config="vbparity.engine.mixins.json"
+
+[[mixins]]
+config="vbparity.rdata.mixins.json"

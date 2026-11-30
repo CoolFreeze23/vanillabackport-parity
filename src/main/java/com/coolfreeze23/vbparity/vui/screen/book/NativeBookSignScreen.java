@@ -1,0 +1,102 @@
+package com.coolfreeze23.vbparity.vui.screen.book;
+
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundEditBookPacket;
+import net.minecraft.util.StringUtil;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+
+/**
+ * Native 26.2 BookSignScreen: a separate screen with a centred, borderless title box (15 characters, black, no
+ * shadow), the "by" line, the finalize warning, and Sign and Close (active once the title isn't blank; Enter also
+ * signs) / Cancel (back to the editor, keeping the typed title).
+ */
+public class NativeBookSignScreen extends Screen {
+    private static final Component EDIT_TITLE_LABEL = Component.translatable("book.editTitle");
+    private static final Component FINALIZE_WARNING_LABEL = Component.translatable("book.finalizeWarning");
+    private static final Component TITLE = Component.translatable("book.sign.title");
+    private static final Component TITLE_EDIT_BOX = Component.translatable("book.sign.titlebox");
+    private final NativeBookEditScreen bookEditScreen;
+    private final Player owner;
+    private final List<String> pages;
+    private final InteractionHand hand;
+    private final Component ownerText;
+    private EditBox titleBox;
+    private String titleValue = "";
+
+    public NativeBookSignScreen(NativeBookEditScreen bookEditScreen, Player owner, InteractionHand hand, List<String> pages) {
+        super(TITLE);
+        this.bookEditScreen = bookEditScreen;
+        this.owner = owner;
+        this.hand = hand;
+        this.pages = pages;
+        this.ownerText = Component.translatable("book.byAuthor", owner.getName()).withStyle(ChatFormatting.DARK_GRAY);
+    }
+
+    @Override
+    protected void init() {
+        Button finalizeButton = Button.builder(Component.translatable("book.finalizeButton"), button -> {
+            this.saveChanges();
+            this.minecraft.setScreen(null);
+        }).bounds(this.width / 2 - 100, 196, 98, 20).build();
+        finalizeButton.active = false;
+        this.titleBox = this.addRenderableWidget(new CenteredEditBox(this.minecraft.font, (this.width - 114) / 2 - 3, 50, 114, 20, TITLE_EDIT_BOX));
+        this.titleBox.setMaxLength(15);
+        this.titleBox.setBordered(false);
+        this.titleBox.setTextColor(-16777216);
+        this.titleBox.setTextShadow(false);
+        this.titleBox.setResponder(value -> finalizeButton.active = !StringUtil.isBlank(value));
+        this.titleBox.setValue(this.titleValue);
+        this.addRenderableWidget(finalizeButton);
+        this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, button -> {
+            this.titleValue = this.titleBox.getValue();
+            this.minecraft.setScreen(this.bookEditScreen);
+        }).bounds(this.width / 2 + 2, 196, 98, 20).build());
+    }
+
+    @Override
+    protected void setInitialFocus() {
+        this.setInitialFocus(this.titleBox);
+    }
+
+    private void saveChanges() {
+        int slot = this.hand == InteractionHand.MAIN_HAND ? this.owner.getInventory().selected : 40;
+        this.minecraft.getConnection().send(new ServerboundEditBookPacket(slot, this.pages, Optional.of(this.titleBox.getValue().trim())));
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (this.titleBox.isFocused() && !this.titleBox.getValue().isEmpty() && (keyCode == 257 || keyCode == 335)) {
+            this.saveChanges();
+            this.minecraft.setScreen(null);
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+        int xo = (this.width - 192) / 2;
+        int titleHeaderWidth = this.font.width(EDIT_TITLE_LABEL);
+        graphics.drawString(this.font, EDIT_TITLE_LABEL, xo + 36 + (114 - titleHeaderWidth) / 2, 34, -16777216, false);
+        int nameWidth = this.font.width(this.ownerText);
+        graphics.drawString(this.font, this.ownerText, xo + 36 + (114 - nameWidth) / 2, 60, -16777216, false);
+        graphics.drawWordWrap(this.font, FINALIZE_WARNING_LABEL, xo + 36, 82, 114, -16777216);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.renderTransparentBackground(graphics);
+        graphics.blit(BookViewScreen.BOOK_LOCATION, (this.width - 192) / 2, 2, 0, 0, 192, 192);
+    }
+}

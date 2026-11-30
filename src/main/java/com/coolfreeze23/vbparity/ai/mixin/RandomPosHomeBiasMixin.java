@@ -18,7 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RandomPosHomeBiasMixin {
     @Inject(method = "generateRandomPosTowardDirection", at = @At("HEAD"), cancellable = true)
     private static void vbp$continuousHomeBias(PathfinderMob mob, int range, RandomSource random, BlockPos pos, CallbackInfoReturnable<BlockPos> cir) {
-        if (!AiParity.isVbAdded(mob)) {
+        // RES-ENT-G01: vanilla mobs too, behind native_home_bias
+        if (!AiParity.isVbAdded(mob) && !com.coolfreeze23.vbparity.shared.ParityConfig.on(com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_HOME_BIAS)) {
             return;
         }
         double xt = pos.getX();

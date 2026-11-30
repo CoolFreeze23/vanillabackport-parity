@@ -19,6 +19,10 @@ public final class NativeBabies {
         if (renderer.getClass() == net.minecraft.client.renderer.entity.RabbitRenderer.class) {
             return com.coolfreeze23.vbparity.vmodels.rabbit.NativeRabbitRendering.kit(context);
         }
-        return null;
+        BabyRendering.Kit humanoid = com.coolfreeze23.vbparity.vbabies.humanoid.HumanoidBabies.create(renderer, context);
+        if (humanoid != null) {
+            return humanoid;
+        }
+        return com.coolfreeze23.vbparity.vbabiesa.NativeBabiesA.create(renderer, context, vanillaModel);
     }
 }

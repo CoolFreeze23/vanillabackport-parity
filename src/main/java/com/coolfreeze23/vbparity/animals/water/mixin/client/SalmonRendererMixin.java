@@ -20,7 +20,12 @@ public abstract class SalmonRendererMixin {
     @Inject(method = "setupRotations(Lnet/minecraft/world/entity/animal/Salmon;Lcom/mojang/blaze3d/vertex/PoseStack;FFFF)V", at = @At("TAIL"))
     private void vbp$sizeScale(Salmon entity, PoseStack poseStack, float bob, float yBodyRot, float partialTick, float scale, CallbackInfo ci) {
         SalmonSize size = ((SalmonSize.Holder) entity).vbp$renderSize();
-        if (size != SalmonSize.MEDIUM) {
+        if (size == SalmonSize.MEDIUM) {
+            // Native also moved the medium model 7.2 px forward (1.21.1: 6.4 px in setupRotations).
+            if (com.coolfreeze23.vbparity.vadult.AdultModels.on()) {
+                poseStack.translate(0.0F, 0.0F, -0.05F);
+            }
+        } else {
             float f = size.scale();
             poseStack.translate(0.0F, 0.0F, 0.4F - 0.45F * f);
             poseStack.scale(f, f, f);

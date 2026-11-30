@@ -34,7 +34,8 @@ public abstract class EyeblossomBlockMixin {
      */
     @Inject(method = "tryChangingState", at = @At("HEAD"), cancellable = true)
     private void vbparity$garden$onlyNaturalDimensions(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfoReturnable<Boolean> cir) {
-        if (!level.dimensionType().natural()) {
+        // With the attribute system the attribute itself decides (sweep.env EyeblossomEnvMixin); this is the fixed fallback.
+        if (!level.dimensionType().natural() && com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(level) == null) {
             cir.setReturnValue(false);
         }
     }

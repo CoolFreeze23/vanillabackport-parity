@@ -85,6 +85,11 @@ public final class EndClock {
             return synced;
         }
 
+        /** The clock's total ticks as of the last {@link #tick}, without advancing it. */
+        public static long current() {
+            return totalTicks;
+        }
+
         public static long tick(long gameTime) {
             long delta = gameTime - lastGameTime;
             lastGameTime = gameTime;
@@ -125,7 +130,9 @@ public final class EndClock {
         public static void onServerTick(ServerTickEvent.Pre event) {
             MinecraftServer server = event.getServer();
             boolean advance = advanceTime(server);
-            advance(data(server), advance, server.tickRateManager().runsNormally());
+            if (!com.coolfreeze23.vbparity.engine.EngineClock.on()) {
+                advance(data(server), advance, server.tickRateManager().runsNormally());
+            }
             if (lastAdvanceTime != null && lastAdvanceTime != advance) {
                 server.getPlayerList().getPlayers().forEach(ServerEvents::send);
             }

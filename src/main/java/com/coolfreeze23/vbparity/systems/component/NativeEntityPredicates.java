@@ -38,14 +38,22 @@ public final class NativeEntityPredicates {
     }
 
     /** What a native predicate checks that 1.21.1's record has no field for. */
-    public record Extras(@Nullable DataComponentMap components, List<String> anyOf, List<String> allOf, List<String> noneOf,
+    public record Extras(@Nullable DataComponentMap components, @Nullable List<String> anyOf, List<String> allOf, List<String> noneOf,
                          Optional<Optional<Boolean>> sheep,
-                         Map<net.minecraft.advancements.critereon.ItemSubPredicate.Type<?>, net.minecraft.advancements.critereon.ItemSubPredicate> partial) {
+                         Map<net.minecraft.advancements.critereon.ItemSubPredicate.Type<?>, net.minecraft.advancements.critereon.ItemSubPredicate> partial,
+                         com.coolfreeze23.vbparity.rdata.NativeEntityPredicateParts parts) {
         boolean test(Entity entity) {
             for (net.minecraft.advancements.critereon.ItemSubPredicate predicate : this.partial.values()) {
                 if (!testPartial(entity, predicate)) {
                     return false;
                 }
+            }
+            // DATA-A07 (6): component ids in predicates require the entity to have that component
+            if (!com.coolfreeze23.vbparity.rdata.NativePredicateExtras.anyValueMatches(this.partial, type -> hasComponent(entity, type))) {
+                return false;
+            }
+            if (!this.parts.test(entity)) {
+                return false;
             }
             if (this.sheep.isPresent()) {
                 if (!(entity instanceof net.minecraft.world.entity.animal.Sheep s)) {
@@ -63,7 +71,8 @@ public final class NativeEntityPredicates {
                 }
             }
             Set<String> tags = entity.getTags();
-            if (!this.anyOf.isEmpty() && this.anyOf.stream().noneMatch(tags::contains)) {
+            // DATA-A07 (4): an explicit any_of (also an empty one) needs one of its tags, as native Optional<List>
+            if (this.anyOf != null && this.anyOf.stream().noneMatch(tags::contains)) {
                 return false;
             }
             if (!tags.containsAll(this.allOf)) {
@@ -88,6 +97,15 @@ public final class NativeEntityPredicates {
             return villager.matches(entity);
         }
         return false;
+    }
+
+    /** Native {@code entity.get(type) != null} (DATA-A07 AnyValue on an entity). */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    static boolean hasComponent(Entity entity, net.minecraft.core.component.DataComponentType<?> type) {
+        if (type == DataComponents.CUSTOM_DATA) {
+            return !net.minecraft.advancements.critereon.NbtPredicate.getEntityTagToCompare(entity).getCompound("data").isEmpty();
+        }
+        return valueOf(entity, new TypedDataComponent(type, Boolean.TRUE)) != null;
     }
 
     /** Native {@code Entity.get(type)}: custom name, custom data and the variant components. */
@@ -140,8 +158,21 @@ public final class NativeEntityPredicates {
             } else if (k.equals("type_specific/sheep")) {
                 // 1.21.1 has no sheep sub-predicate: the native one (sheared) is checked with the extras.
                 extrasOut.put("sheep", value);
+            } else if (k.equals("type_specific/cube_mob") && com.coolfreeze23.vbparity.shared.ParityConfig.on(
+                    com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_CUBE_MOB_PREDICATE)) {
+                // DATA-A07 (3): native CubeMobPredicate matches every cube mob (slimes, magma cubes and sulfur cubes)
+                extrasOut.put("cube_mob", value);
+            } else if (k.equals("flags") && com.coolfreeze23.vbparity.rdata.NativeEntityPredicateParts.hasNativeFlags(value)) {
+                // DATA-A07 (1): is_in_water / is_fall_flying have no 1.21.1 field
+                extrasOut.put("flags", value);
+                out.put(input.createString(k), com.coolfreeze23.vbparity.rdata.NativeEntityPredicateParts.withoutNativeFlags(value));
             } else if (k.startsWith("type_specific/")) {
                 String type = k.substring("type_specific/".length());
+                if (type.equals("player") && com.coolfreeze23.vbparity.rdata.NativeEntityPredicateParts.hasNativePlayerParts(value)) {
+                    // DATA-A07 (2): food and input have no 1.21.1 field
+                    extrasOut.put("player", value);
+                    value = com.coolfreeze23.vbparity.rdata.NativeEntityPredicateParts.withoutNativePlayerParts(value);
+                }
                 String id = "minecraft:" + (type.equals("cube_mob") ? "slime" : type);
                 Map<Dynamic<T>, Dynamic<T>> sub = new LinkedHashMap<>(value.getMapValues().result().orElse(Map.of()));
                 sub.put(input.createString("type"), input.createString(id));
@@ -188,12 +219,12 @@ public final class NativeEntityPredicates {
                         }
                         components = c.getOrThrow();
                     }
-                    List<String> anyOf = List.of();
+                    List<String> anyOf = null;
                     List<String> allOf = List.of();
                     List<String> noneOf = List.of();
                     if (extras.containsKey("entity_tags")) {
                         Dynamic<T> tags = extras.get("entity_tags");
-                        anyOf = tags.get("any_of").asList(d -> d.asString("")).stream().toList();
+                        anyOf = tags.get("any_of").result().isPresent() ? tags.get("any_of").asList(d -> d.asString("")).stream().toList() : null;
                         allOf = tags.get("all_of").asList(d -> d.asString("")).stream().toList();
                         noneOf = tags.get("none_of").asList(d -> d.asString("")).stream().toList();
                     }
@@ -203,13 +234,19 @@ public final class NativeEntityPredicates {
                     }
                     Map<net.minecraft.advancements.critereon.ItemSubPredicate.Type<?>, net.minecraft.advancements.critereon.ItemSubPredicate> partial = Map.of();
                     if (extras.containsKey("predicates")) {
-                        var p = net.minecraft.advancements.critereon.ItemSubPredicate.CODEC.parse(extras.get("predicates"));
+                        var p = com.coolfreeze23.vbparity.rdata.NativePredicateExtras.subPredicates(
+                            net.minecraft.advancements.critereon.ItemSubPredicate.CODEC).parse(extras.get("predicates"));
                         if (p.error().isPresent()) {
                             return DataResult.error(() -> "Invalid entity component predicates: " + p.error().get().message());
                         }
                         partial = p.getOrThrow();
                     }
-                    EXTRAS.put(pair.getFirst(), new Extras(components, anyOf, allOf, noneOf, sheep, partial));
+                    DataResult<com.coolfreeze23.vbparity.rdata.NativeEntityPredicateParts> parts =
+                        com.coolfreeze23.vbparity.rdata.NativeEntityPredicateParts.decode(extras);
+                    if (parts.error().isPresent()) {
+                        return DataResult.error(() -> "Invalid entity predicate: " + parts.error().get().message());
+                    }
+                    EXTRAS.put(pair.getFirst(), new Extras(components, anyOf, allOf, noneOf, sheep, partial, parts.getOrThrow()));
                     return DataResult.success(pair);
                 });
             }

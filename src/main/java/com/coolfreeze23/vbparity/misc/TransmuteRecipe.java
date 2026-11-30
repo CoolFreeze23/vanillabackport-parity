@@ -97,11 +97,11 @@ public final class TransmuteRecipe implements CraftingRecipe {
         this.addMaterialCountToResult = addMaterialCountToResult;
     }
 
-    private int minMaterialCount() {
+    public int minMaterialCount() {
         return this.materialCount.min().orElse(1);
     }
 
-    private int maxMaterialCount() {
+    public int maxMaterialCount() {
         return this.materialCount.max().orElse(8);
     }
 

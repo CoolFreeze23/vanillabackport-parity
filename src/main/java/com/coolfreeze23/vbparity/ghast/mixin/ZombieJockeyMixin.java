@@ -74,7 +74,8 @@ public abstract class ZombieJockeyMixin extends Monster {
                         if (parched != null) {
                             parched.moveTo(husk.getX(), husk.getY(), husk.getZ(), husk.getYRot(), 0.0F);
                             parched.finalizeSpawn(level, difficulty, reason, null);
-                            parched.startRiding(camel, false);
+                            // native Husk: the parched mounts with startRiding(camel, false, false) (ENG-D01)
+                            com.coolfreeze23.vbparity.engine.NativeRiding.silently(() -> parched.startRiding(camel, false));
                             level.addFreshEntityWithPassengers(parched);
                         }
                     }

@@ -97,7 +97,13 @@ public final class EquipmentShearing {
             }
         } else if ((mob instanceof Pig || mob instanceof Strider) && ((net.minecraft.world.entity.Saddleable) mob).isSaddled()) {
             shear(mob, player, hand, shears, new ItemStack(Items.SADDLE), MiscContent.sound(MiscContent.SADDLE_UNEQUIP),
-                    () -> ((SteeringAccessor) mob).vbp$steering().setSaddle(false));
+                    () -> {
+                        ((SteeringAccessor) mob).vbp$steering().setSaddle(false);
+                        // native setItemSlot(SADDLE, EMPTY): onEquipItem emits UNEQUIP before the shear event (ENG-D02)
+                        if (com.coolfreeze23.vbparity.engine.EquipEvents.on()) {
+                            mob.gameEvent(net.minecraft.world.level.gameevent.GameEvent.UNEQUIP);
+                        }
+                    });
             return true;
         }
         return false;

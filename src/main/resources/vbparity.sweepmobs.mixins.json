@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.sweep.mobs.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CatCollarDyeMixin",
+    "ExplodeEffectBlockParticlesMixin",
+    "LevelDefaultExplosionMixin",
+    "PotionContentsNameEqualityMixin",
+    "ServerLevelExplosionParticlesMixin",
+    "ShearsDispenseNativeMixin",
+    "ShearsItemNativeShearMixin",
+    "SnowGolemShearLootMixin",
+    "WolfCollarDyeMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

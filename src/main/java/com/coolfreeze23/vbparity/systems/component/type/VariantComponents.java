@@ -109,7 +109,7 @@ public final class VariantComponents {
     private VariantComponents() {
     }
 
-    /** Native {@code Salmon.Variant}; 1.21.1 salmon have no sizes, so this component only round-trips. */
+    /** Native {@code Salmon.Variant}, bound to the animals package's salmon sizes (PAS-GW-05). */
     public enum SalmonSize implements StringRepresentable {
         SMALL("small"), MEDIUM("medium"), LARGE("large");
 
@@ -201,6 +201,9 @@ public final class VariantComponents {
         });
         bind(WOLF_COLLAR, e -> e instanceof Wolf, (e, c) -> ((WolfInvoker) e).vbp$setCollarColor(c), e -> ((Wolf) e).getCollarColor());
         bind(FOX_VARIANT, e -> e instanceof Fox, (e, v) -> ((Fox) e).setVariant(v), e -> ((Fox) e).getVariant());
+        bind(SALMON_SIZE, e -> e instanceof net.minecraft.world.entity.animal.Salmon && com.coolfreeze23.vbparity.animals.water.SalmonSize.on(),
+            (e, v) -> ((com.coolfreeze23.vbparity.animals.water.SalmonSize.Holder) e).vbp$setSize(com.coolfreeze23.vbparity.animals.water.SalmonSize.byName(v.getSerializedName())),
+            e -> SalmonSize.values()[((com.coolfreeze23.vbparity.animals.water.SalmonSize.Holder) e).vbp$getSize().id()]);
         bind(PARROT_VARIANT, e -> e instanceof Parrot, (e, v) -> ((Parrot) e).setVariant(v), e -> ((Parrot) e).getVariant());
         bind(TROPICAL_FISH_PATTERN, e -> e instanceof TropicalFish, (e, v) -> {
             TropicalFish fish = (TropicalFish) e;

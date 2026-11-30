@@ -52,6 +52,11 @@ public abstract class BeeForagingMixin extends Animal {
 
     @WrapOperation(method = "wantsToEnterHive", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;isRaining()Z"))
     private boolean vbp$anyRain(Level level, Operation<Boolean> original) {
+        com.coolfreeze23.vbparity.sweep.env.EnvSystem env = BeeForaging.on() ? com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(level) : null;
+        if (env != null) {
+            // Native Bee.wantsToEnterHive: gameplay/bees_stay_in_hive at the bee (night timeline, any rain or thunder).
+            return env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.BEES_STAY_IN_HIVE, ((Bee) (Object) this).position());
+        }
         return BeeForaging.on() ? BeeForaging.rainKeepsBeesIn(level) : original.call(level);
     }
 

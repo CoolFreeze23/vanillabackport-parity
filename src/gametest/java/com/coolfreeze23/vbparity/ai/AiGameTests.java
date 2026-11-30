@@ -426,7 +426,14 @@ public class AiGameTests {
         helper.runAfterDelay(2, () -> {
             for (Mob mob : List.<Mob>of(parched, skeleton)) {
                 mob.getMoveControl().setWantedPosition(mob.getX() + 30.0, mob.getY(), mob.getZ() + 30.0, 1.0);
-                mob.aiStep();
+                // the control runs with native_input_order off (vanilla mobs follow that switch, RES-ENT-L03)
+                boolean old = com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_INPUT_ORDER.get();
+                com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_INPUT_ORDER.set(mob != skeleton && old);
+                try {
+                    mob.aiStep();
+                } finally {
+                    com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_INPUT_ORDER.set(old);
+                }
             }
             check(parched.getSpeed() > 0.0F, "test setup: the parched's move control did not run");
             near(parched.getSpeed(), parched.zza, 1.0E-7, "parched forward input after aiStep");
@@ -469,7 +476,13 @@ public class AiGameTests {
         TraceRandom vb = new TraceRandom(5L);
         RandomPos.generateRandomPosTowardDirection(ghastling, 10, vb, new BlockPos(3, 0, 3));
         TraceRandom vanilla = new TraceRandom(5L);
-        RandomPos.generateRandomPosTowardDirection(cow, 10, vanilla, new BlockPos(3, 0, 3));
+        // the control runs with native_home_bias off (vanilla mobs follow that switch, RES-ENT-G01)
+        com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_HOME_BIAS.set(false);
+        try {
+            RandomPos.generateRandomPosTowardDirection(cow, 10, vanilla, new BlockPos(3, 0, 3));
+        } finally {
+            com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_HOME_BIAS.set(true);
+        }
         check(vb.calls.equals(List.of("d", "d")), "ghastling home bias draws " + vb.calls);
         check(vanilla.calls.equals(List.of("i5", "i5")), "control: cow home bias draws " + vanilla.calls);
         helper.succeed();
@@ -486,8 +499,14 @@ public class AiGameTests {
             check(cow.getNavigation().moveTo(cow.getX() + 4.0, cow.getY(), cow.getZ(), 1.0), "test setup: no path for the cow");
             AnimalPanic<PathfinderMob> panic = new AnimalPanic<>(2.0F);
             for (PathfinderMob mob : List.<PathfinderMob>of(husk, cow)) {
-                AiTestUtil.invoke(panic, AnimalPanic.class, "start", new Class<?>[] {ServerLevel.class, PathfinderMob.class, long.class},
-                    helper.getLevel(), mob, helper.getLevel().getGameTime());
+                // the control runs with native_panic_stops_path off (vanilla mobs follow that switch, RES-ENT-B01)
+                com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_PANIC_STOPS_PATH.set(mob != cow);
+                try {
+                    AiTestUtil.invoke(panic, AnimalPanic.class, "start", new Class<?>[] {ServerLevel.class, PathfinderMob.class, long.class},
+                        helper.getLevel(), mob, helper.getLevel().getGameTime());
+                } finally {
+                    com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_PANIC_STOPS_PATH.set(true);
+                }
             }
             check(husk.getNavigation().isDone(), "the camel husk kept its path when panic started");
             check(!cow.getNavigation().isDone(), "control: the cow keeps the 1.21.1 behaviour");

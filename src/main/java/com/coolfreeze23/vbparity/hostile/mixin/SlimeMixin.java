@@ -65,7 +65,13 @@ public abstract class SlimeMixin extends Mob {
                 return;
             }
             if (level.getBiome(pos).is(BiomeTags.ALLOWS_SURFACE_SLIME_SPAWNS) && pos.getY() > 50 && pos.getY() < 70) {
-                float surfaceSlimeSpawnChance = 0.5F * level.getMoonBrightness();
+                com.coolfreeze23.vbparity.sweep.env.EnvSystem env = level instanceof net.minecraft.world.level.Level lvl
+                        ? com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(lvl)
+                        : level instanceof net.minecraft.world.level.ServerLevelAccessor sla ? com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(sla.getLevel()) : null;
+                // Native: gameplay/surface_slime_spawn_chance at the position (moon timeline: 0.5 x moon brightness).
+                float surfaceSlimeSpawnChance = env != null
+                        ? env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.SURFACE_SLIME_SPAWN_CHANCE, pos)
+                        : 0.5F * level.getMoonBrightness();
                 if (random.nextFloat() < surfaceSlimeSpawnChance && level.getMaxLocalRawBrightness(pos) <= random.nextInt(8)) {
                     cir.setReturnValue(checkMobSpawnRules(type, level, reason, pos, random));
                     return;

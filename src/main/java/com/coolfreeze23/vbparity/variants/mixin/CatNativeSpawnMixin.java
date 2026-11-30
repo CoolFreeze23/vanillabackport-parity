@@ -22,6 +22,12 @@ public abstract class CatNativeSpawnMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/ServerLevelAccessor;getMoonBrightness()F")
     )
     private float vbp$nativeMoon(ServerLevelAccessor level, Operation<Float> original) {
+        com.coolfreeze23.vbparity.sweep.env.EnvSystem env = com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(level.getLevel());
+        if (env != null) {
+            // Native: visual/moon_phase at the cat.
+            return net.minecraft.world.level.dimension.DimensionType.MOON_BRIGHTNESS_PER_PHASE[
+                    env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.MOON_PHASE, ((net.minecraft.world.entity.Entity) (Object) this).position()).index()];
+        }
         return level.dimensionType().hasFixedTime() ? 1.0F : original.call(level);
     }
 

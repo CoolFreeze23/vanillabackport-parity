@@ -39,6 +39,11 @@ public abstract class TemptingSensorMixin {
         if (!(body instanceof HappyGhast)) {
             return;
         }
+        if (com.coolfreeze23.vbparity.systems.core.TemptRange.has(body)) {
+            // RES-ENT-S04: the native sensor (SYS-19 TemptingSensorRangeMixin) reads the ghast's tempt_range attribute;
+            // this fixed 16-block pass is only the fallback while native_attributes is off
+            return;
+        }
 
         ci.cancel();
         Brain<?> brain = body.getBrain();

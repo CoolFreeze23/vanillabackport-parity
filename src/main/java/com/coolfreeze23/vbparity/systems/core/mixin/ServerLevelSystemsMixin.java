@@ -32,6 +32,27 @@ public abstract class ServerLevelSystemsMixin {
         return forced || com.coolfreeze23.vbparity.systems.core.Sw.on(ParityConfig.NATIVE_DIMENSION_ACTIVITY) && ChunkActivity.hasActiveTickets((ServerLevel) (Object) this);
     }
 
+    /**
+     * ENG-A04: native {@code isActive = chunkSource.hasActiveTickets()}; a player keeps the dimension active only through its
+     * player-simulation ticket (see {@link ChunkActivity#hasActiveTickets}), so the player list itself is not consulted.
+     */
+    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Ljava/util/List;isEmpty()Z"))
+    private boolean vbp$playersViaTickets(boolean empty) {
+        return empty || com.coolfreeze23.vbparity.systems.core.Sw.on(ParityConfig.NATIVE_DIMENSION_ACTIVITY);
+    }
+
+    /**
+     * ENG-A02: native resets the timer and then increments it in the same tick ({@code if (isActive) resetEmptyTime();
+     * if (runs) emptyTime++;}), so an active tick leaves 1, not 0: 298 more ticks after the dimension goes inactive.
+     */
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;resetEmptyTime()V", shift = At.Shift.AFTER))
+    private void vbp$activeTickCounts(java.util.function.BooleanSupplier hasTimeLeft, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        ServerLevel level = (ServerLevel) (Object) this;
+        if (com.coolfreeze23.vbparity.systems.core.Sw.on(ParityConfig.NATIVE_DIMENSION_ACTIVITY) && level.tickRateManager().runsNormally()) {
+            ((ServerLevelEmptyTimeAccessor) level).vbp$setEmptyTime(1);
+        }
+    }
+
     @WrapOperation(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/server/level/ServerLevel;emptyTime:I", opcode = Opcodes.PUTFIELD))
     private void vbp$emptyTimeOnlyWhileRunning(ServerLevel level, int value, Operation<Void> original) {
         if (com.coolfreeze23.vbparity.systems.core.Sw.on(ParityConfig.NATIVE_DIMENSION_ACTIVITY) && !level.tickRateManager().runsNormally()) {

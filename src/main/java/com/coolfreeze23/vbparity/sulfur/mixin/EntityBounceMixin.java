@@ -106,6 +106,7 @@ public abstract class EntityBounceMixin implements CollidedMovement {
         if (movement != null
             && self instanceof LivingEntity living
             && (!this.level().isClientSide() || self.isControlledByLocalInstance())
+            && !com.coolfreeze23.vbparity.rentity.VehicleAuthority.clientMove() // RES-ENT-E15: no restitution in a client-authoritative replay
             && (this.vbp$movedVertically && this.verticalCollision || this.horizontalCollision)) {
             this.vbp$restitute(living, movement);
         }
@@ -148,7 +149,7 @@ public abstract class EntityBounceMixin implements CollidedMovement {
 
         this.setDeltaMovement(x, y, z);
         if (bounced) {
-            living.gameEvent(GameEvent.HIT_GROUND);
+            living.gameEvent(com.coolfreeze23.vbparity.sweep.sys.BounceGameEvent.event());
         }
     }
 
@@ -185,7 +186,7 @@ public abstract class EntityBounceMixin implements CollidedMovement {
      * entity suppresses bounce (sneaking) or the block is in #suppresses_bounce; then
      * y = (p * gravity - dy) * lerp(p, 1, airDrag) * restitution with p = collided dy / dy. A hit from below (ceiling) or a
      * resting entity gets y = 0. Horizontal collisions were already zeroed by 1.21.1's move, as native's restitution 0 does.
-     * The bounce emits HIT_GROUND (same frequency and listener tags as native's BOUNCE, which 1.21.1 lacks).
+     * The bounce emits minecraft:bounce (sweep.sys.BounceGameEvent; hit_ground with native_bounce_game_event off).
      */
     @Unique
     private void vbp$nativeBlockBounce(Entity entity, Block block) {
@@ -215,7 +216,7 @@ public abstract class EntityBounceMixin implements CollidedMovement {
         }
         entity.setDeltaMovement(current.x, (gravityCompensation - current.y) * effectiveDrag * restitution, current.z);
         if (restitution > 0.0) {
-            entity.gameEvent(GameEvent.HIT_GROUND);
+            entity.gameEvent(com.coolfreeze23.vbparity.sweep.sys.BounceGameEvent.event());
         }
     }
 

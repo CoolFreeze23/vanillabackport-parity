@@ -16,7 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BeehiveBlockEntity.class)
 public abstract class BeehiveBlockEntityMixin {
     @WrapOperation(method = "releaseOccupant", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;isRaining()Z"))
-    private static boolean vbp$anyRain(Level level, Operation<Boolean> original) {
+    private static boolean vbp$anyRain(Level level, Operation<Boolean> original,
+                                       @com.llamalad7.mixinextras.sugar.Local(argsOnly = true, ordinal = 0) net.minecraft.core.BlockPos pos) {
+        com.coolfreeze23.vbparity.sweep.env.EnvSystem env = BeeForaging.on() ? com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(level) : null;
+        if (env != null) {
+            // Native BeehiveBlockEntity.releaseOccupant: gameplay/bees_stay_in_hive at the hive.
+            return env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.BEES_STAY_IN_HIVE, pos);
+        }
         return BeeForaging.on() ? BeeForaging.rainKeepsBeesIn(level) : original.call(level);
     }
 

@@ -1,0 +1,50 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.rentity.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractHorseRotationSnapMixin",
+    "AbstractHorseSaddleDropMixin",
+    "AttributeInstanceAccessor",
+    "AttributeMapAccessor",
+    "BehaviorTemptationGateMixin",
+    "BoatInsideEffectsOrderMixin",
+    "EntityBoatPassengerFluidsMixin",
+    "EntityClientAuthorityMoveMixin",
+    "EntityFallAccess",
+    "EntityFireMoveNativeMixin",
+    "EntityTeleportNativeMixin",
+    "FollowTemptationNativeMixin",
+    "GoalUtilsLimitMixin",
+    "LandRandomPosFleeMixin",
+    "LivingEntityBreathingMixin",
+    "LivingEntityResidualMixin",
+    "LivingEntityTemptationLoadMixin",
+    "MobEquipRestrictionMixin",
+    "MobLootFlagMixin",
+    "MobPathBudgetMixin",
+    "MoveControlLiquidMixin",
+    "MoveThroughVillageGoalDoorsMixin",
+    "NearestAttackableTargetGoalMixin",
+    "PathNavigationNativeMixin",
+    "PlayerPassengerGroundMixin",
+    "ProjectilePortalDelayMixin",
+    "ProjectileUtilNativeMixin",
+    "RandomStrollSwimRestrictionMixin",
+    "ServerPlayerRespawnModifiersMixin",
+    "ServerVehicleAuthorityMixin",
+    "SwimNodeEvaluatorBreachMixin",
+    "VehicleEntityPortalDelayMixin",
+    "VillagerBrainRefreshMixin",
+    "WalkNodeEvaluatorNativeMixin",
+    "mount.RaidMountMixin"
+  ],
+  "client": [
+    "client.ClientPacketListenerVehicleOnGroundMixin",
+    "client.LocalPlayerVehicleOnGroundMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

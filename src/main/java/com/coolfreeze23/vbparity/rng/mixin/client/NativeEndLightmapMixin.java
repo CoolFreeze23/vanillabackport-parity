@@ -59,7 +59,10 @@ public abstract class NativeEndLightmapMixin {
         this.minecraft.getProfiler().push("lightTex");
 
         float blockFactor = this.blockLightRedFlicker + 1.4F;
-        float skyFactor = 0.0F + EndFlashRenderer.calculateLightIntensity(this.minecraft, partialTicks);
+        // Native: sky_light_factor (the End type: 0) plus the End flash; attribute values when the environment system runs.
+        Float skyFactorAttr = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level,
+                com.coolfreeze23.vbparity.sweep.env.EnvAttributes.SKY_LIGHT_FACTOR, partialTicks);
+        float skyFactor = (skyFactorAttr != null ? skyFactorAttr : 0.0F) + EndFlashRenderer.calculateLightIntensity(this.minecraft, partialTicks);
         float brightnessOption = this.minecraft.options.gamma().get().floatValue();
         float darknessOption = this.minecraft.options.darknessEffectScale().get().floatValue();
         MobEffectInstance darkness = player.getEffect(MobEffects.DARKNESS);
@@ -79,10 +82,17 @@ public abstract class NativeEndLightmapMixin {
         }
         float bossDarkening = this.renderer.getDarkenWorldAmount(partialTicks);
 
-        float ambR = 0x3F / 255.0F, ambG = 0x47 / 255.0F, ambB = 0x3F / 255.0F;
-        float skyR = 0xAC / 255.0F, skyG = 0x60 / 255.0F, skyB = 0xCD / 255.0F;
-        float tintR = 0xFF / 255.0F, tintG = 0xD8 / 255.0F, tintB = 0x8C / 255.0F;
-        float nvC = 0x99 / 255.0F * nightVision;
+        int ambient = vbp$attr(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.AMBIENT_LIGHT_COLOR, partialTicks, 0xFF3F473F);
+        int skyColor = vbp$attr(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.SKY_LIGHT_COLOR, partialTicks, 0xFFAC60CD);
+        int tint = vbp$attr(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.BLOCK_LIGHT_TINT, partialTicks, 0xFFFFD88C);
+        int nvColor = vbp$attr(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.NIGHT_VISION_COLOR, partialTicks, 0xFF999999);
+        float ambR = (ambient >> 16 & 0xFF) / 255.0F, ambG = (ambient >> 8 & 0xFF) / 255.0F, ambB = (ambient & 0xFF) / 255.0F;
+        float skyR = (skyColor >> 16 & 0xFF) / 255.0F, skyG = (skyColor >> 8 & 0xFF) / 255.0F, skyB = (skyColor & 0xFF) / 255.0F;
+        float tintR = (tint >> 16 & 0xFF) / 255.0F, tintG = (tint >> 8 & 0xFF) / 255.0F, tintB = (tint & 0xFF) / 255.0F;
+        // Native uses one night vision colour per channel; the vanilla value is grey, as the 1.21.1 port assumed.
+        float nvC = (nvColor >> 16 & 0xFF) / 255.0F * nightVision;
+        float nvG = (nvColor >> 8 & 0xFF) / 255.0F * nightVision;
+        float nvB = (nvColor & 0xFF) / 255.0F * nightVision;
 
         for (int s = 0; s < 16; s++) {
             for (int b = 0; b < 16; b++) {
@@ -91,8 +101,8 @@ public abstract class NativeEndLightmapMixin {
                 float blockBrightness = vbp$brightness(blockLevel) * blockFactor;
                 float skyBrightness = vbp$brightness(skyLevel) * skyFactor;
                 float r = Math.max(ambR, nvC);
-                float g = Math.max(ambG, nvC);
-                float bl = Math.max(ambB, nvC);
+                float g = Math.max(ambG, nvG);
+                float bl = Math.max(ambB, nvB);
                 r += skyR * skyBrightness;
                 g += skyG * skyBrightness;
                 bl += skyB * skyBrightness;
@@ -136,5 +146,11 @@ public abstract class NativeEndLightmapMixin {
     @Unique
     private static int vbp$unorm8(float value) {
         return Mth.clamp((int) (Mth.clamp(value, 0.0F, 1.0F) * 255.0F + 0.5F), 0, 255);
+    }
+
+    @org.spongepowered.asm.mixin.Unique
+    private static int vbp$attr(ClientLevel level, com.coolfreeze23.vbparity.sweep.env.EnvAttribute<Integer> attribute, float partialTicks, int fallback) {
+        Integer value = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, attribute, partialTicks);
+        return value != null ? value : fallback;
     }
 }

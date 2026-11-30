@@ -297,7 +297,7 @@ public final class MiscGameTests {
         Vec3 start = helper.absoluteVec(new Vec3(4.5, 4.0, 4.5));
         pearl.setPos(start);
         pearl.setDeltaMovement(0.0, -0.7, 0.0);
-        pearl.setPortalCooldown();
+        pearl.setPortalCooldown(100); // a projectile's own cooldown is 2 ticks natively (RES-ENT-P03)
         level.addFreshEntity(pearl);
         double floorTop = helper.absoluteVec(new Vec3(0, 2, 0)).y;
         helper.succeedWhen(() -> {

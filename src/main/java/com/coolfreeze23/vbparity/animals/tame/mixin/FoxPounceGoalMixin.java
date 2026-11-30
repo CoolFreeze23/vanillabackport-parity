@@ -23,7 +23,7 @@ public abstract class FoxPounceGoalMixin {
         double biasedY = movement.y * upwardsBias;
         double len = Math.sqrt(direction * direction + biasedY * biasedY);
         if (len > 1.0E-5F) {
-            original.call(fox, (float) (Math.signum(-biasedY) * Math.acos(direction / len) * 180.0F / (float) Math.PI));
+            original.call(fox, (float) (Math.signum(-biasedY) * Math.acos(direction / len) * (180.0F / (float) Math.PI)));
         }
     }
 }

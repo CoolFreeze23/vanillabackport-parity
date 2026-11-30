@@ -35,6 +35,13 @@ public final class GardenMusic {
         if (screenHasMusic(minecraft)) {
             return 1.0F;
         }
+        // Native Minecraft.getMusicVolume: the camera's minecraft:audio/music_volume attribute when the
+        // environment-attribute system runs; the pale-garden sampling below otherwise.
+        Float attribute = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(minecraft.level,
+            com.coolfreeze23.vbparity.sweep.env.EnvAttributes.MUSIC_VOLUME, 1.0F);
+        if (attribute != null) {
+            return attribute;
+        }
         Map<Holder<Biome>, Double> weights = sample(minecraft);
         if (weights.isEmpty()) {
             return 1.0F;
@@ -57,6 +64,12 @@ public final class GardenMusic {
     public static boolean isSilent(Minecraft minecraft) {
         if (screenHasMusic(minecraft)) {
             return false;
+        }
+        com.coolfreeze23.vbparity.sweep.env.BackgroundMusic music = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(minecraft.level,
+            com.coolfreeze23.vbparity.sweep.env.EnvAttributes.BACKGROUND_MUSIC, 1.0F);
+        if (music != null && minecraft.player != null) {
+            boolean creative = minecraft.player.getAbilities().instabuild && minecraft.player.getAbilities().mayfly;
+            return music.select(creative, minecraft.player.isUnderWater()).isEmpty();
         }
         Map<Holder<Biome>, Double> weights = sample(minecraft);
         Holder<Biome> result = null;

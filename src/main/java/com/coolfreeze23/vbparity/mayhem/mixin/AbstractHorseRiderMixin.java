@@ -39,7 +39,8 @@ public abstract class AbstractHorseRiderMixin {
             zombie.finalizeSpawn(level, difficulty, reason, null);
             zombie.setItemSlot(EquipmentSlot.MAINHAND,
                 new ItemStack(VanillaBackport.COMMON_CONFIG.hasSpears.get() ? ModItems.IRON_SPEAR.get() : Items.IRON_SWORD));
-            zombie.startRiding(horse, false);
+            // native ZombieHorse: startRiding(this, false, false), no mount event (ENG-D01)
+            com.coolfreeze23.vbparity.engine.NativeRiding.silently(() -> zombie.startRiding(horse, false));
         }
     }
 }

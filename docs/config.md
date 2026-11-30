@@ -1,6 +1,6 @@
 # Config: `vbparity-common.toml`
 
-Every switch, generated from the code (320 switches). Unless the table says otherwise, a switch defaults to
+Every switch, generated from the code (420 switches). Unless the table says otherwise, a switch defaults to
 `true`: exactly like the current game. Set one to `false` to keep 1.21.1 behaviour for that part.
 Sections are the TOML tables.
 
@@ -96,6 +96,15 @@ Sections are the TOML tables.
 | `native_per_dimension_border` | `true` | Each dimension has its own world border; the shared border is copied into each dimension the first time a world loads. |
 | `native_structure_templates` | `true` | Structure template fixes of the current game (woodland mansion leaves). |
 | `native_air_predicates` | `true` | Worldgen checks for air also accept cave air and void air, as the current game's #air checks do. |
+| `native_mansion_rooms` | `true` | Woodland mansion upper floors pick their 1x1 rooms from all five rooms (the allium greenhouse 1x1_b5 generates). |
+| `native_shipwreck_height` | `true` | A shipwreck keeps the height its first chunk gave it in every other chunk it crosses, also after a reload. |
+| `native_block_age` | `true` | Ruined portal ageing keeps the slab type (top, double) and the wall and stair properties of the block it moss-covers. |
+| `native_keep_persistent_leaves` | `true` | Growing trees leave persistent (player-placed) leaves alone. |
+| `native_dungeon_mob_pick` | `true` | Dungeon spawners pick their mob with the current game's draw (one of skeleton, zombie, zombie, spider) while the monster room data map is the default one. |
+| `native_underwater_magma` | `true` | Underwater magma only replaces blocks covered on all sides by full faces (not next to lava, plants, slabs...). |
+| `native_locate_without_structures` | `true` | /locate structure finds nothing in worlds created with structures off. |
+| `native_generated_structure_dir` | `true` | Saved structure templates go to generated/<namespace>/structure (moved from the old structures folder once). |
+| `native_jigsaw_padding_check` | `true` | A jigsaw structure whose start piece is inside its dimension padding is not placed, as in the current game (datapacks only). |
 
 ## `[native_undead]`
 
@@ -108,7 +117,7 @@ Sections are the TOML tables.
 | `native_drowned_trident` | `true` | Drowned throw the trident they hold (enchantments apply) and loyalty tridents return to them. |
 | `native_drowned_riding` | `true` | Riding drowned don't show the swim pose and turn with any mob they ride. |
 | `native_baby_dimensions` | `true` | Baby zombies, husks, drowned, zombie villagers, zombified piglins, piglins, hoglins and zoglins have the current game's hitbox, eye height and seat. |
-| `native_villager_type_finalize` | `true` | Zombie villagers that already have villager data (structures, commands, saves) keep their type instead of taking the biome's. |
+| `native_villager_type_finalize` | `true` | Villagers and zombie villagers whose type is final (villager data from structures, commands or saves, bred babies, cured or converted villagers) keep it; every other villager takes its biome's type when it spawns, whatever the reason. |
 | `native_brain_follow_range` | `true` | Piglin, piglin brute, hoglin, zoglin, warden and breeze sensors use the follow range; brutes have follow range 12 and wardens 24 (applied at startup). |
 | `native_piglin_group_hunting` | `true` | Piglins start a hoglin hunt unless a visible piglin hunted recently (1.21.1: only when no other adult piglin is visible). |
 | `native_zoglin_babies` | `true` | Zoglins from eggs, commands and spawners are babies 20% of the time. |
@@ -343,6 +352,70 @@ Sections are the TOML tables.
 | `native_components` | `true` | The current game's item data components (consumable, equippable, tooltip_display, ... and the entity-variant ones). |
 | `native_entity_types` | `true` | Per-wood boat and chest boat entity types, splash_potion and lingering_potion, and the mannequin. Old boats and potions in saves are converted on load. |
 | `native_nbt_keys` | `true` | Entities and block entities read the current game's NBT keys (equipment, fall_distance, respawn, ...). |
+| `native_hurt_by_mob_memory` | `true` | A mob remembers who last hurt it across saves (last_hurt_by_mob), and the memory follows the attacker by UUID while it is unloaded, as in the current game (revenge targets and kill credit survive a reload). |
+| `native_conduit_target` | `true` | A conduit keeps its target by UUID (saved even while unresolved) and drops a resolved target that is dead or out of range before attacking, as in the current game. |
+| `native_structure_block_strict` | `true` | Structure blocks save the strict flag; a strict structure block places with the current game's strict placement (known shape, no neighbour or shape updates). |
+| `native_trial_spawner_configs` | `true` | The minecraft:trial_spawner datapack registry: trial spawner normal_config / ominous_config may name a registry entry, and the generated trial chambers use the registry entries (so datapacks can change them). |
+| `native_boat_type_compat` | `true` | Compatibility for the per-wood boat and potion types: EntityType.BOAT / CHEST_BOAT / POTION (and VB's custom boat types) still find the per-wood entities in entity lookups and entity-type predicates. |
+| `native_item_spawn_components` | `true` | Entities made from items take the item's custom_data as their data compound; spawn-egg babies take the egg's components before they are added; the spawn egg's entity_place event is at the spawn position. |
+| `native_bounce_game_event` | `true` | Bounces on slime blocks, beds and shelf mushrooms emit the current game's minecraft:bounce game event instead of hit_ground (hit_ground is ignored while sneaking; bounce is not). |
+| `native_sensor_ranges` | `true` | Every brain mob's sensors use its follow range, and the shared targeting conditions keep the range of the last mob whose sensor ticked, exactly as in the current game. Farm warning: mobs' sight ranges change. |
+| `native_float_constants` | `true` | Values the current game uses where this game's code differs: a mob following a path reaches its next node by the block-centre test (node + 0.5, strictly closer than its waypoint distance), also for mobs 1 block wide or more. |
+| `native_wall_gate_support` | `true` | Walls and fence gates remain the supporting block for movement queries (getBlockPosBelowThatAffectsMyMovement), matching the current game instead of reading the block beneath them when yOffset > 0.5. |
+
+## `[sweep_env]`
+
+| Switch | Default | What it does |
+|---|---|---|
+| `native_environment_attributes` | `true` | The current game's environment attributes: dimension types, biomes, timelines and weather drive sky light (and so monster spawning light and day/night checks), beds and respawn anchors, undead burning, bees, cats, creaking hearts, eyeblossoms, firefly bushes, turtle eggs, surface slimes, villager schedules, patrols, raids, piglin zombification, water evaporation, fast lava, fire burnout, snow golems, nether portal piglins, the daylight detector, environment loot conditions, and on the client the sky, sun, moon, stars, sunrise, clouds and fog colours. Datapack timelines, dimension-type and biome "attributes" then change these as in the current game. Farm warning: the day/night sky light follows the native keyframes, so mob farms, daylight detectors and bees run on slightly different times. Off: 1.21.1. |
+
+## `[sweep_mobs]`
+
+| Switch | Default | What it does |
+|---|---|---|
+| `native_shear_flow` | `true` | Shears and shears dispensers shear sheep, mooshrooms, snow golems and bogged the way the current game does: the mob drops its shearing loot once, with no second pass that re-creates the drops and draws extra random numbers (NeoForge's IShearable path). |
+| `native_explosion_block_particles` | `true` | Explosions send the current game's block particles (poof and smoke for ordinary explosions, an enchantment's block_particles list, none for wind charges) to clients that have this mod. |
+| `native_collar_dye_component` | `true` | Wolf and cat collars can be dyed with any item in the collar-dye tags that has a dye component, not only dye items. |
+
+## `[residual_entity]`
+
+| Switch | Default | What it does |
+|---|---|---|
+| `native_portal_cooldowns` | `true` | Boats and minecarts wait 10 ticks, projectiles 2, before they can use a portal again (1.21.1: 300 for both). Farm warning: portal item lines move faster. |
+| `native_fire_immune_ticks` | `true` | Entities that are not burning rest at 0 fire ticks (1.21.1: -1), so a lightning strike sets a mob on fire for one tick, not 8 seconds. |
+| `native_mount_events` | `true` | Loading, relogging, portal travel, conversions and jockey spawns put riders back on without the entity_mount game event and the started_riding trigger. |
+| `native_entity_teleport` | `true` | /tp of non-player entities sets the motion on absolute axes to 0 and takes the riders along across dimensions; spectators follow the entity they spectate through portals; vehicles with a player who has not seen the credits cannot leave the End; nothing can ride an entity that is not saved. |
+| `native_boat_passenger_fluids` | `true` | The part of a boat passenger above the boat touches water and lava (waterfalls, boats on lava), as in the current game. |
+| `native_fire_sounds` | `true` | The fire extinguish fizz plays for silent entities too, and a water potion hisses when the target is burning now. |
+| `native_rotation_clamp` | `true` | Every pitch is wrapped and clamped to -90..90 degrees. |
+| `native_vehicle_client_authority` | `true` | A vehicle steered by a player is client-authoritative as in the current game: the server takes on-ground and fall damage from the client's move (clients with this mod send the on-ground flag in a vbparity:vehicle_on_ground payload; vanilla clients keep the 1.21.1 server simulation). |
+| `native_breathing` | `true` | Air and drowning as in the current game: no random draws on land or for bubble particles on the server, and Water Breathing, Conduit Power, creative players and lava refill air. While on, NeoForge's LivingBreatheEvent and LivingDrownEvent are not fired. |
+| `native_input_order` | `true` | Mobs decay their movement input before their AI runs, so they walk at the current game's speed (2% faster than 1.21.1). Farm warning. |
+| `native_steered_no_ai` | `true` | A mount steered by a player runs no AI on the server. |
+| `native_effect_particle_rng` | `true` | Effect particles draw no random numbers on the server. |
+| `native_poof_particles` | `true` | Death poof particles start ten times their velocity back, as in the current game (client). |
+| `native_dismount_free_position` | `true` | A rider whose vehicle is gone or stands in a portal is moved to the nearest free spot. |
+| `native_equipment_tick` | `true` | A lodestone compass held or worn by a mob or armor stand loses its target when the lodestone is gone. |
+| `native_feeding_eat_sound` | `true` | Feeding a frog plays its eat sound; goats and sniffers play it twice, as in the current game. |
+| `native_mount_rotation_snap` | `true` | A rider added to a horse, donkey, mule, camel or llama faces the mount's view direction at once. |
+| `native_projectile_hit_test` | `true` | Thrown and hurting projectiles stop at the real impact point, their hit margin grows from 0 to 0.3 over the first ticks, and they hit the world border. |
+| `native_path_budget` | `true` | The path-finder budget follows the follow range (spawn bonus, zombie bonus, NBT, /attribute), with a 16-block minimum path length. |
+| `native_path_recompute` | `true` | A block update next to a mob that cannot update its path (mid-jump) delays the recompute instead of deleting the path. |
+| `native_big_mob_paths` | `true` | Mobs wider than one block avoid diagonals past costly nodes and pay at most 4 next to danger, as in the current game. |
+| `native_swim_paths` | `true` | Dolphins plan breaching nodes in the air just above water. |
+| `native_move_control_liquid` | `true` | A mob that jumped steers again as soon as it is in water or lava. |
+| `native_neighbour_path_types` | `true` | A path node is a water border only next to water itself, not next to any waterlogged block (NeoForge's fluid hook). Farm warning. |
+| `native_waypoint_arrival` | `true` | Mobs reach a path node at its centre (node + 0.5) as in the current game, and every water-bound mob uses the 0.5 vertical tolerance. |
+| `native_home_bias` | `true` | Restricted vanilla mobs (leashed mobs, wandering traders, elder guardians) bias random positions with fractional offsets; fleeing from the mob's own position picks a random direction; positions above the build limit are rejected. |
+| `native_target_search_area` | `true` | Mobs look for non-player targets in a cube of their follow range and use their live follow range. Farm warning. |
+| `native_village_walk_doors` | `true` | A zombie's navigation can open doors after its first village walk, as in the current game. |
+| `native_panic_stops_path` | `true` | Vanilla brain mobs stop their current path when they start to panic. |
+| `native_swim_stroll_restriction` | `true` | Swimming brain mobs pick random swim targets inside their leash or home restriction. |
+| `native_temptation_memory` | `true` | is_tempted is erased after a temptation (not saved as false), and a saved false no longer blocks temptation. |
+| `native_sensor_start_delay` | `true` | Every vanilla brain mob draws its sensors' start delays from its own random, as in the current game. |
+| `native_villager_brain_refresh` | `true` | A villager's brain refresh (profession change, growing up) keeps only saved memories and restarts its sensors. |
+| `native_respawn_keeps_modifiers` | `true` | Permanent attribute modifiers are kept when a player leaves the End through the exit portal. |
+| `native_passenger_on_ground` | `true` | A player riding anything is never on the ground (no sweep attacks from a mount or boat). |
 
 ## `[native_client_changes]`
 
@@ -363,9 +436,61 @@ Sections are the TOML tables.
 | `native_border_vignette` | `true` | World-border warning vignette blends its colour and uses the current game's moving-border reach. |
 | `native_lang` | `true` | Current-game wording for vanilla text (built-in resource pack). |
 | `native_baked_beds_signs` | `true` | Beds and signs are drawn as block models with smooth lighting, as in the current game. |
-| `native_graphics_options` | `true` | Current-game graphics options (presets, texture filtering and the rest). |
+| `native_graphics_options` | `true` | Current-game options and option screens: graphics preset, cutout leaves, vignette, weather radius, inactivity FPS limit, cursor changes, exclusive fullscreen, toggle attack/use, sprint window, invert mouse X, high-contrast block outline, with the current game's rows and section headers. |
+| `native_chunk_fade` | `true` | Chunk sections fade in from the fog colour when they first appear (the current game's "Chunk Fade" option). |
+| `native_texture_filtering` | `true` | Terrain textures are sampled like the current game (anti-aliased texel edges; RGSS and anisotropic filtering options). |
+| `native_profile_head` | `true` | /fetchprofile shows the player's head in front of the name, as in the current game (clients with this add-on). |
 | `native_debug_screen` | `true` | The F3 debug screen shows the current game's entries and layout. |
 | `native_screens` | `true` | Container screens (layouts, labels, widgets) match the current game. |
 | `native_sound_engine` | `true` | Sound engine and subtitle overlay behave as in the current game. |
 | `native_hand_animation` | `true` | First-person hand and item animations match the current game. |
 | `native_block_entity_renderers` | `true` | Block-entity renderers (chests, bells, banners, sign text...) match the current game. |
+| `native_menu_data` | `true` | Menus use the current game's server data: the smithing table's recipe-error flag, the stonecutter's recipe list (order and filtering, sent to clients with this add-on) and the mount saddle slot from the can_equip_saddle entity tag. |
+| `native_world_options` | `true` | The current game's World Options screen (difficulty, in-world game rule editor, game mode, commands, restrictions); the server answers the game-rule query and set packets of clients with this add-on. |
+| `native_ui_sounds` | `true` | The current game's UI sound category: button clicks, toasts and other interface sounds have their own volume slider, keep playing while paused, and the sliders play previews on the title screen. |
+
+## `[native_engine]`
+
+| Switch | Default | What it does |
+|---|---|---|
+| `native_clock_before_levels` | `true` | The overworld day time and the datapack and End clocks advance once per server tick after the tick functions and before any dimension ticks, as the current game's clock manager does (1.21.1 advanced the day time in the middle of the overworld tick). Sleeping then ends exactly on the wake-up time and sky darkening, daylight detectors and spawn light change on the native tick. FARM WARNING: day-time-driven clocks and daylight-detector timers run one tick earlier than in 1.21.1. |
+| `native_players_always_tick` | `true` | Every player is ticked by its dimension, also when its chunk is not entity-ticking (spectators that generate no chunks, the tick after a teleport into a chunk that is not ticking yet). |
+| `native_spawning_chunks` | `true` | The spawning-chunk loop of the current game: every chunk within 128 blocks of a player gains inhabited time (regional difficulty) even when it is only block-ticking, and the per-tick shuffle only covers those chunks. |
+| `native_impulse_sync` | `true` | An entity pushed in a loaded chunk outside the simulation distance is sent to clients at once, as in the current game. |
+| `native_item_spawn_random` | `true` | A dropped item's initial motion comes from the item's own random source, not the level's (random order only). |
+| `native_blocklike_explosion_rules` | `true` | Armor stands, paintings, item frames and leash knots follow the current game's explosion rules: wind charges never move them, block-keeping explosions with mobGriefing off and explosions from an entity in water leave hanging entities alone, and with mobGriefing off no damage caused by a mob breaks them. FARM WARNING: item-frame and armor-stand displays survive creepers on servers with mobGriefing off. |
+| `native_explosion_push` | `true` | Explosion knockback goes through each entity's push (wind charges are not moved, arrows stuck in a block stay put, hanging entities break, fixed item frames do not) and every pushed entity is synced to clients at once, as in the current game. |
+| `native_explosion_redirects_projectiles` | `true` | An explosion that reaches a fireball or a wind charge makes the explosion's cause its owner (none for an unowned blast). |
+| `native_explosion_centre_entity` | `true` | An entity exactly at an explosion's centre is still damaged (with no knockback), as in the current game. |
+| `native_explosion_exposure_once` | `true` | Explosion knockback uses the exposure measured before the damage (a mob that teleports when hurt keeps it). |
+| `native_explosion_fire_random` | `true` | Fire placed by explosions draws from the level's random source (random order only). |
+| `native_strider_lava_collision` | `true` | Striders stand on a lava source even when more lava is right above it. |
+| `native_projectile_border_hit` | `true` | Thrown items, fireballs, shulker bullets, llama spit, firework rockets and fishing hooks hit the world border instead of flying through it; a fishing hook bounces back. Ender pearls thrown at the border land inside it. |
+| `native_portal_fall_reset` | `true` | A player falling through an end portal or end gateway (or a nether portal while players_nether_portal_default_delay is 0) has its fall distance reset, as in the current game. |
+| `native_no_physics_collision_reset` | `true` | A no-physics move (spectators, returning tridents) clears the collision flags. |
+| `native_border_clamp` | `true` | Positions clamped to the world border (nether portal exits) use the current game's 0.00001-block margin instead of one block. |
+| `native_border_previous_tick_bounds` | `true` | A world border moving in ticks reports last tick's bounds (collision, damage, warnings), one tick behind its size, as natively. |
+| `native_dragon_part_lookups` | `true` | Entity searches list an ender dragon's parts right after the dragon (only when the dragon itself matches) and never return the parts of the excluded dragon, as in the current game (selectors with limit= and type=). |
+| `native_particle_position_context` | `true` | Particles collide with blocks as seen from their own height (they pass under scaffolding tops), as in the current game. |
+| `native_equip_events` | `true` | Saddles and harnesses give the equip vibration (not unequip), and saddling or unsaddling a mount through its inventory or a dispenser vibrates, as in the current game. |
+| `native_jukebox_removal_stop` | `true` | A jukebox that is removed or unloaded stops its song and tells allays it stopped, as in the current game. |
+| `native_client_move_authority` | `false` | Client side only: entities the client does not control (items, orbs, falling blocks) keep their velocity on collisions and skip fall checks between server updates, as in the current game. Off by default: purely a client prediction detail. |
+
+## `[native_data_code]`
+
+| Switch | Default | What it does |
+|---|---|---|
+| `native_stepping_on_ground` | `true` | stepping_on predicates only match an entity that is on the ground (Light as a Rabbit while sinking in powder snow does not count). |
+| `native_grant_everything_quiet` | `true` | /advancement grant <targets> everything shows no toasts. |
+| `native_award_order` | `true` | Advancements completed by the same event are awarded in the current game's fixed order (by advancement and criterion). |
+| `native_inventory_slot_count` | `true` | inventory_changed counts the player's body and saddle slots as empty slots (43 slots). |
+| `native_explosion_fall_trigger` | `true` | fall_after_explosion uses the last explosion's own impact point and cause, consumed by the next fall. |
+| `native_reward_luck` | `true` | Advancement reward loot is rolled without the player's luck. |
+| `native_effects_changed_batch` | `true` | Removing several effects at once (milk, totems, death) fires effects_changed once, after all are removed. |
+| `native_cube_mob_predicate` | `true` | The native cube_mob entity predicate also matches sulfur cubes. |
+| `native_smelt_stack_cap` | `true` | The furnace_smelt loot function caps its result at the item's max stack size. |
+| `native_enchant_randomly_compat` | `true` | enchant_randomly with only_compatible finds no enchantment for an enchanted book. |
+| `native_recipe_format` | `true` | Recipes in the current game's JSON format load (string ingredients, optional smithing slots, files starting with _, data-driven special recipes). |
+| `native_recipe_order` | `true` | When several recipes match, the one with the smallest id wins, as in the current game. |
+| `native_empty_tag_ingredients` | `true` | A recipe ingredient whose tag is empty matches nothing (not a barrier). |
+| `native_recipe_command_count` | `true` | /recipe give and take report the number of recipe book entries, as in the current game. |

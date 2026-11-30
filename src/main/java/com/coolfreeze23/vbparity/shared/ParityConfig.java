@@ -91,6 +91,15 @@ public final class ParityConfig {
     public static final ModConfigSpec.BooleanValue NATIVE_PER_DIMENSION_BORDER;
     public static final ModConfigSpec.BooleanValue NATIVE_STRUCTURE_TEMPLATES;
     public static final ModConfigSpec.BooleanValue NATIVE_AIR_PREDICATES;
+    public static final ModConfigSpec.BooleanValue NATIVE_MANSION_ROOMS;
+    public static final ModConfigSpec.BooleanValue NATIVE_SHIPWRECK_HEIGHT;
+    public static final ModConfigSpec.BooleanValue NATIVE_BLOCK_AGE;
+    public static final ModConfigSpec.BooleanValue NATIVE_KEEP_PERSISTENT_LEAVES;
+    public static final ModConfigSpec.BooleanValue NATIVE_DUNGEON_MOB_PICK;
+    public static final ModConfigSpec.BooleanValue NATIVE_UNDERWATER_MAGMA;
+    public static final ModConfigSpec.BooleanValue NATIVE_LOCATE_WITHOUT_STRUCTURES;
+    public static final ModConfigSpec.BooleanValue NATIVE_GENERATED_STRUCTURE_DIR;
+    public static final ModConfigSpec.BooleanValue NATIVE_JIGSAW_PADDING_CHECK;
     public static final ModConfigSpec.BooleanValue NATIVE_ANGER_KILL_CREDIT;
     public static final ModConfigSpec.BooleanValue NATIVE_SUN_BURN;
     public static final ModConfigSpec.BooleanValue NATIVE_MOB_ITEM_PICKUP;
@@ -184,6 +193,11 @@ public final class ParityConfig {
     public static final ModConfigSpec.BooleanValue NATIVE_ANIMAL_DISMOUNT;
     public static final ModConfigSpec.BooleanValue NATIVE_GIFT_LOOT;
     public static final ModConfigSpec.BooleanValue NATIVE_ARMADILLO_SHEDDING;
+    // v-sweep mobs
+    public static final ModConfigSpec.BooleanValue NATIVE_SHEAR_FLOW;
+    public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_BLOCK_PARTICLES;
+    public static final ModConfigSpec.BooleanValue NATIVE_COLLAR_DYE_COMPONENT;
+
     public static final ModConfigSpec.BooleanValue NATIVE_SHEARING_LOOT;
     public static final ModConfigSpec.BooleanValue NATIVE_SHEEP_LOOT;
     public static final ModConfigSpec.BooleanValue NATIVE_BAT_SPAWNING;
@@ -310,17 +324,66 @@ public final class ParityConfig {
     // vanilla-systems: text and SNBT (systems.text)
     public static final ModConfigSpec.BooleanValue NATIVE_TEXT_COMPONENTS;
     public static final ModConfigSpec.BooleanValue NATIVE_SNBT;
+    // v-sweep environment attributes (sweep.env)
+    public static final ModConfigSpec.BooleanValue NATIVE_ENVIRONMENT_ATTRIBUTES;
     // vanilla-systems: data components (systems.component)
     public static final ModConfigSpec.BooleanValue NATIVE_COMPONENTS;
     // vanilla-systems: entity types and NBT keys (systems.entity)
     public static final ModConfigSpec.BooleanValue NATIVE_ENTITY_TYPES;
     public static final ModConfigSpec.BooleanValue NATIVE_NBT_KEYS;
+    // v-sweep systems
+    public static final ModConfigSpec.BooleanValue NATIVE_HURT_BY_MOB_MEMORY;
+    public static final ModConfigSpec.BooleanValue NATIVE_CONDUIT_TARGET;
+    public static final ModConfigSpec.BooleanValue NATIVE_STRUCTURE_BLOCK_STRICT;
+    public static final ModConfigSpec.BooleanValue NATIVE_TRIAL_SPAWNER_CONFIGS;
+    public static final ModConfigSpec.BooleanValue NATIVE_BOAT_TYPE_COMPAT;
+    public static final ModConfigSpec.BooleanValue NATIVE_ITEM_SPAWN_COMPONENTS;
+    public static final ModConfigSpec.BooleanValue NATIVE_BOUNCE_GAME_EVENT;
+    public static final ModConfigSpec.BooleanValue NATIVE_SENSOR_RANGES;
+    public static final ModConfigSpec.BooleanValue NATIVE_FLOAT_CONSTANTS;
+    public static final ModConfigSpec.BooleanValue NATIVE_WALL_GATE_SUPPORT;
     // @@core-decl
     // @@command-decl
     // @@time-decl
     // @@text-decl
     // @@component-decl
     // @@entity-decl
+    // residual entity
+    public static final ModConfigSpec.BooleanValue NATIVE_PORTAL_COOLDOWNS;
+    public static final ModConfigSpec.BooleanValue NATIVE_FIRE_IMMUNE_TICKS;
+    public static final ModConfigSpec.BooleanValue NATIVE_MOUNT_EVENTS;
+    public static final ModConfigSpec.BooleanValue NATIVE_ENTITY_TELEPORT;
+    public static final ModConfigSpec.BooleanValue NATIVE_BOAT_PASSENGER_FLUIDS;
+    public static final ModConfigSpec.BooleanValue NATIVE_FIRE_SOUNDS;
+    public static final ModConfigSpec.BooleanValue NATIVE_ROTATION_CLAMP;
+    public static final ModConfigSpec.BooleanValue NATIVE_VEHICLE_CLIENT_AUTHORITY;
+    public static final ModConfigSpec.BooleanValue NATIVE_BREATHING;
+    public static final ModConfigSpec.BooleanValue NATIVE_INPUT_ORDER;
+    public static final ModConfigSpec.BooleanValue NATIVE_STEERED_NO_AI;
+    public static final ModConfigSpec.BooleanValue NATIVE_EFFECT_PARTICLE_RNG;
+    public static final ModConfigSpec.BooleanValue NATIVE_POOF_PARTICLES;
+    public static final ModConfigSpec.BooleanValue NATIVE_DISMOUNT_FREE_POSITION;
+    public static final ModConfigSpec.BooleanValue NATIVE_EQUIPMENT_TICK;
+    public static final ModConfigSpec.BooleanValue NATIVE_FEEDING_EAT_SOUND;
+    public static final ModConfigSpec.BooleanValue NATIVE_MOUNT_ROTATION_SNAP;
+    public static final ModConfigSpec.BooleanValue NATIVE_PROJECTILE_HIT_TEST;
+    public static final ModConfigSpec.BooleanValue NATIVE_PATH_BUDGET;
+    public static final ModConfigSpec.BooleanValue NATIVE_PATH_RECOMPUTE;
+    public static final ModConfigSpec.BooleanValue NATIVE_BIG_MOB_PATHS;
+    public static final ModConfigSpec.BooleanValue NATIVE_SWIM_PATHS;
+    public static final ModConfigSpec.BooleanValue NATIVE_MOVE_CONTROL_LIQUID;
+    public static final ModConfigSpec.BooleanValue NATIVE_NEIGHBOUR_PATH_TYPES;
+    public static final ModConfigSpec.BooleanValue NATIVE_WAYPOINT_ARRIVAL;
+    public static final ModConfigSpec.BooleanValue NATIVE_HOME_BIAS;
+    public static final ModConfigSpec.BooleanValue NATIVE_TARGET_SEARCH_AREA;
+    public static final ModConfigSpec.BooleanValue NATIVE_VILLAGE_WALK_DOORS;
+    public static final ModConfigSpec.BooleanValue NATIVE_PANIC_STOPS_PATH;
+    public static final ModConfigSpec.BooleanValue NATIVE_SWIM_STROLL_RESTRICTION;
+    public static final ModConfigSpec.BooleanValue NATIVE_TEMPTATION_MEMORY;
+    public static final ModConfigSpec.BooleanValue NATIVE_SENSOR_START_DELAY;
+    public static final ModConfigSpec.BooleanValue NATIVE_VILLAGER_BRAIN_REFRESH;
+    public static final ModConfigSpec.BooleanValue NATIVE_RESPAWN_KEEPS_MODIFIERS;
+    public static final ModConfigSpec.BooleanValue NATIVE_PASSENGER_ON_GROUND;
 
     public static final ModConfigSpec.BooleanValue NATIVE_BREATH_BAR;
     public static final ModConfigSpec.BooleanValue NATIVE_SOUND_DATA;
@@ -338,11 +401,54 @@ public final class ParityConfig {
     public static final ModConfigSpec.BooleanValue NATIVE_LANG;
     public static final ModConfigSpec.BooleanValue NATIVE_BAKED_BEDS_SIGNS;
     public static final ModConfigSpec.BooleanValue NATIVE_GRAPHICS_OPTIONS;
+    public static final ModConfigSpec.BooleanValue NATIVE_CHUNK_FADE;
+    public static final ModConfigSpec.BooleanValue NATIVE_TEXTURE_FILTERING;
+    public static final ModConfigSpec.BooleanValue NATIVE_PROFILE_HEAD;
     public static final ModConfigSpec.BooleanValue NATIVE_DEBUG_SCREEN;
     public static final ModConfigSpec.BooleanValue NATIVE_SCREENS;
     public static final ModConfigSpec.BooleanValue NATIVE_SOUND_ENGINE;
     public static final ModConfigSpec.BooleanValue NATIVE_HAND_ANIMATION;
     public static final ModConfigSpec.BooleanValue NATIVE_BLOCK_ENTITY_RENDERERS;
+    public static final ModConfigSpec.BooleanValue NATIVE_MENU_DATA;
+    public static final ModConfigSpec.BooleanValue NATIVE_WORLD_OPTIONS;
+    public static final ModConfigSpec.BooleanValue NATIVE_UI_SOUNDS;
+    public static final ModConfigSpec.BooleanValue NATIVE_CLOCK_BEFORE_LEVELS;
+    public static final ModConfigSpec.BooleanValue NATIVE_PLAYERS_ALWAYS_TICK;
+    public static final ModConfigSpec.BooleanValue NATIVE_SPAWNING_CHUNKS;
+    public static final ModConfigSpec.BooleanValue NATIVE_IMPULSE_SYNC;
+    public static final ModConfigSpec.BooleanValue NATIVE_ITEM_SPAWN_RANDOM;
+    public static final ModConfigSpec.BooleanValue NATIVE_BLOCKLIKE_EXPLOSION_RULES;
+    public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_PUSH;
+    public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_REDIRECTS_PROJECTILES;
+    public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_CENTRE_ENTITY;
+    public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_EXPOSURE_ONCE;
+    public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_FIRE_RANDOM;
+    public static final ModConfigSpec.BooleanValue NATIVE_STRIDER_LAVA_COLLISION;
+    public static final ModConfigSpec.BooleanValue NATIVE_PROJECTILE_BORDER_HIT;
+    public static final ModConfigSpec.BooleanValue NATIVE_PORTAL_FALL_RESET;
+    public static final ModConfigSpec.BooleanValue NATIVE_NO_PHYSICS_COLLISION_RESET;
+    public static final ModConfigSpec.BooleanValue NATIVE_BORDER_CLAMP;
+    public static final ModConfigSpec.BooleanValue NATIVE_BORDER_PREVIOUS_TICK_BOUNDS;
+    public static final ModConfigSpec.BooleanValue NATIVE_DRAGON_PART_LOOKUPS;
+    public static final ModConfigSpec.BooleanValue NATIVE_PARTICLE_POSITION_CONTEXT;
+    public static final ModConfigSpec.BooleanValue NATIVE_EQUIP_EVENTS;
+    public static final ModConfigSpec.BooleanValue NATIVE_JUKEBOX_REMOVAL_STOP;
+    public static final ModConfigSpec.BooleanValue NATIVE_CLIENT_MOVE_AUTHORITY;
+    // residual data code: advancements, loot functions, recipes
+    public static final ModConfigSpec.BooleanValue NATIVE_STEPPING_ON_GROUND;
+    public static final ModConfigSpec.BooleanValue NATIVE_GRANT_EVERYTHING_QUIET;
+    public static final ModConfigSpec.BooleanValue NATIVE_AWARD_ORDER;
+    public static final ModConfigSpec.BooleanValue NATIVE_INVENTORY_SLOT_COUNT;
+    public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_FALL_TRIGGER;
+    public static final ModConfigSpec.BooleanValue NATIVE_REWARD_LUCK;
+    public static final ModConfigSpec.BooleanValue NATIVE_EFFECTS_CHANGED_BATCH;
+    public static final ModConfigSpec.BooleanValue NATIVE_CUBE_MOB_PREDICATE;
+    public static final ModConfigSpec.BooleanValue NATIVE_SMELT_STACK_CAP;
+    public static final ModConfigSpec.BooleanValue NATIVE_ENCHANT_RANDOMLY_COMPAT;
+    public static final ModConfigSpec.BooleanValue NATIVE_RECIPE_FORMAT;
+    public static final ModConfigSpec.BooleanValue NATIVE_RECIPE_ORDER;
+    public static final ModConfigSpec.BooleanValue NATIVE_EMPTY_TAG_INGREDIENTS;
+    public static final ModConfigSpec.BooleanValue NATIVE_RECIPE_COMMAND_COUNT;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -519,6 +625,24 @@ public final class ParityConfig {
             .define("native_structure_templates", true);
         NATIVE_AIR_PREDICATES = b.comment("Worldgen checks for air also accept cave air and void air, as the current game's #air checks do.")
             .define("native_air_predicates", true);
+        NATIVE_MANSION_ROOMS = b.comment("Woodland mansion upper floors pick their 1x1 rooms from all five rooms (the allium greenhouse 1x1_b5 generates).")
+            .define("native_mansion_rooms", true);
+        NATIVE_SHIPWRECK_HEIGHT = b.comment("A shipwreck keeps the height its first chunk gave it in every other chunk it crosses, also after a reload.")
+            .define("native_shipwreck_height", true);
+        NATIVE_BLOCK_AGE = b.comment("Ruined portal ageing keeps the slab type (top, double) and the wall and stair properties of the block it moss-covers.")
+            .define("native_block_age", true);
+        NATIVE_KEEP_PERSISTENT_LEAVES = b.comment("Growing trees leave persistent (player-placed) leaves alone.")
+            .define("native_keep_persistent_leaves", true);
+        NATIVE_DUNGEON_MOB_PICK = b.comment("Dungeon spawners pick their mob with the current game's draw (one of skeleton, zombie, zombie, spider) while the monster room data map is the default one.")
+            .define("native_dungeon_mob_pick", true);
+        NATIVE_UNDERWATER_MAGMA = b.comment("Underwater magma only replaces blocks covered on all sides by full faces (not next to lava, plants, slabs...).")
+            .define("native_underwater_magma", true);
+        NATIVE_LOCATE_WITHOUT_STRUCTURES = b.comment("/locate structure finds nothing in worlds created with structures off.")
+            .define("native_locate_without_structures", true);
+        NATIVE_GENERATED_STRUCTURE_DIR = b.comment("Saved structure templates go to generated/<namespace>/structure (moved from the old structures folder once).")
+            .define("native_generated_structure_dir", true);
+        NATIVE_JIGSAW_PADDING_CHECK = b.comment("A jigsaw structure whose start piece is inside its dimension padding is not placed, as in the current game (datapacks only).")
+            .define("native_jigsaw_padding_check", true);
         b.pop();
         b.comment("Native zombie, skeleton, piglin-family and mace behaviour of the current game. On = exactly like the current game; off = 1.21.1 behaviour.")
             .push("native_undead");
@@ -538,7 +662,8 @@ public final class ParityConfig {
             .define("native_drowned_riding", true);
         NATIVE_BABY_DIMENSIONS = b.comment("Baby zombies, husks, drowned, zombie villagers, zombified piglins, piglins, hoglins and zoglins have the current game's hitbox, eye height and seat.")
             .define("native_baby_dimensions", true);
-        NATIVE_VILLAGER_TYPE_FINALIZE = b.comment("Zombie villagers that already have villager data (structures, commands, saves) keep their type instead of taking the biome's.")
+        NATIVE_VILLAGER_TYPE_FINALIZE = b.comment("Villagers and zombie villagers whose type is final (villager data from structures, commands or saves, bred babies,",
+                "cured or converted villagers) keep it; every other villager takes its biome's type when it spawns, whatever the reason.")
             .define("native_villager_type_finalize", true);
         NATIVE_BRAIN_FOLLOW_RANGE = b.comment("Piglin, piglin brute, hoglin, zoglin, warden and breeze sensors use the follow range; brutes have follow range 12 and wardens 24 (applied at startup).")
             .define("native_brain_follow_range", true);
@@ -1030,6 +1155,131 @@ public final class ParityConfig {
         // @@text-init
         // @@component-init
         // @@entity-init
+        // v-sweep systems
+        NATIVE_HURT_BY_MOB_MEMORY = b.comment("A mob remembers who last hurt it across saves (last_hurt_by_mob), and the memory follows the attacker",
+                "by UUID while it is unloaded, as in the current game (revenge targets and kill credit survive a reload).")
+            .define("native_hurt_by_mob_memory", true);
+        NATIVE_CONDUIT_TARGET = b.comment("A conduit keeps its target by UUID (saved even while unresolved) and drops a resolved target that is dead",
+                "or out of range before attacking, as in the current game.")
+            .define("native_conduit_target", true);
+        NATIVE_STRUCTURE_BLOCK_STRICT = b.comment("Structure blocks save the strict flag; a strict structure block places with the current game's strict",
+                "placement (known shape, no neighbour or shape updates).")
+            .define("native_structure_block_strict", true);
+        NATIVE_TRIAL_SPAWNER_CONFIGS = b.comment("The minecraft:trial_spawner datapack registry: trial spawner normal_config / ominous_config may name a",
+                "registry entry, and the generated trial chambers use the registry entries (so datapacks can change them).")
+            .define("native_trial_spawner_configs", true);
+        NATIVE_BOAT_TYPE_COMPAT = b.comment("Compatibility for the per-wood boat and potion types: EntityType.BOAT / CHEST_BOAT / POTION (and VB's",
+                "custom boat types) still find the per-wood entities in entity lookups and entity-type predicates.")
+            .define("native_boat_type_compat", true);
+        NATIVE_ITEM_SPAWN_COMPONENTS = b.comment("Entities made from items take the item's custom_data as their data compound; spawn-egg babies take the",
+                "egg's components before they are added; the spawn egg's entity_place event is at the spawn position.")
+            .define("native_item_spawn_components", true);
+        NATIVE_BOUNCE_GAME_EVENT = b.comment("Bounces on slime blocks, beds and shelf mushrooms emit the current game's minecraft:bounce game event",
+                "instead of hit_ground (hit_ground is ignored while sneaking; bounce is not).")
+            .define("native_bounce_game_event", true);
+        NATIVE_SENSOR_RANGES = b.comment("Every brain mob's sensors use its follow range, and the shared targeting conditions keep the range of the",
+                "last mob whose sensor ticked, exactly as in the current game. Farm warning: mobs' sight ranges change.")
+            .define("native_sensor_ranges", true);
+        NATIVE_FLOAT_CONSTANTS = b.comment("Values the current game uses where this game's code differs: a mob following a path reaches its next node",
+                "by the block-centre test (node + 0.5, strictly closer than its waypoint distance), also for mobs 1 block wide or more.")
+            .define("native_float_constants", true);
+        NATIVE_WALL_GATE_SUPPORT = b.comment("Walls and fence gates remain the supporting block for movement queries (getBlockPosBelowThatAffectsMyMovement),",
+                "matching the current game instead of reading the block beneath them when yOffset > 0.5.")
+            .define("native_wall_gate_support", true);
+        b.pop();
+        // v-sweep environment attributes
+        b.push("sweep_env");
+        NATIVE_ENVIRONMENT_ATTRIBUTES = b.comment("The current game's environment attributes: dimension types, biomes, timelines and weather drive sky light",
+                "(and so monster spawning light and day/night checks), beds and respawn anchors, undead burning, bees, cats, creaking",
+                "hearts, eyeblossoms, firefly bushes, turtle eggs, surface slimes, villager schedules, patrols, raids, piglin zombification,",
+                "water evaporation, fast lava, fire burnout, snow golems, nether portal piglins, the daylight detector, environment loot",
+                "conditions, and on the client the sky, sun, moon, stars, sunrise, clouds and fog colours. Datapack timelines,",
+                "dimension-type and biome \"attributes\" then change these as in the current game. Farm warning: the day/night sky light",
+                "follows the native keyframes, so mob farms, daylight detectors and bees run on slightly different times. Off: 1.21.1.")
+            .define("native_environment_attributes", true);
+        b.pop();
+        // v-sweep mobs
+        b.push("sweep_mobs");
+        NATIVE_SHEAR_FLOW = b.comment("Shears and shears dispensers shear sheep, mooshrooms, snow golems and bogged the way the current game does: the mob",
+                "drops its shearing loot once, with no second pass that re-creates the drops and draws extra random numbers (NeoForge's IShearable path).")
+            .define("native_shear_flow", true);
+        NATIVE_EXPLOSION_BLOCK_PARTICLES = b.comment("Explosions send the current game's block particles (poof and smoke for ordinary explosions, an enchantment's",
+                "block_particles list, none for wind charges) to clients that have this mod.")
+            .define("native_explosion_block_particles", true);
+        NATIVE_COLLAR_DYE_COMPONENT = b.comment("Wolf and cat collars can be dyed with any item in the collar-dye tags that has a dye component, not only dye items.")
+            .define("native_collar_dye_component", true);
+        b.pop();
+        b.push("residual_entity");
+        NATIVE_PORTAL_COOLDOWNS = b.comment("Boats and minecarts wait 10 ticks, projectiles 2, before they can use a portal again (1.21.1: 300 for both). Farm warning: portal item lines move faster.")
+            .define("native_portal_cooldowns", true);
+        NATIVE_FIRE_IMMUNE_TICKS = b.comment("Entities that are not burning rest at 0 fire ticks (1.21.1: -1), so a lightning strike sets a mob on fire for one tick, not 8 seconds.")
+            .define("native_fire_immune_ticks", true);
+        NATIVE_MOUNT_EVENTS = b.comment("Loading, relogging, portal travel, conversions and jockey spawns put riders back on without the entity_mount game event and the started_riding trigger.")
+            .define("native_mount_events", true);
+        NATIVE_ENTITY_TELEPORT = b.comment("/tp of non-player entities sets the motion on absolute axes to 0 and takes the riders along across dimensions; spectators follow the", "entity they spectate through portals; vehicles with a player who has not seen the credits cannot leave the End; nothing can ride an entity that is not saved.")
+            .define("native_entity_teleport", true);
+        NATIVE_BOAT_PASSENGER_FLUIDS = b.comment("The part of a boat passenger above the boat touches water and lava (waterfalls, boats on lava), as in the current game.")
+            .define("native_boat_passenger_fluids", true);
+        NATIVE_FIRE_SOUNDS = b.comment("The fire extinguish fizz plays for silent entities too, and a water potion hisses when the target is burning now.")
+            .define("native_fire_sounds", true);
+        NATIVE_ROTATION_CLAMP = b.comment("Every pitch is wrapped and clamped to -90..90 degrees.")
+            .define("native_rotation_clamp", true);
+        NATIVE_VEHICLE_CLIENT_AUTHORITY = b.comment("A vehicle steered by a player is client-authoritative as in the current game: the server takes on-ground and fall damage from the", "client's move (clients with this mod send the on-ground flag in a vbparity:vehicle_on_ground payload; vanilla clients keep the 1.21.1 server simulation).")
+            .define("native_vehicle_client_authority", true);
+        NATIVE_BREATHING = b.comment("Air and drowning as in the current game: no random draws on land or for bubble particles on the server, and Water Breathing,", "Conduit Power, creative players and lava refill air. While on, NeoForge's LivingBreatheEvent and LivingDrownEvent are not fired.")
+            .define("native_breathing", true);
+        NATIVE_INPUT_ORDER = b.comment("Mobs decay their movement input before their AI runs, so they walk at the current game's speed (2% faster than 1.21.1). Farm warning.")
+            .define("native_input_order", true);
+        NATIVE_STEERED_NO_AI = b.comment("A mount steered by a player runs no AI on the server.")
+            .define("native_steered_no_ai", true);
+        NATIVE_EFFECT_PARTICLE_RNG = b.comment("Effect particles draw no random numbers on the server.")
+            .define("native_effect_particle_rng", true);
+        NATIVE_POOF_PARTICLES = b.comment("Death poof particles start ten times their velocity back, as in the current game (client).")
+            .define("native_poof_particles", true);
+        NATIVE_DISMOUNT_FREE_POSITION = b.comment("A rider whose vehicle is gone or stands in a portal is moved to the nearest free spot.")
+            .define("native_dismount_free_position", true);
+        NATIVE_EQUIPMENT_TICK = b.comment("A lodestone compass held or worn by a mob or armor stand loses its target when the lodestone is gone.")
+            .define("native_equipment_tick", true);
+        NATIVE_FEEDING_EAT_SOUND = b.comment("Feeding a frog plays its eat sound; goats and sniffers play it twice, as in the current game.")
+            .define("native_feeding_eat_sound", true);
+        NATIVE_MOUNT_ROTATION_SNAP = b.comment("A rider added to a horse, donkey, mule, camel or llama faces the mount's view direction at once.")
+            .define("native_mount_rotation_snap", true);
+        NATIVE_PROJECTILE_HIT_TEST = b.comment("Thrown and hurting projectiles stop at the real impact point, their hit margin grows from 0 to 0.3 over the first ticks, and they", "hit the world border.")
+            .define("native_projectile_hit_test", true);
+        NATIVE_PATH_BUDGET = b.comment("The path-finder budget follows the follow range (spawn bonus, zombie bonus, NBT, /attribute), with a 16-block minimum path length.")
+            .define("native_path_budget", true);
+        NATIVE_PATH_RECOMPUTE = b.comment("A block update next to a mob that cannot update its path (mid-jump) delays the recompute instead of deleting the path.")
+            .define("native_path_recompute", true);
+        NATIVE_BIG_MOB_PATHS = b.comment("Mobs wider than one block avoid diagonals past costly nodes and pay at most 4 next to danger, as in the current game.")
+            .define("native_big_mob_paths", true);
+        NATIVE_SWIM_PATHS = b.comment("Dolphins plan breaching nodes in the air just above water.")
+            .define("native_swim_paths", true);
+        NATIVE_MOVE_CONTROL_LIQUID = b.comment("A mob that jumped steers again as soon as it is in water or lava.")
+            .define("native_move_control_liquid", true);
+        NATIVE_NEIGHBOUR_PATH_TYPES = b.comment("A path node is a water border only next to water itself, not next to any waterlogged block (NeoForge's fluid hook). Farm warning.")
+            .define("native_neighbour_path_types", true);
+        NATIVE_WAYPOINT_ARRIVAL = b.comment("Mobs reach a path node at its centre (node + 0.5) as in the current game, and every water-bound mob uses the 0.5 vertical tolerance.")
+            .define("native_waypoint_arrival", true);
+        NATIVE_HOME_BIAS = b.comment("Restricted vanilla mobs (leashed mobs, wandering traders, elder guardians) bias random positions with fractional offsets; fleeing", "from the mob's own position picks a random direction; positions above the build limit are rejected.")
+            .define("native_home_bias", true);
+        NATIVE_TARGET_SEARCH_AREA = b.comment("Mobs look for non-player targets in a cube of their follow range and use their live follow range. Farm warning.")
+            .define("native_target_search_area", true);
+        NATIVE_VILLAGE_WALK_DOORS = b.comment("A zombie's navigation can open doors after its first village walk, as in the current game.")
+            .define("native_village_walk_doors", true);
+        NATIVE_PANIC_STOPS_PATH = b.comment("Vanilla brain mobs stop their current path when they start to panic.")
+            .define("native_panic_stops_path", true);
+        NATIVE_SWIM_STROLL_RESTRICTION = b.comment("Swimming brain mobs pick random swim targets inside their leash or home restriction.")
+            .define("native_swim_stroll_restriction", true);
+        NATIVE_TEMPTATION_MEMORY = b.comment("is_tempted is erased after a temptation (not saved as false), and a saved false no longer blocks temptation.")
+            .define("native_temptation_memory", true);
+        NATIVE_SENSOR_START_DELAY = b.comment("Every vanilla brain mob draws its sensors' start delays from its own random, as in the current game.")
+            .define("native_sensor_start_delay", true);
+        NATIVE_VILLAGER_BRAIN_REFRESH = b.comment("A villager's brain refresh (profession change, growing up) keeps only saved memories and restarts its sensors.")
+            .define("native_villager_brain_refresh", true);
+        NATIVE_RESPAWN_KEEPS_MODIFIERS = b.comment("Permanent attribute modifiers are kept when a player leaves the End through the exit portal.")
+            .define("native_respawn_keeps_modifiers", true);
+        NATIVE_PASSENGER_ON_GROUND = b.comment("A player riding anything is never on the ground (no sweep attacks from a mount or boat).")
+            .define("native_passenger_on_ground", true);
         b.pop();
         b.push("native_client_changes");
         NATIVE_BREATH_BAR = b.comment("The breath bar shows empty and popping bubbles and plays the bubble-pop warning, as in the current game.")
@@ -1062,8 +1312,16 @@ public final class ParityConfig {
             .define("native_lang", true);
         NATIVE_BAKED_BEDS_SIGNS = b.comment("Beds and signs are drawn as block models with smooth lighting, as in the current game.")
             .define("native_baked_beds_signs", true);
-        NATIVE_GRAPHICS_OPTIONS = b.comment("Current-game graphics options (presets, texture filtering and the rest).")
+        NATIVE_GRAPHICS_OPTIONS = b.comment("Current-game options and option screens: graphics preset, cutout leaves, vignette, weather radius,",
+                "inactivity FPS limit, cursor changes, exclusive fullscreen, toggle attack/use, sprint window, invert mouse X,",
+                "high-contrast block outline, with the current game's rows and section headers.")
             .define("native_graphics_options", true);
+        NATIVE_CHUNK_FADE = b.comment("Chunk sections fade in from the fog colour when they first appear (the current game's \"Chunk Fade\" option).")
+            .define("native_chunk_fade", true);
+        NATIVE_TEXTURE_FILTERING = b.comment("Terrain textures are sampled like the current game (anti-aliased texel edges; RGSS and anisotropic filtering options).")
+            .define("native_texture_filtering", true);
+        NATIVE_PROFILE_HEAD = b.comment("/fetchprofile shows the player's head in front of the name, as in the current game (clients with this add-on).")
+            .define("native_profile_head", true);
         NATIVE_DEBUG_SCREEN = b.comment("The F3 debug screen shows the current game's entries and layout.")
             .define("native_debug_screen", true);
         NATIVE_SCREENS = b.comment("Container screens (layouts, labels, widgets) match the current game.")
@@ -1074,6 +1332,93 @@ public final class ParityConfig {
             .define("native_hand_animation", true);
         NATIVE_BLOCK_ENTITY_RENDERERS = b.comment("Block-entity renderers (chests, bells, banners, sign text...) match the current game.")
             .define("native_block_entity_renderers", true);
+        NATIVE_MENU_DATA = b.comment("Menus use the current game's server data: the smithing table's recipe-error flag, the stonecutter's",
+                "recipe list (order and filtering, sent to clients with this add-on) and the mount saddle slot from the",
+                "can_equip_saddle entity tag.")
+            .define("native_menu_data", true);
+        NATIVE_WORLD_OPTIONS = b.comment("The current game's World Options screen (difficulty, in-world game rule editor, game mode, commands,",
+                "restrictions); the server answers the game-rule query and set packets of clients with this add-on.")
+            .define("native_world_options", true);
+        NATIVE_UI_SOUNDS = b.comment("The current game's UI sound category: button clicks, toasts and other interface sounds have their own",
+                "volume slider, keep playing while paused, and the sliders play previews on the title screen.")
+            .define("native_ui_sounds", true);
+        b.pop();
+        b.comment("Engine timing, explosion, collision and game-event details of the current game.").push("native_engine");
+        NATIVE_CLOCK_BEFORE_LEVELS = b.comment("The overworld day time and the datapack and End clocks advance once per server tick after the tick functions and before any", "dimension ticks, as the current game's clock manager does (1.21.1 advanced the day time in the middle of the overworld tick).", "Sleeping then ends exactly on the wake-up time and sky darkening, daylight detectors and spawn light change on the native tick.", "FARM WARNING: day-time-driven clocks and daylight-detector timers run one tick earlier than in 1.21.1.")
+            .define("native_clock_before_levels", true);
+        NATIVE_PLAYERS_ALWAYS_TICK = b.comment("Every player is ticked by its dimension, also when its chunk is not entity-ticking (spectators that generate no chunks, the", "tick after a teleport into a chunk that is not ticking yet).")
+            .define("native_players_always_tick", true);
+        NATIVE_SPAWNING_CHUNKS = b.comment("The spawning-chunk loop of the current game: every chunk within 128 blocks of a player gains inhabited time (regional", "difficulty) even when it is only block-ticking, and the per-tick shuffle only covers those chunks.")
+            .define("native_spawning_chunks", true);
+        NATIVE_IMPULSE_SYNC = b.comment("An entity pushed in a loaded chunk outside the simulation distance is sent to clients at once, as in the current game.")
+            .define("native_impulse_sync", true);
+        NATIVE_ITEM_SPAWN_RANDOM = b.comment("A dropped item's initial motion comes from the item's own random source, not the level's (random order only).")
+            .define("native_item_spawn_random", true);
+        NATIVE_BLOCKLIKE_EXPLOSION_RULES = b.comment("Armor stands, paintings, item frames and leash knots follow the current game's explosion rules: wind charges never move them,", "block-keeping explosions with mobGriefing off and explosions from an entity in water leave hanging entities alone, and with", "mobGriefing off no damage caused by a mob breaks them.", "FARM WARNING: item-frame and armor-stand displays survive creepers on servers with mobGriefing off.")
+            .define("native_blocklike_explosion_rules", true);
+        NATIVE_EXPLOSION_PUSH = b.comment("Explosion knockback goes through each entity's push (wind charges are not moved, arrows stuck in a block stay put, hanging", "entities break, fixed item frames do not) and every pushed entity is synced to clients at once, as in the current game.")
+            .define("native_explosion_push", true);
+        NATIVE_EXPLOSION_REDIRECTS_PROJECTILES = b.comment("An explosion that reaches a fireball or a wind charge makes the explosion's cause its owner (none for an unowned blast).")
+            .define("native_explosion_redirects_projectiles", true);
+        NATIVE_EXPLOSION_CENTRE_ENTITY = b.comment("An entity exactly at an explosion's centre is still damaged (with no knockback), as in the current game.")
+            .define("native_explosion_centre_entity", true);
+        NATIVE_EXPLOSION_EXPOSURE_ONCE = b.comment("Explosion knockback uses the exposure measured before the damage (a mob that teleports when hurt keeps it).")
+            .define("native_explosion_exposure_once", true);
+        NATIVE_EXPLOSION_FIRE_RANDOM = b.comment("Fire placed by explosions draws from the level's random source (random order only).")
+            .define("native_explosion_fire_random", true);
+        NATIVE_STRIDER_LAVA_COLLISION = b.comment("Striders stand on a lava source even when more lava is right above it.")
+            .define("native_strider_lava_collision", true);
+        NATIVE_PROJECTILE_BORDER_HIT = b.comment("Thrown items, fireballs, shulker bullets, llama spit, firework rockets and fishing hooks hit the world border instead of", "flying through it; a fishing hook bounces back. Ender pearls thrown at the border land inside it.")
+            .define("native_projectile_border_hit", true);
+        NATIVE_PORTAL_FALL_RESET = b.comment("A player falling through an end portal or end gateway (or a nether portal while players_nether_portal_default_delay is 0)", "has its fall distance reset, as in the current game.")
+            .define("native_portal_fall_reset", true);
+        NATIVE_NO_PHYSICS_COLLISION_RESET = b.comment("A no-physics move (spectators, returning tridents) clears the collision flags.")
+            .define("native_no_physics_collision_reset", true);
+        NATIVE_BORDER_CLAMP = b.comment("Positions clamped to the world border (nether portal exits) use the current game's 0.00001-block margin instead of one block.")
+            .define("native_border_clamp", true);
+        NATIVE_BORDER_PREVIOUS_TICK_BOUNDS = b.comment("A world border moving in ticks reports last tick's bounds (collision, damage, warnings), one tick behind its size, as natively.")
+            .define("native_border_previous_tick_bounds", true);
+        NATIVE_DRAGON_PART_LOOKUPS = b.comment("Entity searches list an ender dragon's parts right after the dragon (only when the dragon itself matches) and never return", "the parts of the excluded dragon, as in the current game (selectors with limit= and type=).")
+            .define("native_dragon_part_lookups", true);
+        NATIVE_PARTICLE_POSITION_CONTEXT = b.comment("Particles collide with blocks as seen from their own height (they pass under scaffolding tops), as in the current game.")
+            .define("native_particle_position_context", true);
+        NATIVE_EQUIP_EVENTS = b.comment("Saddles and harnesses give the equip vibration (not unequip), and saddling or unsaddling a mount through its inventory or a", "dispenser vibrates, as in the current game.")
+            .define("native_equip_events", true);
+        NATIVE_JUKEBOX_REMOVAL_STOP = b.comment("A jukebox that is removed or unloaded stops its song and tells allays it stopped, as in the current game.")
+            .define("native_jukebox_removal_stop", true);
+        NATIVE_CLIENT_MOVE_AUTHORITY = b.comment("Client side only: entities the client does not control (items, orbs, falling blocks) keep their velocity on collisions and skip", "fall checks between server updates, as in the current game. Off by default: purely a client prediction detail.")
+            .define("native_client_move_authority", false);
+        b.pop();
+        b.comment("Native advancement, loot function and recipe code of the current game. On = exactly like the current game; off = 1.21.1 behaviour.")
+            .push("native_data_code");
+        NATIVE_STEPPING_ON_GROUND = b.comment("stepping_on predicates only match an entity that is on the ground (Light as a Rabbit while sinking in powder snow does not count).")
+            .define("native_stepping_on_ground", true);
+        NATIVE_GRANT_EVERYTHING_QUIET = b.comment("/advancement grant <targets> everything shows no toasts.")
+            .define("native_grant_everything_quiet", true);
+        NATIVE_AWARD_ORDER = b.comment("Advancements completed by the same event are awarded in the current game's fixed order (by advancement and criterion).")
+            .define("native_award_order", true);
+        NATIVE_INVENTORY_SLOT_COUNT = b.comment("inventory_changed counts the player's body and saddle slots as empty slots (43 slots).")
+            .define("native_inventory_slot_count", true);
+        NATIVE_EXPLOSION_FALL_TRIGGER = b.comment("fall_after_explosion uses the last explosion's own impact point and cause, consumed by the next fall.")
+            .define("native_explosion_fall_trigger", true);
+        NATIVE_REWARD_LUCK = b.comment("Advancement reward loot is rolled without the player's luck.")
+            .define("native_reward_luck", true);
+        NATIVE_EFFECTS_CHANGED_BATCH = b.comment("Removing several effects at once (milk, totems, death) fires effects_changed once, after all are removed.")
+            .define("native_effects_changed_batch", true);
+        NATIVE_CUBE_MOB_PREDICATE = b.comment("The native cube_mob entity predicate also matches sulfur cubes.")
+            .define("native_cube_mob_predicate", true);
+        NATIVE_SMELT_STACK_CAP = b.comment("The furnace_smelt loot function caps its result at the item's max stack size.")
+            .define("native_smelt_stack_cap", true);
+        NATIVE_ENCHANT_RANDOMLY_COMPAT = b.comment("enchant_randomly with only_compatible finds no enchantment for an enchanted book.")
+            .define("native_enchant_randomly_compat", true);
+        NATIVE_RECIPE_FORMAT = b.comment("Recipes in the current game's JSON format load (string ingredients, optional smithing slots, files starting with _, data-driven special recipes).")
+            .define("native_recipe_format", true);
+        NATIVE_RECIPE_ORDER = b.comment("When several recipes match, the one with the smallest id wins, as in the current game.")
+            .define("native_recipe_order", true);
+        NATIVE_EMPTY_TAG_INGREDIENTS = b.comment("A recipe ingredient whose tag is empty matches nothing (not a barrier).")
+            .define("native_empty_tag_ingredients", true);
+        NATIVE_RECIPE_COMMAND_COUNT = b.comment("/recipe give and take report the number of recipe book entries, as in the current game.")
+            .define("native_recipe_command_count", true);
         b.pop();
         SPEC = b.build();
     }
@@ -1139,6 +1484,16 @@ public final class ParityConfig {
     /** Native breeze, zoglin and warden spawn placements: native_hostile_spawn_placements AND native_undead_spawn_placements. */
     public static boolean nativeSpawnPlacements() {
         return on(NATIVE_HOSTILE_SPAWN_PLACEMENTS) && on(NATIVE_UNDEAD_SPAWN_PLACEMENTS);
+    }
+
+    /** Dropped item spread from its own random: native_rng_order AND native_item_spawn_random. */
+    public static boolean nativeItemSpawnRandom() {
+        return on(NATIVE_RNG_ORDER) && on(NATIVE_ITEM_SPAWN_RANDOM);
+    }
+
+    /** No-physics move clears collision flags: native_move_details AND native_no_physics_collision_reset. */
+    public static boolean nativeNoPhysicsCollisionReset() {
+        return on(NATIVE_MOVE_DETAILS) && on(NATIVE_NO_PHYSICS_COLLISION_RESET);
     }
 
     private ParityConfig() {

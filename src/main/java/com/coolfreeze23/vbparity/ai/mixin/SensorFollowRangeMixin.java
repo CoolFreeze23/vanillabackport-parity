@@ -19,6 +19,10 @@ public abstract class SensorFollowRangeMixin {
     @WrapOperation(method = {"isEntityTargetable", "isEntityAttackable", "isEntityAttackableIgnoringLineOfSight"},
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;test(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Z"))
     private static boolean vbp$followRange(TargetingConditions conditions, LivingEntity body, LivingEntity target, Operation<Boolean> original) {
+        if (com.coolfreeze23.vbparity.shared.ParityConfig.on(com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_SENSOR_RANGES)) {
+            // native: the shared conditions hold the range of the last body whose sensor ticked (sweep.sys SensorRangeLeakMixin)
+            return original.call(conditions, body, target);
+        }
         if (AiParity.followRangeSensors(body)) {
             double range = AiParity.followRange(body);
             if (range != 16.0) {

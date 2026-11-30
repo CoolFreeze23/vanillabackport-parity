@@ -70,11 +70,11 @@ public abstract class LightTextureNativeMixin {
         this.minecraft.getProfiler().push("lightTex");
 
         float blockFactor = this.blockLightRedFlicker + 1.4F;
-        float skyFactor = NativeEnvironment.skyLightFactor(level);
-        int skyColor = NativeEnvironment.skyLightColor(level);
-        int ambient = NativeEnvironment.ambientLightColor(level);
-        int tint = NativeEnvironment.BLOCK_LIGHT_TINT;
-        int nvColor = NativeEnvironment.NIGHT_VISION_COLOR;
+        float skyFactor = NativeEnvironment.skyLightFactor(level, partialTicks);
+        int skyColor = NativeEnvironment.skyLightColor(level, partialTicks);
+        int ambient = NativeEnvironment.ambientLightColor(level, partialTicks);
+        int tint = NativeEnvironment.blockLightTint(level, partialTicks);
+        int nvColor = NativeEnvironment.nightVisionColor(level, partialTicks);
 
         float darknessOption = this.minecraft.options.darknessEffectScale().get().floatValue();
         float darknessModifier = this.getDarknessGamma(partialTicks) * darknessOption;

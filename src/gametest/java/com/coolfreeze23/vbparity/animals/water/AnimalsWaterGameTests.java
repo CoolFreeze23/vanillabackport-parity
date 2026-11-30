@@ -276,6 +276,8 @@ public class AnimalsWaterGameTests {
                 ItemStack bucket = new ItemStack(Items.SALMON_BUCKET);
                 salmon.saveToBucketTag(bucket);
                 Salmon released = create(helper, EntityType.SALMON);
+                // Native release: the bucket's salmon/size component, then the bucket entity data.
+                com.coolfreeze23.vbparity.systems.component.type.VariantComponents.applyAll(released, bucket);
                 released.loadFromBucketTag(bucket.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag());
                 check(SalmonSize.of(released) == size, size + " survives the bucket");
             }

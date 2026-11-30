@@ -70,6 +70,12 @@ public final class NativeEnvironment {
         return (float) (t - fromT) / (toT - fromT);
     }
 
+    /** The camera probe's minecraft:visual attribute (environment-attribute system), else the built-in native default. */
+    public static float skyLightFactor(ClientLevel level, float partialTicks) {
+        Float attribute = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.SKY_LIGHT_FACTOR, partialTicks);
+        return attribute != null ? attribute : skyLightFactor(level);
+    }
+
     public static float skyLightFactor(ClientLevel level) {
         Kind kind = kind(level);
         if (kind == Kind.NETHER) {
@@ -93,6 +99,12 @@ public final class NativeEnvironment {
         return value;
     }
 
+    /** The camera probe's minecraft:visual attribute (environment-attribute system), else the built-in native default. */
+    public static int skyLightColor(ClientLevel level, float partialTicks) {
+        Integer attribute = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.SKY_LIGHT_COLOR, partialTicks);
+        return attribute != null ? attribute : skyLightColor(level);
+    }
+
     public static int skyLightColor(ClientLevel level) {
         if (kind(level) == Kind.NETHER) {
             return NIGHT_SKY_LIGHT_COLOR;
@@ -109,6 +121,12 @@ public final class NativeEnvironment {
             value = srgbLerp(thunder, value, alphaBlend(value, withAlpha(0.52734375F, NIGHT_SKY_LIGHT_COLOR)));
         }
         return value;
+    }
+
+    /** The camera probe's minecraft:visual attribute (environment-attribute system), else the built-in native default. */
+    public static int ambientLightColor(ClientLevel level, float partialTicks) {
+        Integer attribute = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.AMBIENT_LIGHT_COLOR, partialTicks);
+        return attribute != null ? attribute : ambientLightColor(level);
     }
 
     public static int ambientLightColor(ClientLevel level) {
@@ -168,5 +186,15 @@ public final class NativeEnvironment {
 
     public static float blue(int c) {
         return (c & 255) / 255.0F;
+    }
+
+    public static int blockLightTint(ClientLevel level, float partialTicks) {
+        Integer attribute = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.BLOCK_LIGHT_TINT, partialTicks);
+        return attribute != null ? attribute : BLOCK_LIGHT_TINT;
+    }
+
+    public static int nightVisionColor(ClientLevel level, float partialTicks) {
+        Integer attribute = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.NIGHT_VISION_COLOR, partialTicks);
+        return attribute != null ? attribute : NIGHT_VISION_COLOR;
     }
 }

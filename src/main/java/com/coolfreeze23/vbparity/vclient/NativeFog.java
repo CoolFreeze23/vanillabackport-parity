@@ -97,10 +97,19 @@ public final class NativeFog {
             }
             envStart = nether ? 10.0F : 0.0F;
             envEnd = nether ? 96.0F : 1024.0F;
+            float skyFogEnd = 512.0F;
+            // Native camera probe of minecraft:visual/fog_start_distance, fog_end_distance, sky_fog_end_distance
+            // (environment-attribute system); null when 1.21.1 applies, then the native defaults above.
+            Float start = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.FOG_START_DISTANCE, partialTick);
+            Float end = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.FOG_END_DISTANCE, partialTick);
+            Float sky = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level, com.coolfreeze23.vbparity.sweep.env.EnvAttributes.SKY_FOG_END_DISTANCE, partialTick);
+            envStart = start != null ? start : envStart;
+            envEnd = end != null ? end : envEnd;
+            skyFogEnd = sky != null ? sky : skyFogEnd;
             envStart = envStart + -160.0F * rainFogMultiplier;
             float minRainFogEnd = Math.min(96.0F, envEnd);
             envEnd = Math.max(minRainFogEnd, envEnd + -256.0F * rainFogMultiplier);
-            skyEnd = Math.min(renderDistance, 512.0F);
+            skyEnd = Math.min(renderDistance, skyFogEnd);
             if (boss) {
                 envStart = Math.min(envStart, 10.0F);
                 envEnd = Math.min(envEnd, 96.0F);

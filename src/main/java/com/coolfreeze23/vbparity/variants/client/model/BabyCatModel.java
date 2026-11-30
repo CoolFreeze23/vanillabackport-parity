@@ -127,7 +127,7 @@ public class BabyCatModel extends CatModel<Cat> {
             }
         } else {
             this.body.xRot += -0.43633232F;
-            this.body.y++;
+            this.body.y += 1.25F;
             this.head.z += 0.75F;
             this.tail1.xRot += 0.5454154F;
             this.tail1.y += 4.0F;
@@ -140,7 +140,7 @@ public class BabyCatModel extends CatModel<Cat> {
             this.body.x++;
             this.head.xRot = Mth.rotLerp(this.lieDownAmount, this.head.xRot, (float) (Math.PI / 18));
             this.head.zRot = Mth.rotLerp(this.lieDownAmount, this.head.zRot, (float) (-Math.PI * 5.0 / 12.0));
-            this.head.x++;
+            this.head.x += 1.5F;
             this.head.y += 0.75F;
             this.head.z -= 0.5F;
             this.rightFrontLeg.xRot = (float) (-Math.PI / 4);
@@ -148,7 +148,7 @@ public class BabyCatModel extends CatModel<Cat> {
             this.rightFrontLeg.y -= 0.5F;
             this.rightFrontLeg.z += 0.0F;
             this.leftFrontLeg.xRot = (float) (-Math.PI / 2);
-            this.leftFrontLeg.x++;
+            this.leftFrontLeg.x += 1.5F;
             this.leftFrontLeg.y--;
             this.leftFrontLeg.z -= 2.0F;
             this.rightHindLeg.xRot = (float) (Math.PI * 2.0 / 9.0);
@@ -157,7 +157,7 @@ public class BabyCatModel extends CatModel<Cat> {
             this.rightHindLeg.x += 2.5F;
             this.rightHindLeg.y -= 0.25F;
             this.rightHindLeg.z += 0.5F;
-            this.leftHindLeg.x++;
+            this.leftHindLeg.x += 1.5F;
             this.leftHindLeg.z--;
             this.tail1.xRot = this.tail1.xRot + Mth.rotLerp(this.lieDownAmountTail, this.tail1.xRot, (float) (-Math.PI / 6));
             this.tail1.yRot = this.tail1.yRot + Mth.rotLerp(this.lieDownAmountTail, this.tail1.yRot, 0.0F);

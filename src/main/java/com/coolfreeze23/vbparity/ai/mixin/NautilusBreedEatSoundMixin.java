@@ -23,6 +23,19 @@ public abstract class NautilusBreedEatSoundMixin {
     private void vbp$nautilusEatSound(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         if ((Object) this instanceof AbstractNautilus nautilus) {
             ((AbstractNautilusInvoker) nautilus).vbp$playEatingSound();
+        } else if (com.coolfreeze23.vbparity.shared.ParityConfig.on(com.coolfreeze23.vbparity.shared.ParityConfig.NATIVE_FEEDING_EAT_SOUND)) {
+            // RES-ENT-M01: the native playEatingSound overrides of the frog, goat and sniffer (goat and sniffer play it
+            // again from their own mobInteract, as natively)
+            Object self = this;
+            if (self instanceof net.minecraft.world.entity.animal.frog.Frog frog) {
+                frog.level().playSound(null, frog, net.minecraft.sounds.SoundEvents.FROG_EAT, net.minecraft.sounds.SoundSource.NEUTRAL, 2.0F, 1.0F);
+            } else if (self instanceof net.minecraft.world.entity.animal.goat.Goat goat) {
+                goat.level().playSound(null, goat, goat.isScreamingGoat() ? net.minecraft.sounds.SoundEvents.GOAT_SCREAMING_EAT : net.minecraft.sounds.SoundEvents.GOAT_EAT,
+                    net.minecraft.sounds.SoundSource.NEUTRAL, 1.0F, net.minecraft.util.Mth.randomBetween(goat.level().getRandom(), 0.8F, 1.2F));
+            } else if (self instanceof net.minecraft.world.entity.animal.sniffer.Sniffer sniffer) {
+                sniffer.level().playSound(null, sniffer, net.minecraft.sounds.SoundEvents.SNIFFER_EAT, net.minecraft.sounds.SoundSource.NEUTRAL, 1.0F,
+                    net.minecraft.util.Mth.randomBetween(sniffer.level().getRandom(), 0.8F, 1.2F));
+            }
         }
     }
 }

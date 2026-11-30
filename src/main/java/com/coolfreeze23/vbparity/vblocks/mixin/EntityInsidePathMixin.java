@@ -109,7 +109,7 @@ public abstract class EntityInsidePathMixin implements InsidePathEntity {
     public abstract boolean isOnFire();
 
     @Shadow
-    public abstract boolean isFreezing();
+    public abstract int getTicksFrozen();
 
     @Shadow
     public abstract int getRemainingFireTicks();
@@ -214,10 +214,11 @@ public abstract class EntityInsidePathMixin implements InsidePathEntity {
             this.vbp$minecartApply();
             return;
         }
-        this.vbp$applyEffectsFromBlocks();
         if (self instanceof Boat) {
-            this.vbp$applyEffectsFromBlocks();
+            // RES-ENT-P08: boats apply their two passes before tickBubbleColumn (rentity BoatInsideEffectsOrderMixin)
+            return;
         }
+        this.vbp$applyEffectsFromBlocks();
     }
 
     // ---- native API ----
@@ -282,14 +283,14 @@ public abstract class EntityInsidePathMixin implements InsidePathEntity {
             effectState.getBlock().stepOn(this.level(), effectPos, effectState, self);
         }
         boolean wasOnFire = this.isOnFire();
-        boolean wasFreezing = this.isFreezing();
+        boolean wasFreezing = this.getTicksFrozen() > 0; // RES-ENT-E10: native isFreezing()
         int previousFireTicks = this.getRemainingFireTicks();
         this.vbp$checkInsideBlocks(movements);
         this.vbp$collector.applyAndClear(self);
         if (this.isInRain()) {
             this.setRemainingFireTicks(Math.min(0, this.getRemainingFireTicks()));
         }
-        if (wasOnFire && !this.isOnFire() || wasFreezing && !this.isFreezing()) {
+        if (wasOnFire && !this.isOnFire() || wasFreezing && !(this.getTicksFrozen() > 0)) {
             this.playEntityOnFireExtinguishedSound();
         }
         boolean ignitedThisTick = this.getRemainingFireTicks() > previousFireTicks;

@@ -117,28 +117,25 @@ in [`docs/audit/`](docs/audit).
   - Native creative-tab order and recipe-book unlocks.
   - Native translations in all 142 languages.
 
-## The whole game, not just the backports (1.2.0)
+## The whole game, not just the backports (1.2.0 – 1.3.0)
 
-A second audit compared vanilla 1.21.1 itself against 26.2 in seven slices. It covered every gameplay change between
-the two versions that VanillaBackport doesn't touch, and found about **445 differences**:
+A second audit compared vanilla 1.21.1 itself against 26.2 across every subsystem, followed by a complete residual
+pass over every remaining class, float constant, client screen, renderer, and data format.
 
-| Slice | Findings | Examples |
-|---|---|---|
-| Hostile mobs | 90 | Gold-farm kill credit, daylight burning, drowned and breeze behaviour, mace smash for mobs, the dragon fight |
-| Passive mobs and villagers | 93 | Bees, sheep grazing, neutral-mob anger, data-driven villager trades, raid wave spawning, baby hitboxes |
-| Player, combat and items | 108 | Thrown-item and arrow flight, XP orbs, fall damage, sweeping, crossbows, anvils, buckets |
-| Blocks and redstone | 29 + ~50 more from a line-by-line trace | Random ticks in every ticking chunk, entities triggering every block they pass through, pistons, tripwires, minecarts |
-| Worldgen and data | 24 | Trial chambers, chest loot, the End without weather, per-dimension world borders, damage types |
-| Commands, gamerules and systems | 33 | No spawn chunks, the new gamerules and commands, about 50 item components, per-wood boat entities, native NBT keys |
-| Client | 18 | Breath bar, lighting, fog, music, sound volumes, block models, retextures, baby models |
+| Area | Highlights |
+|---|---|
+| Hostile mobs & bosses | Gold-farm kill credit, daylight burning, drowned and breeze behaviour, mace smash for mobs, the dragon fight |
+| Passive mobs & villagers | Bees, sheep grazing, neutral-mob anger, data-driven villager trades, raid wave spawning, baby hitboxes |
+| Player, combat & items | Thrown-item and arrow flight, XP orbs, fall damage, sweeping, crossbows, anvils, buckets, vehicle authority |
+| Blocks, redstone & fluids | Random ticks in every ticking chunk, entities triggering every block they pass through, pistons, tripwires, minecarts |
+| Worldgen, loot & data | Trial chambers, chest loot, the End without weather, per-dimension world borders, damage types, mansion/shipwreck/ruined-portal fixes, 26.2 loot/recipe/worldgen data formats |
+| Commands, gamerules & engine | No spawn chunks, new gamerules and commands, ~50 item components, per-wood boat entities, server clock order, explosion & collision rules, silent mounts, per-dimension borders |
+| Environment attributes | Data-driven timelines and environment attributes driving sky, fog, moon, lightmap and biome/dimension visuals |
+| Client, models & UI | All redesigned baby & adult mob models, baked beds/signs, block-entity renderers, options & graphics preset screens, texture filtering, chunk fade, configurable F3 screen, World Options screen, UI sound category |
 
-Almost all are implemented. Each change sits behind its own switch, so a pack can keep 1.21.1 behaviour for any part
-it depends on. Still in progress:
-- the rest of the client: 14 baby model families, some adult model shapes, block-entity renderers, the options
-  screens, graphics presets, texture filtering and the configurable F3 screen;
-- 26.2's environment-attribute system, which lets data-driven timelines drive the sky, fog and moon.
-
-Vulkan rendering is the one part that can't run on 1.21.1.
+Every change sits behind its own switch, so a pack can keep 1.21.1 behaviour for any part it depends on. Three true
+1.21.1 engine boundaries remain outside the add-on: Vulkan rendering, the 26.2 split `level.dat` save format, and
+26.2-only network packet shapes for clients/servers without the add-on installed.
 
 **Farm note:** several native changes deliberately change how old farms behave, because the current game changed
 them: there are no spawn chunks, random ticks run in every ticking chunk, fire only spreads near players, and an
@@ -147,19 +144,19 @@ empty dedicated server pauses after 60 seconds. Their switches carry warnings; s
 
 ## Testing
 
-- **785 GameTests**, all passing on a dedicated server with VanillaBackport 1.2.2 and this add-on. Each group of tests
+- **956 GameTests**, all passing on a dedicated server with VanillaBackport 1.2.2 and this add-on. Each group of tests
   was also run with its fixes switched off, and every test of a fix fails there. So the tests catch VanillaBackport's
-  old behaviour, not just the new one; only a few deliberate control tests pass either way.
+  and 1.21.1's old behaviour, not just the new one; only a few deliberate control tests pass either way.
 - **A client check** applies every mixin, client ones included, then loads a world with every backported mob (adult and
-  baby) and block. It finishes without errors. Every mixin is `required`, so a target that no longer matches stops the
-  game at startup instead of failing silently.
+  baby), block and screen. It finishes without errors. Every mixin is `required`, so a target that no longer matches
+  stops the game at startup instead of failing silently.
 
 ## Config: `vbparity-common.toml`
 
 Every change that also affects vanilla content (not only VanillaBackport's) has a switch in
-`config/vbparity-common.toml`. There are 320 switches, all **on** by default, exactly like the current game; turn one
-off to keep 1.21.1 behaviour for that part. The full list, with what each switch does, is in
-[`docs/config.md`](docs/config.md), generated from the code.
+`config/vbparity-common.toml`. There are 420 switches (419 **on** by default, matching the current game, plus one
+optional client-prediction switch off by default); turn any switch off to keep 1.21.1 behaviour for that part. The full
+list, with what each switch does, is in [`docs/config.md`](docs/config.md), generated from the code.
 
 Some visual details (sounds, particles, rendering offsets) are checked against the code and in a client smoke test,
 not compared pixel by pixel on screen.

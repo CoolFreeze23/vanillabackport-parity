@@ -254,10 +254,14 @@ public final class NativeCommands {
     static void reportResolvedProfile(CommandSourceStack sender, String messageId, Component argument, ResolvableProfile profile) {
         ResolvableProfile.CODEC.encodeStart(NbtOps.INSTANCE, profile).ifSuccess(encodedProfile -> {
             String encodedProfileAsString = encodedProfile.toString();
-            // 1.21.1 has no player-sprite object text; the head stands in as the profile's name.
-            Component head = Component.literal(profile.name().orElse("?"));
+            // Native player-sprite object text: a head drawn by clients with this add-on, "[name head]" for others
+            // (vui/head/ProfileHead); the copied text is native's encoded object component.
+            boolean nativeHead = com.coolfreeze23.vbparity.vui.head.ProfileHead.on();
+            Component head = nativeHead ? com.coolfreeze23.vbparity.vui.head.ProfileHead.headFor(sender, profile)
+                : Component.literal(profile.name().orElse("?"));
             ComponentSerialization.CODEC.encodeStart(NbtOps.INSTANCE, head).ifSuccess(encodedComponent -> {
-                String encodedComponentAsString = encodedComponent.toString();
+                String encodedComponentAsString = nativeHead
+                    ? com.coolfreeze23.vbparity.vui.head.ProfileHead.encodedObjectComponent(encodedProfile) : encodedComponent.toString();
                 sender.sendSuccess(() -> {
                     Component clickable = ComponentUtils.formatList(
                         List.of(

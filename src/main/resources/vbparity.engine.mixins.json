@@ -1,0 +1,50 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.engine.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractHorseSaddleEventMixin",
+    "AbstractNautilusSaddleEventMixin",
+    "ArmorStandExplosionMixin",
+    "BlockAttachedEntityExplosionMixin",
+    "BlockCollisionsContextMixin",
+    "ChunkAndHolderAccessor",
+    "ChunkMapImpulseSyncMixin",
+    "ChunkMapPlayersAccessor",
+    "ClipContextBlockMixin",
+    "EntityEngineMixin",
+    "EntityFirstTickAccessor",
+    "EntityRidingEventsMixin",
+    "EntityTypeSilentMountMixin",
+    "ExplosionEngineMixin",
+    "ExplosionRandomAccessor",
+    "FishingHookBorderMixin",
+    "ItemEntitySpawnRandomMixin",
+    "JukeboxRemovalMixin",
+    "LevelDaytimeInvoker",
+    "LevelDragonPartsMixin",
+    "LivingEntityEquipEventMixin",
+    "MinecraftServerClockMixin",
+    "MobSilentMountMixin",
+    "MovingBorderBoundsMixin",
+    "PlayerListSilentMountMixin",
+    "ProjectileCachedOwnerAccessor",
+    "ProjectileUtilBorderMixin",
+    "SaddleDispenseEventMixin",
+    "SaddleItemEventMixin",
+    "ServerChunkCacheEngineMixin",
+    "ServerLevelEngineMixin",
+    "ServerPlayerTeleportTicketMixin",
+    "SpiderSilentMountMixin",
+    "StriderSilentMountMixin",
+    "WorldBorderClampMixin",
+    "ZombieSilentMountMixin"
+  ],
+  "client": [
+    "client.ParticleCollisionContextMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

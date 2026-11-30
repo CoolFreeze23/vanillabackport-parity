@@ -180,7 +180,11 @@ public final class NativeCloudRenderer extends SimplePreparableReloadListener<Op
             shader.getUniform("CloudOffset").set(-xInCell, relativeBottomY, -zInCell);
         }
         if (shader.getUniform("CloudColor") != null) {
-            shader.getUniform("CloudColor").set((float) cloudColor.x, (float) cloudColor.y, (float) cloudColor.z, 0.8F);
+            // Native: the alpha of visual/cloud_color (0.8 for the vanilla dimensions) when the environment attributes run.
+            Integer argb = com.coolfreeze23.vbparity.sweep.env.client.EnvClient.probe(level,
+                    com.coolfreeze23.vbparity.sweep.env.EnvAttributes.CLOUD_COLOR, partialTick);
+            float cloudAlpha = argb != null ? com.coolfreeze23.vbparity.sweep.env.NArgb.alphaFloat(argb) : 0.8F;
+            shader.getUniform("CloudColor").set((float) cloudColor.x, (float) cloudColor.y, (float) cloudColor.z, cloudAlpha);
         }
         if (shader.getUniform("CloudEnd") != null) {
             shader.getUniform("CloudEnd").set(com.coolfreeze23.vbparity.rng.client.CloudFogEnd.compute(minecraft, range, partialTick));

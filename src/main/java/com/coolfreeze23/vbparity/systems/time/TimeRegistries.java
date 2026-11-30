@@ -4,11 +4,16 @@ import com.coolfreeze23.vbparity.VBParity;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Map;
 import java.util.Optional;
+import com.coolfreeze23.vbparity.sweep.env.AttributeTrack;
+import com.coolfreeze23.vbparity.sweep.env.AttributeTrackSampler;
+import com.coolfreeze23.vbparity.sweep.env.EnvAttribute;
+import com.coolfreeze23.vbparity.sweep.env.EnvAttributes;
+import com.coolfreeze23.vbparity.sweep.env.EnvClocks;
+import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.RegistryFixedCodec;
@@ -24,8 +29,9 @@ import net.neoforged.neoforge.registries.DataPackRegistryEvent;
  * {@code world/clock/WorldClock}, {@code world/timeline/Timeline}), with the native codecs, so the native data files
  * ({@code data/<ns>/world_clock/*.json}, {@code data/<ns>/timeline/*.json}, their tags) load from datapacks.
  * <p>
- * The registries are server-side only (no network codec): this port does not render timeline tracks on the client, and
- * the time command looks clocks and timelines up on the server.
+ * The registries are server-side only (no network codec): the syncable tracks reach clients through the optional
+ * environment payload of {@code sweep.env} (so vanilla clients can still join), and the time command looks clocks and
+ * timelines up on the server.
  */
 @EventBusSubscriber(modid = VBParity.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class TimeRegistries {
@@ -70,15 +76,18 @@ public final class TimeRegistries {
     }
 
     /**
-     * Native {@code Timeline}. Tracks are keyed by environment-attribute id; 1.21.1 has no environment-attribute system,
-     * so each track is kept as raw data after the native keyframe-range check and has no effect.
+     * Native {@code Timeline}. Tracks are keyed by environment attribute (the ported {@code sweep.env} system) and
+     * decoded with the native track codecs, so an unknown attribute, a modifier the attribute's type does not allow or a
+     * bad keyframe list fails the file as natively.
      */
-    public record TimelineDef(Holder<WorldClockDef> clock, Optional<Integer> periodTicks, Map<ResourceLocation, Dynamic<?>> tracks,
+    public record TimelineDef(Holder<WorldClockDef> clock, Optional<Integer> periodTicks, Map<EnvAttribute<?>, AttributeTrack<?, ?>> tracks,
                               Map<ResourceLocation, TimeMarkerInfo> timeMarkers) {
+        private static final Codec<Map<EnvAttribute<?>, AttributeTrack<?, ?>>> TRACKS_CODEC = Codec.dispatchedMap(
+                EnvAttributes.CODEC, Util.memoize(AttributeTrack::createCodec));
         public static final Codec<TimelineDef> DIRECT_CODEC = RecordCodecBuilder.<TimelineDef>create(i -> i.group(
                 WorldClockDef.CODEC.fieldOf("clock").forGetter(TimelineDef::clock),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("period_ticks").forGetter(TimelineDef::periodTicks),
-                Codec.unboundedMap(ResourceLocation.CODEC, Codec.PASSTHROUGH).optionalFieldOf("tracks", Map.of()).forGetter(TimelineDef::tracks),
+                TRACKS_CODEC.optionalFieldOf("tracks", Map.of()).forGetter(TimelineDef::tracks),
                 Codec.unboundedMap(ResourceLocation.CODEC, TimeMarkerInfo.CODEC).optionalFieldOf("time_markers", Map.of()).forGetter(TimelineDef::timeMarkers)
         ).apply(i, TimelineDef::new)).validate(TimelineDef::validate);
 
@@ -93,15 +102,32 @@ public final class TimeRegistries {
                     return DataResult.error(() -> "Time Marker " + markerKeyString(entry.getKey()) + " must be in range [0; " + period + ")");
                 }
             }
-            for (Dynamic<?> track : timeline.tracks.values()) {
-                for (Dynamic<?> keyframe : track.get("keyframes").asList(d -> d)) {
-                    int tick = keyframe.get("ticks").asInt(0);
-                    if (tick < 0 || tick > period) {
-                        return DataResult.error(() -> "Keyframe at tick " + tick + " must be in range [0; " + period + "]");
-                    }
-                }
+            DataResult<TimelineDef> result = DataResult.success(timeline);
+            for (AttributeTrack<?, ?> track : timeline.tracks.values()) {
+                result = result.apply2stable((t, ignored) -> t, AttributeTrack.validatePeriod(track, period));
             }
-            return DataResult.success(timeline);
+            return result;
+        }
+
+        /** Native Timeline.filterSyncableTracks (the NETWORK_CODEC form). */
+        public TimelineDef syncable() {
+            Map<EnvAttribute<?>, AttributeTrack<?, ?>> synced = new java.util.LinkedHashMap<>();
+            this.tracks.forEach((attribute, track) -> {
+                if (attribute.isSyncable()) {
+                    synced.put(attribute, track);
+                }
+            });
+            return new TimelineDef(this.clock, this.periodTicks, Map.copyOf(synced), this.timeMarkers);
+        }
+
+        /** Native Timeline.createTrackSampler, with the clock looked up by id. */
+        @SuppressWarnings("unchecked")
+        public <Value> AttributeTrackSampler<Value, ?> createTrackSampler(EnvAttribute<Value> attribute, ResourceLocation clockId, EnvClocks clocks) {
+            AttributeTrack<Value, ?> track = (AttributeTrack<Value, ?>) this.tracks.get(attribute);
+            if (track == null) {
+                throw new IllegalStateException("Timeline has no track for " + attribute);
+            }
+            return track.bakeSampler(attribute, clockId, this.periodTicks, clocks);
         }
 
         /** Native Timeline.getPeriodCount. */

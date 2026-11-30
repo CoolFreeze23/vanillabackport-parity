@@ -137,6 +137,10 @@ public abstract class ExperienceOrbNativeMixin extends Entity {
         }
         double fallSpeed = this.getDeltaMovement().y;
         this.move(MoverType.SELF, this.getDeltaMovement());
+        // RES-ENT-P01: native applyEffectsFromBlocks right after the move (lava, fire, portals, bubble columns, cobwebs)
+        if (com.coolfreeze23.vbparity.vblocks.InsidePathEntity.on()) {
+            ((com.coolfreeze23.vbparity.vblocks.InsidePathEntity) this).vbp$applyEffectsFromBlocks();
+        }
         float friction = 0.98F;
         if (this.onGround()) {
             BlockPos below = this.getBlockPosBelowThatAffectsMyMovement();

@@ -72,7 +72,8 @@ public final class NativeConversion {
         Entity vehicle = from.getVehicle();
         if (vehicle != null) {
             from.stopRiding();
-            to.startRiding(vehicle, false);
+            // native ConversionType: startRiding(vehicle, false, false), no mount event (ENG-D01)
+            com.coolfreeze23.vbparity.engine.NativeRiding.silently(() -> to.startRiding(vehicle, false));
         }
 
         if (keepEquipment) {

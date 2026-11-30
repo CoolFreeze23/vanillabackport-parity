@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.vbabiesa.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractHorseBabySoundsMixin",
+    "AbstractHorseSoundInvoker",
+    "AxolotlBabyAnimationMixin",
+    "HorseBabySoundsMixin"
+  ],
+  "client": [
+    "client.AbstractHorseRendererBabyScaleMixin",
+    "client.FoxHeldItemLayerBabyMixin",
+    "client.HappyGhastModelScaleResetMixin",
+    "client.HorseArmorLayerBabyMixin",
+    "client.HorseMarkingLayerBabyMixin",
+    "client.LlamaDecorLayerBabyMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -24,12 +24,15 @@ public final class NativeFramerate {
         if (GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(), GLFW.GLFW_ICONIFIED) != 0) {
             return 10;
         }
-        long afk = Util.getMillis() - latestInputTime;
-        if (afk > 600000L) {
-            return 10;
-        }
-        if (afk > 60000L) {
-            return Math.min(optionLimit, 30);
+        // Native InactivityFpsLimit: the AFK limits apply only with "AFK" (the default); "Minimized" keeps the iconified cap.
+        if (com.coolfreeze23.vbparity.vui.NativeOptions.afkLimit()) {
+            long afk = Util.getMillis() - latestInputTime;
+            if (afk > 600000L) {
+                return 10;
+            }
+            if (afk > 60000L) {
+                return Math.min(optionLimit, 30);
+            }
         }
         return mc.level != null || mc.screen == null && mc.getOverlay() == null ? optionLimit : 60;
     }

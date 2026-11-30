@@ -60,7 +60,10 @@ public final class NativeNbtKeys {
 
     /** One native ↔ 1.21.1 key mapping. */
     private record Mapping<T>(Class<T> owner, Predicate<T> applies, String[] nativeKeys, String[] legacyKeys,
-                              Converter<T> toLegacy, Converter<T> toNative) {
+                              Converter<T> toLegacy, Converter<T> toNative, boolean keepLegacy) {
+        Mapping(Class<T> owner, Predicate<T> applies, String[] nativeKeys, String[] legacyKeys, Converter<T> toLegacy, Converter<T> toNative) {
+            this(owner, applies, nativeKeys, legacyKeys, toLegacy, toNative, false);
+        }
     }
 
     @FunctionalInterface
@@ -75,6 +78,12 @@ public final class NativeNbtKeys {
     private static <T> void entity(Class<T> owner, Predicate<T> applies, String[] nativeKeys, String[] legacyKeys, Converter<T> toLegacy,
                                    Converter<T> toNative) {
         ENTITY.add(new Mapping<>(owner, applies, nativeKeys, legacyKeys, toLegacy, toNative));
+    }
+
+    /** A mapping whose legacy key holds more than the native key (toLegacy edits it in place instead of replacing it). */
+    private static <T> void entityMerge(Class<T> owner, Predicate<T> applies, String[] nativeKeys, String[] legacyKeys, Converter<T> toLegacy,
+                                        Converter<T> toNative) {
+        ENTITY.add(new Mapping<>(owner, applies, nativeKeys, legacyKeys, toLegacy, toNative, true));
     }
 
     private static String[] keys(String... k) {
@@ -125,6 +134,9 @@ public final class NativeNbtKeys {
                     t.put("home_pos", posTag(m.getRestrictCenter()));
                 }
             });
+        // Player: armour and offhand slots of Inventory (100-103, 150) -> equipment (native LivingEntity.equipment; v-sweep)
+        entityMerge(Player.class, p -> true, keys("equipment"), keys("Inventory"),
+            NativeNbtKeys::playerEquipmentToLegacy, NativeNbtKeys::playerEquipmentToNative);
         // ServerPlayer: Spawn* -> respawn
         entity(ServerPlayer.class, p -> true, keys("respawn"),
             keys("SpawnX", "SpawnY", "SpawnZ", "SpawnAngle", "SpawnPitch", "SpawnDimension", "SpawnForced"),
@@ -362,8 +374,10 @@ public final class NativeNbtKeys {
             if (out == in) {
                 out = in.copy();
             }
-            for (String k : m.legacyKeys()) {
-                out.remove(k);
+            if (!m.keepLegacy()) {
+                for (String k : m.legacyKeys()) {
+                    out.remove(k);
+                }
             }
             m.toLegacy().convert(out, owner);
         }
@@ -469,6 +483,64 @@ public final class NativeNbtKeys {
             eq.put("saddle", saddle);
         }
         if (!eq.isEmpty()) {
+            t.put("equipment", eq);
+        }
+    }
+
+    /** Native player equipment slots and their 1.21.1 Inventory slot numbers (unsigned byte). */
+    private static final String[] PLAYER_EQUIPMENT = {"feet", "legs", "chest", "head", "offhand"};
+    private static final int[] PLAYER_SLOTS = {100, 101, 102, 103, 150};
+
+    private static void playerEquipmentToLegacy(CompoundTag t, Player p) {
+        CompoundTag eq = t.getCompound("equipment");
+        ListTag inventory = t.getList("Inventory", Tag.TAG_COMPOUND);
+        ListTag out = new ListTag();
+        for (int i = 0; i < inventory.size(); i++) {
+            CompoundTag entry = inventory.getCompound(i);
+            int slot = entry.getByte("Slot") & 255;
+            boolean equipment = false;
+            for (int s : PLAYER_SLOTS) {
+                equipment |= s == slot;
+            }
+            if (!equipment) {
+                out.add(entry.copy());
+            }
+        }
+        for (int i = 0; i < PLAYER_EQUIPMENT.length; i++) {
+            if (eq.contains(PLAYER_EQUIPMENT[i], Tag.TAG_COMPOUND)) {
+                CompoundTag stack = eq.getCompound(PLAYER_EQUIPMENT[i]).copy();
+                if (!stack.contains("count", Tag.TAG_ANY_NUMERIC)) {
+                    stack.putInt("count", 1);
+                }
+                stack.putByte("Slot", (byte) PLAYER_SLOTS[i]);
+                out.add(stack);
+            }
+        }
+        t.put("Inventory", out);
+    }
+
+    private static void playerEquipmentToNative(CompoundTag t, Player p) {
+        if (!t.contains("Inventory", Tag.TAG_LIST)) {
+            return;
+        }
+        ListTag inventory = t.getList("Inventory", Tag.TAG_COMPOUND);
+        CompoundTag eq = new CompoundTag();
+        boolean mainHand = false;
+        int selected = t.getInt("SelectedItemSlot");
+        for (int i = 0; i < inventory.size(); i++) {
+            CompoundTag entry = inventory.getCompound(i);
+            int slot = entry.getByte("Slot") & 255;
+            for (int s = 0; s < PLAYER_SLOTS.length; s++) {
+                if (PLAYER_SLOTS[s] == slot) {
+                    CompoundTag stack = entry.copy();
+                    stack.remove("Slot");
+                    putStack(eq, PLAYER_EQUIPMENT[s], stack);
+                }
+            }
+            mainHand |= slot == selected && !entry.getString("id").isEmpty();
+        }
+        // native writes the map whenever PlayerEquipment is not empty, which includes a held main-hand item
+        if (!eq.isEmpty() || mainHand) {
             t.put("equipment", eq);
         }
     }

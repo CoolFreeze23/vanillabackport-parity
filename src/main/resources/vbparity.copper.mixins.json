@@ -35,7 +35,6 @@
     "client.CopperGolemModelMixin",
     "client.CopperGolemRendererMixin",
     "client.CopperGolemStatueItemRendererMixin",
-    "client.CopperGolemStatueRendererMixin",
     "client.ItemRendererMixin",
     "client.ItemTransformsDeserializerMixin",
     "client.ShelfRendererMixin",

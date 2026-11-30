@@ -14,7 +14,14 @@ public abstract class MoonBrightnessCheckMixin {
         method = "test(Lcom/blackgear/vanillabackport/common/api/modules/mob_variant/spawn/SpawnContext;)Z",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;getMoonBrightness()F")
     )
-    private float vbp$nativeMoon(ServerLevel level, Operation<Float> original) {
+    private float vbp$nativeMoon(ServerLevel level, Operation<Float> original,
+                                 @com.llamalad7.mixinextras.sugar.Local(argsOnly = true) com.blackgear.vanillabackport.common.api.modules.mob_variant.spawn.SpawnContext context) {
+        com.coolfreeze23.vbparity.sweep.env.EnvSystem env = com.coolfreeze23.vbparity.sweep.env.EnvRuntime.system(level);
+        if (env != null) {
+            // Native MoonBrightnessCheck: visual/moon_phase at the block centre of the spawn position.
+            return net.minecraft.world.level.dimension.DimensionType.MOON_BRIGHTNESS_PER_PHASE[
+                    env.getValue(com.coolfreeze23.vbparity.sweep.env.EnvAttributes.MOON_PHASE, context.pos()).index()];
+        }
         return level.dimensionType().hasFixedTime() ? 1.0F : original.call(level);
     }
 }

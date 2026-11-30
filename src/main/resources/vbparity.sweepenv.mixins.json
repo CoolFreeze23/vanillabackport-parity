@@ -1,0 +1,53 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.sweep.env.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AmbientParticleSettingsAccessor",
+    "BedBlockEnvMixin",
+    "BeeNightEnvMixin",
+    "BeehiveNightEnvMixin",
+    "BiomeCodecEnvMixin",
+    "BrainScheduleEnvMixin",
+    "BucketItemEnvMixin",
+    "CatGiftEnvMixin",
+    "CreakingHeartBlockEntityEnvMixin",
+    "CreakingHeartBlockEnvMixin",
+    "DimensionTypeCodecEnvMixin",
+    "EyeblossomEnvMixin",
+    "EyeblossomPotEnvMixin",
+    "FireBlockEnvMixin",
+    "FireflyBushEnvMixin",
+    "FluidTypeEnvMixin",
+    "IceBlockEnvMixin",
+    "LavaFluidEnvMixin",
+    "LavaMotionEnvMixin",
+    "LevelEnvMixin",
+    "LevelSkyDarkenAccessor",
+    "LivingEntityBrainOwnerMixin",
+    "LocalDifficultyMoonEnvMixin",
+    "NetherPortalEnvMixin",
+    "PiglinZombifyEnvMixin",
+    "PlayerSleepEnvMixin",
+    "PointedDripstoneEnvMixin",
+    "RaidsEnvMixin",
+    "RespawnAnchorEnvMixin",
+    "ServerLevelTimeEnvMixin",
+    "ServerPlayerBedEnvMixin",
+    "SnowGolemEnvMixin",
+    "TimeCheckClockMixin",
+    "TurtleEggEnvMixin",
+    "WetSpongeBlockEnvMixin",
+    "WorldGenRegionMoonEnvMixin"
+  ],
+  "client": [
+    "client.ClientLevelEnvMixin",
+    "client.DimensionSpecialEffectsEnvMixin",
+    "client.FogRendererEnvMixin",
+    "client.LevelRendererSkyEnvMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

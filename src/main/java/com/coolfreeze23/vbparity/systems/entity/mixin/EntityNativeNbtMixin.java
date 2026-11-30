@@ -22,12 +22,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * SYS-30: an old-type boat or potion loaded from NBT takes its native type.
  */
 @Mixin(Entity.class)
-public abstract class EntityNativeNbtMixin implements NativeNbtKeys.NativeNbtHolder {
+public abstract class EntityNativeNbtMixin implements NativeNbtKeys.NativeNbtHolder, com.coolfreeze23.vbparity.sweep.sys.EntityCustomData {
     @Unique
     @Nullable
     private CompoundTag vbp$nativeSnapshot;
     @Unique
     private CompoundTag vbp$customData = new CompoundTag();
+
+    @Override
+    public CompoundTag vbp$customData() {
+        return this.vbp$customData;
+    }
+
+    @Override
+    public void vbp$setCustomData(CompoundTag data) {
+        this.vbp$customData = data.copy();
+    }
 
     @Override
     public @Nullable CompoundTag vbp$nativeSnapshot() {

@@ -159,10 +159,11 @@ public abstract class AbstractArrowNativeTickMixin extends Projectile {
                     originalPosition.z + movement.z * i / 4.0, -movement.x, -movement.y + 0.2, -movement.z);
             }
         }
+        // One folded degrees-per-radian constant, as natively; (x * 180) / pi rounds differently.
         float yRot = !physicsEnabled
-            ? (float) (Mth.atan2(-movement.x, -movement.z) * 180.0F / (float) Math.PI)
-            : (float) (Mth.atan2(movement.x, movement.z) * 180.0F / (float) Math.PI);
-        float xRot = (float) (Mth.atan2(movement.y, movement.horizontalDistance()) * 180.0F / (float) Math.PI);
+            ? (float) (Mth.atan2(-movement.x, -movement.z) * (180.0F / (float) Math.PI))
+            : (float) (Mth.atan2(movement.x, movement.z) * (180.0F / (float) Math.PI));
+        float xRot = (float) (Mth.atan2(movement.y, movement.horizontalDistance()) * (180.0F / (float) Math.PI));
         this.setXRot(lerpRotation(this.getXRot(), xRot));
         this.setYRot(lerpRotation(this.getYRot(), yRot));
         if (physicsEnabled) {
@@ -185,20 +186,11 @@ public abstract class AbstractArrowNativeTickMixin extends Projectile {
     @Unique
     private boolean vbp$borderHit;
 
-    /** Native {@code CollisionGetter.clipIncludingBorder}. */
+    /** Native {@code CollisionGetter.clipIncludingBorder} (shared with the other projectiles, ENG-C01). */
     @Unique
     private BlockHitResult vbp$clipIncludingBorder(ClipContext context) {
-        BlockHitResult hit = this.level().clip(context);
-        WorldBorder border = this.level().getWorldBorder();
-        this.vbp$borderHit = false;
-        if (border.isWithinBounds(context.getFrom().x, context.getFrom().z) && !border.isWithinBounds(hit.getLocation().x, hit.getLocation().z)) {
-            Vec3 delta = hit.getLocation().subtract(context.getFrom());
-            Direction direction = Direction.getNearest(delta.x, delta.y, delta.z);
-            Vec3 clamped = new Vec3(Mth.clamp(hit.getLocation().x, border.getMinX(), border.getMaxX() - 1.0E-5F), hit.getLocation().y,
-                Mth.clamp(hit.getLocation().z, border.getMinZ(), border.getMaxZ() - 1.0E-5F));
-            this.vbp$borderHit = true;
-            return new BlockHitResult(clamped, direction, BlockPos.containing(clamped), false);
-        }
+        BlockHitResult hit = com.coolfreeze23.vbparity.engine.BorderClip.clipIncludingBorder(this.level(), context);
+        this.vbp$borderHit = com.coolfreeze23.vbparity.engine.BorderClip.isWorldBorderHit(hit);
         return hit;
     }
 
@@ -213,6 +205,10 @@ public abstract class AbstractArrowNativeTickMixin extends Projectile {
             Vec3 nextLocation = (first != null ? first : blockHit).getLocation();
             this.setPos(nextLocation);
             ((InsidePathEntity) this).vbp$applyEffectsFromBlocks(initialPosition, nextLocation);
+            // RES-ENT-P07: native stepMoveAndHit teleports through a portal crossed during the step
+            if (this.portalProcess != null && this.portalProcess.isInsidePortalThisTick()) {
+                this.handlePortal();
+            }
             if (entitiesHit.isEmpty()) {
                 if (this.isAlive() && blockHit.getType() != HitResult.Type.MISS) {
                     if (borderHit) {

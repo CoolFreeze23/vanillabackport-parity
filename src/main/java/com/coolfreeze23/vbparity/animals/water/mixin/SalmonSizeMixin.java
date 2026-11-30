@@ -26,8 +26,9 @@ import org.spongepowered.asm.mixin.Unique;
 /**
  * PAS-GW-05: native 26.2 salmon sizes. Small (weight 30, scale 0.5), medium (50, 1.0) and large (15, 1.5), drawn with
  * one {@code this.random.nextInt(95)} before the rest of finalizeSpawn; saved as NBT {@code type}; the hitbox scales with
- * the size. Native keeps the size in the bucket's {@code salmon/size} item component, which 1.21.1 lacks, so it rides
- * in the bucket entity data under the same {@code type} key. The size is always saved; while the switch is off no size
+ * the size. The bucket keeps the size in the native {@code salmon/size} item component (systems component port; the
+ * stack's component is applied after finalizeSpawn, as native); with components off it rides in the bucket entity data
+ * under the same {@code type} key, which is still read from old buckets. The size is always saved; while the switch is off no size
  * is rolled and every salmon acts (and is shown) as medium.
  */
 @Mixin(Salmon.class)
@@ -102,6 +103,14 @@ public abstract class SalmonSizeMixin extends AbstractSchoolingFish implements S
     @Override
     public void saveToBucketTag(ItemStack bucket) {
         super.saveToBucketTag(bucket);
+        if (SalmonSize.on() && com.coolfreeze23.vbparity.systems.component.NativeComponents.on()
+            && com.coolfreeze23.vbparity.systems.component.NativeComponents.active(
+                com.coolfreeze23.vbparity.systems.component.type.VariantComponents.SALMON_SIZE) != null) {
+            // Native Salmon.saveToBucketTag: bucket.copyFrom(SALMON_SIZE, this); the size is not in the bucket entity data.
+            com.coolfreeze23.vbparity.systems.component.type.VariantComponents.copyTo(bucket, this,
+                com.coolfreeze23.vbparity.systems.component.type.VariantComponents.SALMON_SIZE);
+            return;
+        }
         String name = this.vbp$getSize().serializedName();
         CustomData.update(DataComponents.BUCKET_ENTITY_DATA, bucket, tag -> tag.putString(SalmonSize.TAG, name));
     }

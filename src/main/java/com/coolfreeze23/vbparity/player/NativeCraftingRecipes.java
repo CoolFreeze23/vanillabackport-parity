@@ -11,6 +11,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -96,7 +97,9 @@ public final class NativeCraftingRecipes {
                     }
                     hasTarget = true;
                 } else {
-                    if (!this.dye.test(stack) || !(stack.getItem() instanceof DyeItem)) {
+                    // native: the dye ingredient and a dye component (DATA-R05); a plain DyeItem stands in while the
+                    // add-on's components are off
+                    if (!this.dye.test(stack) || dyeColor(stack) == null) {
                         return false;
                     }
                     hasDyes = true;
@@ -107,7 +110,7 @@ public final class NativeCraftingRecipes {
 
         @Override
         public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
-            List<DyeItem> dyes = new ArrayList<>();
+            List<DyeColor> dyes = new ArrayList<>();
             ItemStack target = ItemStack.EMPTY;
             for (int slot = 0; slot < input.size(); slot++) {
                 ItemStack stack = input.getItem(slot);
@@ -120,18 +123,72 @@ public final class NativeCraftingRecipes {
                     }
                     target = stack;
                 } else {
-                    if (!this.dye.test(stack) || !(stack.getItem() instanceof DyeItem dyeItem)) {
+                    if (!this.dye.test(stack)) {
                         return ItemStack.EMPTY;
                     }
-                    dyes.add(dyeItem);
+                    // native: stack.getOrDefault(DYE, WHITE)
+                    DyeColor color = dyeColor(stack);
+                    dyes.add(color != null ? color : DyeColor.WHITE);
                 }
             }
             if (target.isEmpty() || dyes.isEmpty()) {
                 return ItemStack.EMPTY;
             }
+            // native DyeRecipe: the colour of the target's current dye mixed with the dyes, no #dyeable gate (DATA-R05)
+            DyedItemColor current = target.get(DataComponents.DYED_COLOR);
             ItemStack out = withOriginalComponents(this.result, target);
-            ItemStack dyed = DyedItemColor.applyDyes(out, dyes);
-            return dyed.isEmpty() ? ItemStack.EMPTY : dyed;
+            out.set(DataComponents.DYED_COLOR, new DyedItemColor(mixDyes(current, dyes), current == null || current.showInTooltip()));
+            return out;
+        }
+
+        /** The dye colour of a dye stack: its native {@code dye} component, else a DyeItem's colour; null for neither. */
+        @org.jetbrains.annotations.Nullable
+        static DyeColor dyeColor(ItemStack stack) {
+            DyeColor component = com.coolfreeze23.vbparity.systems.component.NativeComponents.get(stack,
+                com.coolfreeze23.vbparity.systems.component.NativeComponents.DYE);
+            if (component != null) {
+                return component;
+            }
+            return stack.getItem() instanceof DyeItem dyeItem ? dyeItem.getDyeColor() : null;
+        }
+
+        /** Native {@code DyedItemColor.applyDyes(currentDye, dyes)}: the same averaging as 1.21.1, as an rgb value. */
+        static int mixDyes(@org.jetbrains.annotations.Nullable DyedItemColor current, List<DyeColor> dyes) {
+            int redTotal = 0;
+            int greenTotal = 0;
+            int blueTotal = 0;
+            int intensityTotal = 0;
+            int colorCount = 0;
+            if (current != null) {
+                int red = net.minecraft.util.FastColor.ARGB32.red(current.rgb());
+                int green = net.minecraft.util.FastColor.ARGB32.green(current.rgb());
+                int blue = net.minecraft.util.FastColor.ARGB32.blue(current.rgb());
+                intensityTotal += Math.max(red, Math.max(green, blue));
+                redTotal += red;
+                greenTotal += green;
+                blueTotal += blue;
+                colorCount++;
+            }
+            for (DyeColor dye : dyes) {
+                int color = dye.getTextureDiffuseColor();
+                int red = net.minecraft.util.FastColor.ARGB32.red(color);
+                int green = net.minecraft.util.FastColor.ARGB32.green(color);
+                int blue = net.minecraft.util.FastColor.ARGB32.blue(color);
+                intensityTotal += Math.max(red, Math.max(green, blue));
+                redTotal += red;
+                greenTotal += green;
+                blueTotal += blue;
+                colorCount++;
+            }
+            int red = redTotal / colorCount;
+            int green = greenTotal / colorCount;
+            int blue = blueTotal / colorCount;
+            float averageIntensity = (float) intensityTotal / colorCount;
+            float resultIntensity = Math.max(red, Math.max(green, blue));
+            red = (int) (red * averageIntensity / resultIntensity);
+            green = (int) (green * averageIntensity / resultIntensity);
+            blue = (int) (blue * averageIntensity / resultIntensity);
+            return net.minecraft.util.FastColor.ARGB32.color(0, red, green, blue);
         }
 
         @Override

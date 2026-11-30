@@ -21,6 +21,8 @@
     "NautilusBreedEatSoundMixin",
     "NautilusTravelMixin",
     "NautilusWaypointMixin",
+    "EntityWallGateSupportMixin",
+    "PathWaypointCentreMixin",
     "NearestLivingEntitySensorRangeMixin",
     "NeverBabyMixin",
     "PlayerSensorRangeMixin",

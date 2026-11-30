@@ -652,14 +652,29 @@ public class UndeadGameTests {
         nearBrute.setNoGravity(true);
         Villager nearWarden = mob(helper, EntityType.VILLAGER, new BlockPos(18, 22, 18));
         nearWarden.setNoGravity(true);
+        // native: the shared conditions hold the range of the last sensor scan (v-sweep native_sensor_ranges), so scan first
+        vbp$scan(helper, brute);
         check(!Sensor.isEntityTargetable(brute, nearBrute), "native: a brute senses within 12, not 14");
+        vbp$scan(helper, warden);
         check(Sensor.isEntityTargetable(warden, nearWarden), "native: a warden senses within 24");
-        withSwitch(ParityConfig.NATIVE_BRAIN_FOLLOW_RANGE, false, () -> {
+        withSwitch(ParityConfig.NATIVE_BRAIN_FOLLOW_RANGE, false, () -> withSwitch(ParityConfig.NATIVE_SENSOR_RANGES, false, () -> {
+            vbp$scan(helper, brute);
             check(Sensor.isEntityTargetable(brute, nearBrute), "switch off: 1.21.1 sensors use 16");
+            vbp$scan(helper, warden);
             check(!Sensor.isEntityTargetable(warden, nearWarden), "switch off: 1.21.1 warden sensors use 16");
             return null;
-        });
+        }));
         helper.succeed();
+    }
+
+    /** Ticks a nearest-living-entity sensor on the body until it has scanned once (its first scan is randomly delayed). */
+    private static void vbp$scan(GameTestHelper helper, net.minecraft.world.entity.LivingEntity body) {
+        var sensor = net.minecraft.world.entity.ai.sensing.SensorType.NEAREST_LIVING_ENTITIES.create();
+        var key = MemoryModuleType.NEAREST_LIVING_ENTITIES;
+        body.getBrain().eraseMemory(key);
+        for (int i = 0; i < 21 && body.getBrain().getMemory(key).isEmpty(); i++) {
+            sensor.tick(helper.getLevel(), body);
+        }
     }
 
     // ------------------------------------------------------------------ HOS-P04

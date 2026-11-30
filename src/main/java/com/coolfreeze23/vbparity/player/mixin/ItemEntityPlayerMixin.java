@@ -55,13 +55,7 @@ public abstract class ItemEntityPlayerMixin extends Entity implements LavaSound 
     @Override
     public boolean ignoreExplosion(Explosion explosion) {
         if (ParityConfig.NATIVE_ITEM_EXPLOSION_RULES.get()) {
-            Entity source = explosion.getDirectSourceEntity();
-            boolean notWindCharge = source == null || source.getType() != EntityType.WIND_CHARGE && source.getType() != EntityType.BREEZE_WIND_CHARGE;
-            boolean griefing = this.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
-            Explosion.BlockInteraction interaction = explosion.getBlockInteraction();
-            boolean destroys = interaction == Explosion.BlockInteraction.DESTROY || interaction == Explosion.BlockInteraction.DESTROY_WITH_DECAY;
-            boolean affects = griefing ? notWindCharge : destroys && notWindCharge;
-            if (!affects) {
+            if (!com.coolfreeze23.vbparity.engine.ExplosionRules.affectsBlocklike(explosion, this.level())) {
                 return true;
             }
         }

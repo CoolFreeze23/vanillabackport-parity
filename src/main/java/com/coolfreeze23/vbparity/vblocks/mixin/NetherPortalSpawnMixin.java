@@ -29,11 +29,24 @@ public abstract class NetherPortalSpawnMixin {
 
     @ModifyExpressionValue(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
     private int vbp$playerClose(int roll, @Local(argsOnly = true) ServerLevel level, @Local(argsOnly = true) BlockPos pos) {
-        if (ParityConfig.NATIVE_RANDOM_TICK_RANGE.get()
-            && !((ChunkMapInvoker) (Object) level.getChunkSource().chunkMap).vbp$anyPlayerCloseEnoughForSpawning(new ChunkPos(pos))) {
+        if (ParityConfig.NATIVE_RANDOM_TICK_RANGE.get() && !vbp$anyPlayerCloseEnoughForSpawning(level, new ChunkPos(pos))) {
             return Integer.MAX_VALUE;
         }
         return roll;
+    }
+
+    /**
+     * Native ServerLevel/ChunkMap.anyPlayerCloseEnoughForSpawning (ENG-A06): within 5 chunks of a player known to the
+     * distance manager (spectators included while they generate chunks) without the per-player test, beyond 8 never,
+     * otherwise the per-player test.
+     */
+    @org.spongepowered.asm.mixin.Unique
+    private static boolean vbp$anyPlayerCloseEnoughForSpawning(ServerLevel level, ChunkPos chunk) {
+        int distance = com.coolfreeze23.vbparity.engine.SpawnDistance.distance(level.getChunkSource().chunkMap.getDistanceManager(), chunk.toLong());
+        if (distance <= com.coolfreeze23.vbparity.engine.SpawnDistance.INSCRIBED_SQUARE_SPAWN_DISTANCE_CHUNK) {
+            return true;
+        }
+        return distance <= 8 && ((ChunkMapInvoker) (Object) level.getChunkSource().chunkMap).vbp$anyPlayerCloseEnoughForSpawning(chunk);
     }
 
     @Inject(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setPortalCooldown()V", shift = At.Shift.AFTER))

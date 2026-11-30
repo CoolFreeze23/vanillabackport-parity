@@ -29,7 +29,9 @@ public abstract class SilentSpotMusicTickMixin {
     @Inject(method = "tick", cancellable = true,
         at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/client/Minecraft;getSituationalMusic()Lnet/minecraft/sounds/Music;"))
     private void vbp$silentSpotKeepsTheSong(CallbackInfo ci) {
-        if (this.currentMusic != null && GardenMusic.isSilent(this.minecraft)) {
+        // Native MusicManager.tick: no situational music (attribute or pale garden) keeps any current song and only
+        // holds the delay at 100 or more, also when nothing is playing (NeoForge would zero the delay).
+        if (GardenMusic.isSilent(this.minecraft)) {
             this.nextSongDelay = Math.max(this.nextSongDelay, 100);
             ci.cancel();
         }

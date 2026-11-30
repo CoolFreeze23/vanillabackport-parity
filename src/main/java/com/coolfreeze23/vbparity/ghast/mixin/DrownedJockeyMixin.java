@@ -56,7 +56,8 @@ public abstract class DrownedJockeyMixin extends Zombie {
 
                 nautilus.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
                 nautilus.finalizeSpawn(level, difficulty, reason, null);
-                this.startRiding(nautilus, false);
+                // native Drowned: startRiding(nautilus, false, false), no mount event (ENG-D01)
+                com.coolfreeze23.vbparity.engine.NativeRiding.silently(() -> this.startRiding(nautilus, false));
                 level.addFreshEntity(nautilus);
             }
         }

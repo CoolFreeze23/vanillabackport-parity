@@ -40,8 +40,8 @@ public abstract class ShelfMushroomBlockMixin extends HorizontalDirectionalBlock
      * no bounce at all when -dy is at or below the entity's effective gravity (an entity resting on it stays grounded;
      * slow falling caps gravity at 0.01 for falling living entities); otherwise ShelfMushroomBlock.bounceOn plays
      * block.shelf_mushroom.bounce (1.0, 1.0) at getBlockPosBelowThatAffectsMyMovement() for every non-item, non-TNT entity,
-     * and the entity emits GameEvent.BOUNCE. 1.21.1 has no BOUNCE; HIT_GROUND has the same vibration frequency (2) and
-     * listener tags, so it stands in. Native gravity/drag compensation included (TPHYS-B01), from the collided movement EntityBounceMixin keeps.
+     * and the entity emits GameEvent.BOUNCE (minecraft:bounce, registered by sweep.sys.BounceGameEvent; hit_ground with
+     * native_bounce_game_event off). Native gravity/drag compensation included (TPHYS-B01), from the collided movement EntityBounceMixin keeps.
      * Entities with VB's bounciness attribute are bounced by the sulfur area's EntityBounceMixin afterwards (which also
      * emits the vibration), so they get no second event here. The whole private method is replaced because the sound gate
      * is part of its if-condition.
@@ -72,7 +72,7 @@ public abstract class ShelfMushroomBlockMixin extends HorizontalDirectionalBlock
                     );
                 }
                 if (!vbparity$wild$vbBouncy(entity)) {
-                    entity.gameEvent(GameEvent.HIT_GROUND);
+                    entity.gameEvent(com.coolfreeze23.vbparity.sweep.sys.BounceGameEvent.event());
                 }
             }
         }

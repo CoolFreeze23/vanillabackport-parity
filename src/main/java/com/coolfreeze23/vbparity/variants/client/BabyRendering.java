@@ -241,10 +241,20 @@ public final class BabyRendering {
             // Zombie horse foal (engine round): native BabyHorseModel, see rng.client.BabyZombieHorseModel.
             com.coolfreeze23.vbparity.rng.client.BabyZombieHorseModel baby =
                 new com.coolfreeze23.vbparity.rng.client.BabyZombieHorseModel(context.bakeLayer(com.coolfreeze23.vbparity.rng.client.RngClient.ZOMBIE_HORSE_BABY));
+            // Skeleton horse foal (CL-11): native BabyHorseModel with horse_skeleton_baby.png, see vbabiesa.NativeBabiesA.
+            Kit skeleton = com.coolfreeze23.vbparity.vbabiesa.NativeBabiesA.skeletonHorse(context);
             return new Kit() {
                 @Override
                 public EntityModel<?> select(LivingEntity entity, EntityModel<?> current, float partialTick) {
+                    if (entity.getType() == EntityType.SKELETON_HORSE) {
+                        return skeleton.select(entity, current, partialTick);
+                    }
                     return entity.isBaby() && entity.getType() == EntityType.ZOMBIE_HORSE ? baby : null;
+                }
+
+                @Override
+                public ResourceLocation texture(LivingEntity entity) {
+                    return entity.getType() == EntityType.SKELETON_HORSE ? skeleton.texture(entity) : null;
                 }
             };
         } else if (type == SheepRenderer.class) {

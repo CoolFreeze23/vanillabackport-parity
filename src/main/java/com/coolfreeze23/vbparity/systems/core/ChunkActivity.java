@@ -32,12 +32,23 @@ public final class ChunkActivity {
         return type == TicketType.PLAYER || type == TicketType.FORCED || type == TicketType.PORTAL || "ender_pearl".equals(type.toString());
     }
 
-    /** Native {@code ServerChunkCache.hasActiveTickets()}. */
+    /**
+     * Native {@code ServerChunkCache.hasActiveTickets()}. A player's keep-active ticket is native {@code PLAYER_SIMULATION},
+     * which exists exactly while the player is in the chunk map and not skipped (ticketless spectators are skipped); the
+     * 1.21.1 loading {@code PLAYER} tickets (native {@code PLAYER_LOADING}, no keep-active flag) linger a few ticks after the
+     * player left, so they are not counted (ENG-A04).
+     */
     public static boolean hasActiveTickets(ServerLevel level) {
+        net.minecraft.server.level.PlayerMap players = ((com.coolfreeze23.vbparity.engine.mixin.ChunkMapPlayersAccessor) level.getChunkSource().chunkMap).vbp$playerMap();
+        for (net.minecraft.server.level.ServerPlayer player : players.getAllPlayers()) {
+            if (!players.ignored(player)) {
+                return true;
+            }
+        }
         Long2ObjectOpenHashMap<SortedArraySet<Ticket<?>>> tickets = ((DistanceManagerAccessor) distanceManager(level)).vbp$tickets();
         for (Long2ObjectMap.Entry<SortedArraySet<Ticket<?>>> entry : tickets.long2ObjectEntrySet()) {
             for (Ticket<?> ticket : entry.getValue()) {
-                if (keepsDimensionActive(ticket.getType())) {
+                if (ticket.getType() != TicketType.PLAYER && keepsDimensionActive(ticket.getType())) {
                     return true;
                 }
             }

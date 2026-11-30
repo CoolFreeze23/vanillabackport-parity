@@ -59,8 +59,9 @@ public abstract class WindowBorderlessMixin {
             }
             return;
         }
-        if (!ParityConfig.NATIVE_BORDERLESS_FULLSCREEN.get()) {
-            return;
+        if (!ParityConfig.NATIVE_BORDERLESS_FULLSCREEN.get()
+            || com.coolfreeze23.vbparity.vui.NativeOptions.on() && com.coolfreeze23.vbparity.vui.NativeOptions.exclusiveFullscreenFromStartup) {
+            return; // native "Exclusive Fullscreen" (read at startup): 1.21.1's exclusive mode
         }
         Monitor monitor = this.screenManager.findBestMonitor((Window) (Object) this);
         if (monitor == null) {

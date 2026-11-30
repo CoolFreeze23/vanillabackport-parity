@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.sweep.sys.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ConduitInvoker",
+    "ConduitTargetMixin",
+    "EntityStackCustomDataMixin",
+    "EntityTypePredicateCompatMixin",
+    "EntityTypeTryCastMixin",
+    "HangingEntityCustomDataMixin",
+    "LivingEntityHurtByMobMixin",
+    "SensorRangeLeakMixin",
+    "SpawnEggDetailsMixin",
+    "SpeleothemConfigCodecMixin",
+    "StructureBlockStrictMixin",
+    "TrialSpawnerConfigRefMixin",
+    "VillagerFinalizedMixin",
+    "ZombieVillagerCureFinalizedMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

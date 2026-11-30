@@ -50,7 +50,7 @@ public abstract class MinecraftMusicMixin {
         }
         for (Map.Entry<SoundInstance, ChannelAccess.ChannelHandle> entry : engine.getInstanceToChannel().entrySet()) {
             SoundInstance sound = entry.getKey();
-            if (sound.getSource() == SoundSource.MASTER) {
+            if (sound.getSource() == SoundSource.MASTER || sound.getSource() == com.coolfreeze23.vbparity.vui.sound.UiSounds.UI) {
                 float volume = engine.callCalculateVolume(sound);
                 entry.getValue().execute(channel -> {
                     channel.setVolume(volume);

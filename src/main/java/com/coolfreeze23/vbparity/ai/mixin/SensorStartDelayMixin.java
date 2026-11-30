@@ -27,13 +27,24 @@ public abstract class SensorStartDelayMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;makeBrain(Lcom/mojang/serialization/Dynamic;)Lnet/minecraft/world/entity/ai/Brain;"))
     private Brain<?> vbp$entityRandomDelay(LivingEntity self, Dynamic<?> dynamic, Operation<Brain<?>> original) {
         Brain<?> brain = original.call(self, dynamic);
-        if (brain != null && (AiParity.isVbAdded(self) || vbp$nativeFrog(self) || com.coolfreeze23.vbparity.undead.UndeadParity.nativeBrainRange(self))) {
+        if (brain != null && (AiParity.isVbAdded(self) || vbp$nativeFrog(self) || com.coolfreeze23.vbparity.undead.UndeadParity.nativeBrainRange(self)
+            || vbp$nativeVanillaBrain(self))) {
             for (Sensor<?> sensor : ((BrainAccessor) brain).vbp$sensors().values()) {
                 SensorAccessor access = (SensorAccessor) sensor;
                 access.vbp$setTimeToTick(self.getRandom().nextInt(access.vbp$scanRate()));
             }
         }
         return brain;
+    }
+
+    /** RES-ENT-S01: the remaining vanilla brain mobs (switch native_sensor_start_delay). */
+    @Unique
+    private static boolean vbp$nativeVanillaBrain(LivingEntity self) {
+        return (self instanceof net.minecraft.world.entity.animal.allay.Allay || self instanceof net.minecraft.world.entity.animal.armadillo.Armadillo
+            || self instanceof net.minecraft.world.entity.animal.axolotl.Axolotl || self instanceof net.minecraft.world.entity.animal.camel.Camel
+            || self instanceof net.minecraft.world.entity.animal.goat.Goat || self instanceof net.minecraft.world.entity.animal.sniffer.Sniffer
+            || self instanceof net.minecraft.world.entity.npc.Villager)
+            && ParityConfig.on(ParityConfig.NATIVE_SENSOR_START_DELAY);
     }
 
     @Unique

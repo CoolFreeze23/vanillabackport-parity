@@ -77,6 +77,19 @@ public abstract class WaterAnimalBabyMixin extends PathfinderMob implements Wate
         this.vbp$age = newAge;
         if (oldAge < 0 && newAge >= 0 || oldAge >= 0 && newAge < 0) {
             this.vbp$syncBaby();
+            this.vbp$ageBoundaryReached();
+        }
+    }
+
+    /**
+     * Native {@code AgeableMob.ageBoundaryReached}: a mob that grows up in a boat too small for it climbs out. The synced
+     * baby flag has refreshed the box by now, as native's DATA_BABY_ID update does before this call.
+     */
+    @Unique
+    private void vbp$ageBoundaryReached() {
+        if (this.vbp$babyCapable() && WaterBaby.on() && !this.isBaby() && this.isPassenger()
+            && this.getVehicle() instanceof net.minecraft.world.entity.vehicle.Boat boat && !boat.hasEnoughSpaceFor(this)) {
+            this.stopRiding();
         }
     }
 
