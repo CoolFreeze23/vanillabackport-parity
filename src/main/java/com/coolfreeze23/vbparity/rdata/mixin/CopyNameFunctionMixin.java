@@ -1,12 +1,9 @@
 package com.coolfreeze23.vbparity.rdata.mixin;
 
+import com.coolfreeze23.vbparity.rdata.CopyNameSourceDecoder;
 import com.coolfreeze23.vbparity.rdata.NativeLootFields;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.MapLike;
-import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Nameable;
@@ -29,23 +26,7 @@ public abstract class CopyNameFunctionMixin {
     @ModifyExpressionValue(method = "<clinit>", at = @At(value = "INVOKE",
         target = "Lcom/mojang/serialization/codecs/RecordCodecBuilder;mapCodec(Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;"))
     private static MapCodec<CopyNameFunction> vbp$nativeSources(MapCodec<CopyNameFunction> codec) {
-        return NativeLootFields.wrap(codec, "native sources", new NativeLootFields.Decoder<>() {
-            @Override
-            public <T> DataResult<CopyNameFunction> decode(DynamicOps<T> ops, MapLike<T> input, MapCodec<CopyNameFunction> inner) {
-                Optional<String> source = NativeLootFields.string(ops, input, "source");
-                if (source.isEmpty() || Set.of("this", "attacking_entity", "last_damage_player", "block_entity").contains(source.get())) {
-                    return inner.decode(ops, input);
-                }
-                Optional<LootContextParam<?>> param = NativeLootFields.nativeSource(source.get());
-                if (param.isEmpty() || "tool".equals(source.get())) {
-                    return DataResult.error(() -> "Unknown copy_name source " + source.get());
-                }
-                return inner.decode(ops, NativeLootFields.with(ops, input, "source", ops.createString("this"))).map(function -> {
-                    NativeLootFields.SOURCE_PARAM.put(function, param.get());
-                    return function;
-                });
-            }
-        });
+        return NativeLootFields.wrap(codec, "native sources", new CopyNameSourceDecoder());
     }
 
     @Inject(method = "run", at = @At("HEAD"), cancellable = true)

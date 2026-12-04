@@ -22,7 +22,7 @@ public abstract class EnchantmentScreenMixin {
         if (!ParityConfig.NATIVE_ENCHANT_SCREEN.get()) {
             return clues;
         }
-        int[] copy = clues.clone();
+        int[] copy = java.util.Arrays.copyOf(clues, clues.length); // not clone(): array-owner calls break Mixin 0.15
         for (int i = 0; i < copy.length; i++) {
             if (copy[i] == -1) {
                 copy[i] = 0;

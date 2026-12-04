@@ -11,7 +11,9 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * RES-ENT-G04: native MoveThroughVillageGoal.canUse sets canOpenDoors(true) after building its paths instead of
- * restoring the old value, so a zombie that walked a village keeps routing through closed wooden doors.
+ * restoring the old value, so a zombie that walked a village keeps routing through closed wooden doors. 1.21.1 restores
+ * the value of GroundPathNavigation.canOpenDoors(), which returns canPassDoors (always true on ground navigation), so
+ * this only changes the result for a navigation whose canPassDoors was turned off; it makes the result independent of it.
  */
 @Mixin(MoveThroughVillageGoal.class)
 public abstract class MoveThroughVillageGoalDoorsMixin {

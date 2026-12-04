@@ -61,7 +61,7 @@ public abstract class MobEquipmentMixin {
 
     @ModifyExpressionValue(method = "populateDefaultEquipmentSlots", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EquipmentSlot;values()[Lnet/minecraft/world/entity/EquipmentSlot;"))
     private EquipmentSlot[] vbparity$headFirst(EquipmentSlot[] slots) {
-        return vbparity$nativeRoll() ? VBPARITY$NATIVE_ORDER.clone() : slots;
+        return vbparity$nativeRoll() ? java.util.Arrays.copyOf(VBPARITY$NATIVE_ORDER, VBPARITY$NATIVE_ORDER.length) : slots;
     }
 
     @WrapOperation(
@@ -73,13 +73,17 @@ public abstract class MobEquipmentMixin {
             return original.call(slot, type);
         }
         if (type == 1) {
-            return switch (slot) {
-                case HEAD -> ModItems.COPPER_HELMET.get();
-                case CHEST -> ModItems.COPPER_CHESTPLATE.get();
-                case LEGS -> ModItems.COPPER_LEGGINGS.get();
-                case FEET -> ModItems.COPPER_BOOTS.get();
-                default -> original.call(slot, type);
-            };
+            // if/else instead of an enum switch: javac would emit a synthetic $1 switch-map class, which Mixin 0.15 cannot load
+            if (slot == EquipmentSlot.HEAD) {
+                return ModItems.COPPER_HELMET.get();
+            } else if (slot == EquipmentSlot.CHEST) {
+                return ModItems.COPPER_CHESTPLATE.get();
+            } else if (slot == EquipmentSlot.LEGS) {
+                return ModItems.COPPER_LEGGINGS.get();
+            } else if (slot == EquipmentSlot.FEET) {
+                return ModItems.COPPER_BOOTS.get();
+            }
+            return original.call(slot, type);
         }
         return original.call(slot, type >= 2 ? type - 1 : type);
     }

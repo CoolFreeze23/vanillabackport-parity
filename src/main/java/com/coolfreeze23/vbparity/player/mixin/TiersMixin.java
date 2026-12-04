@@ -18,14 +18,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class TiersMixin {
     @Inject(method = "getRepairIngredient", at = @At("HEAD"), cancellable = true)
     private void vbp$tagRepair(CallbackInfoReturnable<Ingredient> cir) {
-        TagKey<Item> tag = switch ((Tiers) (Object) this) {
-            case WOOD -> PlayerTags.WOODEN_TOOL_MATERIALS;
-            case STONE -> PlayerTags.STONE_TOOL_MATERIALS;
-            case IRON -> PlayerTags.IRON_TOOL_MATERIALS;
-            case DIAMOND -> PlayerTags.DIAMOND_TOOL_MATERIALS;
-            case GOLD -> PlayerTags.GOLD_TOOL_MATERIALS;
-            case NETHERITE -> PlayerTags.NETHERITE_TOOL_MATERIALS;
-        };
+        // if/else instead of an enum switch: javac would emit a synthetic $1 switch-map class, which Mixin 0.15 cannot load
+        Tiers tier = (Tiers) (Object) this;
+        TagKey<Item> tag;
+        if (tier == Tiers.WOOD) {
+            tag = PlayerTags.WOODEN_TOOL_MATERIALS;
+        } else if (tier == Tiers.STONE) {
+            tag = PlayerTags.STONE_TOOL_MATERIALS;
+        } else if (tier == Tiers.IRON) {
+            tag = PlayerTags.IRON_TOOL_MATERIALS;
+        } else if (tier == Tiers.DIAMOND) {
+            tag = PlayerTags.DIAMOND_TOOL_MATERIALS;
+        } else if (tier == Tiers.GOLD) {
+            tag = PlayerTags.GOLD_TOOL_MATERIALS;
+        } else if (tier == Tiers.NETHERITE) {
+            tag = PlayerTags.NETHERITE_TOOL_MATERIALS;
+        } else {
+            return;
+        }
         cir.setReturnValue(Ingredient.of(tag));
     }
 }

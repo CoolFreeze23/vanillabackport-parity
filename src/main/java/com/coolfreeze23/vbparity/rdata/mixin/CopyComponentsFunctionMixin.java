@@ -1,12 +1,10 @@
 package com.coolfreeze23.vbparity.rdata.mixin;
 
+import com.coolfreeze23.vbparity.rdata.CopyComponentsSourceDecoder;
 import com.coolfreeze23.vbparity.rdata.NativeLootFields;
 import com.coolfreeze23.vbparity.systems.component.type.VariantComponents;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.MapLike;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -49,23 +47,7 @@ public abstract class CopyComponentsFunctionMixin {
     @ModifyExpressionValue(method = "<clinit>", at = @At(value = "INVOKE",
         target = "Lcom/mojang/serialization/codecs/RecordCodecBuilder;mapCodec(Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;"))
     private static MapCodec<CopyComponentsFunction> vbp$nativeSources(MapCodec<CopyComponentsFunction> codec) {
-        return NativeLootFields.wrap(codec, "native sources", new NativeLootFields.Decoder<>() {
-            @Override
-            public <T> DataResult<CopyComponentsFunction> decode(DynamicOps<T> ops, MapLike<T> input, MapCodec<CopyComponentsFunction> inner) {
-                Optional<String> source = NativeLootFields.string(ops, input, "source");
-                if (source.isEmpty() || "block_entity".equals(source.get())) {
-                    return inner.decode(ops, input);
-                }
-                Optional<LootContextParam<?>> param = NativeLootFields.nativeSource(source.get());
-                if (param.isEmpty()) {
-                    return DataResult.error(() -> "Unknown copy_components source " + source.get());
-                }
-                return inner.decode(ops, NativeLootFields.with(ops, input, "source", ops.createString("block_entity"))).map(function -> {
-                    NativeLootFields.SOURCE_PARAM.put(function, param.get());
-                    return function;
-                });
-            }
-        });
+        return NativeLootFields.wrap(codec, "native sources", new CopyComponentsSourceDecoder());
     }
 
     @Inject(method = "run", at = @At("HEAD"), cancellable = true)

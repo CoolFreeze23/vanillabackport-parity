@@ -92,11 +92,16 @@ public abstract class LivingEntityLocationEffectsMixin extends Entity implements
         }
         LivingEntity self = (LivingEntity) (Object) this;
         for (EquipmentSlot slot : changes.keySet()) {
-            ItemStack previous = switch (slot.getType()) {
-                case HAND -> this.getLastHandItem(slot);
-                case HUMANOID_ARMOR -> this.getLastArmorItem(slot);
-                case ANIMAL_ARMOR -> this.lastBodyItemStack;
-            };
+            // if/else instead of an enum switch: javac would emit a synthetic $1 switch-map class, which Mixin 0.15 cannot load
+            EquipmentSlot.Type slotType = slot.getType();
+            ItemStack previous;
+            if (slotType == EquipmentSlot.Type.HAND) {
+                previous = this.getLastHandItem(slot);
+            } else if (slotType == EquipmentSlot.Type.HUMANOID_ARMOR) {
+                previous = this.getLastArmorItem(slot);
+            } else {
+                previous = this.lastBodyItemStack;
+            }
             if (!previous.isEmpty()) {
                 EnchantmentHelper.stopLocationBasedEffects(previous, self, slot);
             }

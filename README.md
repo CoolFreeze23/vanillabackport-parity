@@ -150,6 +150,10 @@ empty dedicated server pauses after 60 seconds. Their switches carry warnings; s
 - **A client check** applies every mixin, client ones included, then loads a world with every backported mob (adult and
   baby), block and screen. It finishes without errors. Every mixin is `required`, so a target that no longer matches
   stops the game at startup instead of failing silently.
+- **Production checks:** the release jar is started on a real NeoForge client (21.1.252) and dedicated server
+  (21.1.262), which cover both Mixin versions NeoForge 1.21.1 has shipped. Every mixin is applied to every target on
+  both. Packs can run the same check: start the game with `-Dvbparity.mixinAudit=true` and look for
+  `VBPARITY MIXIN AUDIT OK` in the log.
 
 ## Config: `vbparity-common.toml`
 

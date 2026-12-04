@@ -1,14 +1,10 @@
 package com.coolfreeze23.vbparity.sweep.sys.mixin;
 
+import com.coolfreeze23.vbparity.sweep.sys.SpeleothemFieldNamesCodec;
 import com.blackgear.vanillabackport.common.level.worldgen.features.SpeleothemClusterConfiguration;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.Dynamic;
-import com.mojang.serialization.DynamicOps;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
@@ -21,41 +17,10 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(SpeleothemClusterConfiguration.class)
 public abstract class SpeleothemConfigCodecMixin {
-    @Unique
-    private static final String[][] vbp$NATIVE_TO_VB = {
-        {"chance_of_speleothem_at_max_distance_from_center", "chance_of_speleothem_column_at_max_distance_from_center"},
-        {"max_distance_from_edge_affecting_chance_of_speleothem", "max_distance_from_edge_affecting_chance_of_speleothem_column"},
-    };
-
     @ModifyExpressionValue(method = "<clinit>", at = @At(value = "INVOKE",
         target = "Lcom/mojang/serialization/codecs/RecordCodecBuilder;create(Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;",
         remap = false))
     private static Codec<SpeleothemClusterConfiguration> vbp$nativeFieldNames(Codec<SpeleothemClusterConfiguration> original) {
-        return new Codec<>() {
-            @Override
-            public <T> DataResult<Pair<SpeleothemClusterConfiguration, T>> decode(DynamicOps<T> ops, T input) {
-                Dynamic<T> dynamic = new Dynamic<>(ops, input);
-                for (String[] names : vbp$NATIVE_TO_VB) {
-                    var nativeValue = dynamic.get(names[0]).result();
-                    if (nativeValue.isPresent()) {
-                        if (dynamic.get(names[1]).result().isEmpty()) {
-                            dynamic = dynamic.set(names[1], nativeValue.get());
-                        }
-                        dynamic = dynamic.remove(names[0]);
-                    }
-                }
-                return original.decode(ops, dynamic.getValue());
-            }
-
-            @Override
-            public <T> DataResult<T> encode(SpeleothemClusterConfiguration input, DynamicOps<T> ops, T prefix) {
-                return original.encode(input, ops, prefix);
-            }
-
-            @Override
-            public String toString() {
-                return original.toString();
-            }
-        };
+        return new SpeleothemFieldNamesCodec(original);
     }
 }

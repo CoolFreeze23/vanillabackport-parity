@@ -22,11 +22,11 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class RandomStrollSwimRestrictionMixin {
     @WrapOperation(method = "getTargetSwimPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FluidState;isEmpty()Z"))
     private static boolean vbp$outsideRestriction(FluidState fluid, Operation<Boolean> original, @Local(argsOnly = true) PathfinderMob mob,
-                                                  @Local int[] tier, @Local(ordinal = 1) Vec3 target) {
+                                                  @Local int[][] tiers, @Local(ordinal = 1) int tierIndex, @Local(ordinal = 1) Vec3 target) {
         if (original.call(fluid)) {
             return true;
         }
-        if (!REntity.on(ParityConfig.NATIVE_SWIM_STROLL_RESTRICTION) || !GoalUtils.mobRestricted(mob, tier[0])) {
+        if (!REntity.on(ParityConfig.NATIVE_SWIM_STROLL_RESTRICTION) || !GoalUtils.mobRestricted(mob, tiers[tierIndex][0])) {
             return false;
         }
         // native Mob.isWithinHome(Vec3)

@@ -1,24 +1,17 @@
 package com.coolfreeze23.vbparity.sweep.env.mixin;
 
+import com.coolfreeze23.vbparity.sweep.env.TimeCheckClockCodec;
 import com.coolfreeze23.vbparity.sweep.env.EnvRuntime;
 import com.coolfreeze23.vbparity.systems.time.ServerClocks;
 import com.coolfreeze23.vbparity.systems.time.TimeRegistries;
-import com.google.common.collect.MapMaker;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.MapLike;
-import com.mojang.serialization.RecordBuilder;
-import java.util.Map;
-import java.util.stream.Stream;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.TimeCheck;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -31,9 +24,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(TimeCheck.class)
 public abstract class TimeCheckClockMixin {
-    @Unique
-    private static final Map<TimeCheck, ResourceLocation> VBPARITY$CLOCKS = new MapMaker().weakKeys().makeMap();
-
     @Shadow
     public abstract java.util.Optional<Long> period();
 
@@ -43,42 +33,12 @@ public abstract class TimeCheckClockMixin {
     @ModifyExpressionValue(method = "<clinit>", at = @At(value = "INVOKE",
             target = "Lcom/mojang/serialization/codecs/RecordCodecBuilder;mapCodec(Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;"))
     private static MapCodec<TimeCheck> vbparity$withClock(MapCodec<TimeCheck> inner) {
-        return new MapCodec<>() {
-            @Override
-            public <T> Stream<T> keys(DynamicOps<T> ops) {
-                return Stream.concat(inner.keys(ops), Stream.of(ops.createString("clock")));
-            }
-
-            @Override
-            public <T> DataResult<TimeCheck> decode(DynamicOps<T> ops, MapLike<T> input) {
-                DataResult<TimeCheck> result = inner.decode(ops, input);
-                T clock = input.get("clock");
-                if (clock == null) {
-                    return result;
-                }
-                return result.flatMap(check -> ResourceLocation.CODEC.parse(ops, clock).map(id -> {
-                    VBPARITY$CLOCKS.put(check, id);
-                    return check;
-                }));
-            }
-
-            @Override
-            public <T> RecordBuilder<T> encode(TimeCheck input, DynamicOps<T> ops, RecordBuilder<T> prefix) {
-                RecordBuilder<T> builder = inner.encode(input, ops, prefix);
-                ResourceLocation clock = VBPARITY$CLOCKS.get(input);
-                return clock == null ? builder : builder.add("clock", ops.createString(clock.toString()));
-            }
-
-            @Override
-            public String toString() {
-                return inner + "[clock]";
-            }
-        };
+        return new TimeCheckClockCodec(inner);
     }
 
     @Inject(method = "test(Lnet/minecraft/world/level/storage/loot/LootContext;)Z", at = @At("HEAD"), cancellable = true)
     private void vbparity$clockTime(LootContext context, CallbackInfoReturnable<Boolean> cir) {
-        ResourceLocation clock = VBPARITY$CLOCKS.get((TimeCheck) (Object) this);
+        ResourceLocation clock = TimeCheckClockCodec.CLOCKS.get((TimeCheck) (Object) this);
         if (clock == null || clock.equals(TimeRegistries.OVERWORLD.location()) || !ServerClocks.enabled()) {
             return;
         }

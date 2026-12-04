@@ -424,6 +424,15 @@ public class DataWorldgenGameTests {
                     for (ChunkPos cp : cs) {
                         level.getChunk(cp.x, cp.z);
                     }
+                    // Clear the footprint first: the test world is kept between runs, and a wreck an earlier run
+                    // placed here would change the heightmaps this test relies on.
+                    for (int x = bb.minX(); x <= bb.maxX(); x++) {
+                        for (int z = bb.minZ(); z <= bb.maxZ(); z++) {
+                            for (int cy = level.getMinBuildHeight() + 2; cy <= raisedY + 48; cy++) {
+                                level.setBlock(new BlockPos(x, cy, z), Blocks.AIR.defaultBlockState(), 2);
+                            }
+                        }
+                    }
                     for (int x = bb.minX(); x <= bb.maxX(); x++) {
                         for (int z = bb.minZ(); z <= bb.maxZ(); z++) {
                             int y = (lowCol != null && x == lowCol.getX() && z == lowCol.getZ()) ? lowY : raisedY;

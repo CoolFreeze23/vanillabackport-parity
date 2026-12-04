@@ -36,12 +36,16 @@ public abstract class IronBarsBlockMixin {
 
     @Unique
     private static boolean vbparity$hasSide(BlockState state, Direction direction) {
-        return switch (direction) {
-            case NORTH -> state.hasProperty(IronBarsBlock.NORTH);
-            case SOUTH -> state.hasProperty(IronBarsBlock.SOUTH);
-            case EAST -> state.hasProperty(IronBarsBlock.EAST);
-            case WEST -> state.hasProperty(IronBarsBlock.WEST);
-            default -> false;
-        };
+        // if/else instead of an enum switch: javac would emit a synthetic $1 switch-map class, which Mixin 0.15 cannot load
+        if (direction == Direction.NORTH) {
+            return state.hasProperty(IronBarsBlock.NORTH);
+        } else if (direction == Direction.SOUTH) {
+            return state.hasProperty(IronBarsBlock.SOUTH);
+        } else if (direction == Direction.EAST) {
+            return state.hasProperty(IronBarsBlock.EAST);
+        } else if (direction == Direction.WEST) {
+            return state.hasProperty(IronBarsBlock.WEST);
+        }
+        return false;
     }
 }

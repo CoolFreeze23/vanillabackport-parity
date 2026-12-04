@@ -37,15 +37,18 @@ public abstract class BookshelfSlotMixin {
         Vec3 relative = hit.getLocation().subtract(hitBlock.getX(), hitBlock.getY(), hitBlock.getZ());
         float x;
         float y = (float) relative.y();
-        switch (hitDirection) {
-            case NORTH -> x = (float) (1.0 - relative.x());
-            case SOUTH -> x = (float) relative.x();
-            case WEST -> x = (float) relative.z();
-            case EAST -> x = (float) (1.0 - relative.z());
-            default -> {
-                cir.setReturnValue(OptionalInt.empty());
-                return;
-            }
+        // if/else instead of an enum switch: javac would emit a synthetic $1 switch-map class, which Mixin 0.15 cannot load
+        if (hitDirection == Direction.NORTH) {
+            x = (float) (1.0 - relative.x());
+        } else if (hitDirection == Direction.SOUTH) {
+            x = (float) relative.x();
+        } else if (hitDirection == Direction.WEST) {
+            x = (float) relative.z();
+        } else if (hitDirection == Direction.EAST) {
+            x = (float) (1.0 - relative.z());
+        } else {
+            cir.setReturnValue(OptionalInt.empty());
+            return;
         }
         int row = vbp$section(1.0F - y, 2);
         int column = vbp$section(x, 3);

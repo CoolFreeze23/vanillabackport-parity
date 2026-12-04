@@ -1,7 +1,7 @@
 package com.coolfreeze23.vbparity.player.mixin;
 
+import com.coolfreeze23.vbparity.player.AttackPacketCheck;
 import com.coolfreeze23.vbparity.shared.ParityConfig;
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -9,7 +9,6 @@ import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerPlayerGameMode;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -40,30 +39,11 @@ public abstract class ServerGamePacketListenerPlayerMixin {
 
     @WrapOperation(method = "handleInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;canInteractWithEntity(Lnet/minecraft/world/phys/AABB;D)Z"))
     private boolean vbp$attackReach(ServerPlayer player, AABB box, double distance, Operation<Boolean> original, @Local(argsOnly = true) ServerboundInteractPacket packet) {
-        if (ParityConfig.NATIVE_ATTACK_REACH.get() && vbp$isAttack(packet)) {
+        if (ParityConfig.NATIVE_ATTACK_REACH.get() && AttackPacketCheck.isAttack(packet)) {
             double reach = player.entityInteractionRange() + 3.0;
             return box.distanceToSqr(player.getEyePosition()) <= reach * reach;
         }
         return original.call(player, box, distance);
-    }
-
-    private static boolean vbp$isAttack(ServerboundInteractPacket packet) {
-        boolean[] attack = {false};
-        packet.dispatch(new ServerboundInteractPacket.Handler() {
-            @Override
-            public void onInteraction(net.minecraft.world.InteractionHand hand) {
-            }
-
-            @Override
-            public void onInteraction(net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.Vec3 pos) {
-            }
-
-            @Override
-            public void onAttack() {
-                attack[0] = true;
-            }
-        });
-        return attack[0];
     }
 
     @ModifyConstant(method = "handleSetCreativeModeSlot", constant = @Constant(intValue = 200))

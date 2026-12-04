@@ -353,17 +353,37 @@ public class REntityAiTests {
         zombie.setNoAi(true);
         zombie.setOnGround(true);
         GroundPathNavigation navigation = (GroundPathNavigation) zombie.getNavigation();
-        navigation.setCanOpenDoors(false);
-        MoveThroughVillageGoal goal = new MoveThroughVillageGoal(zombie, 1.0, false, 4, () -> false);
         h.runAfterDelay(2, () -> {
             level.getPoiManager().take(p -> p.is(PoiTypes.MEETING), (p, pos) -> pos.equals(bell), bell, 1);
-            zombie.setOnGround(true);
-            for (int i = 0; i < 80 && !navigation.canOpenDoors(); i++) {
-                goal.canUse();
-            }
-            check(navigation.canOpenDoors(), "the zombie's navigation was restored to 'cannot open doors' after its village walk");
+            boolean on = vbp$doorsAfterVillageWalk(zombie, navigation);
+            boolean off = withSwitch(ParityConfig.NATIVE_VILLAGE_WALK_DOORS, false, () -> vbp$doorsAfterVillageWalk(zombie, navigation));
+            check(on, "the zombie's navigation was restored to 'cannot open doors' after its village walk");
+            check(!off, "switch off: the zombie's navigation can open doors after its village walk");
             h.succeed();
         });
+    }
+
+    /**
+     * Runs a fresh MoveThroughVillageGoal (cannot deal with doors) until it builds a path; returns the node evaluator's
+     * canOpenDoors after. 1.21.1's GroundPathNavigation.canOpenDoors() returns canPassDoors (always true on ground
+     * navigation), so its "restore" also leaves the flag on for every real zombie; with canPassDoors off the restore is
+     * observable, which is what this checks.
+     */
+    private static boolean vbp$doorsAfterVillageWalk(Zombie zombie, GroundPathNavigation navigation) {
+        MoveThroughVillageGoal goal = new MoveThroughVillageGoal(zombie, 1.0, false, 4, () -> false);
+        navigation.setCanPassDoors(false);
+        navigation.setCanOpenDoors(false);
+        try {
+            for (int i = 0; i < 80 && RTest.get(goal, MoveThroughVillageGoal.class, "path") == null; i++) {
+                zombie.setOnGround(true);
+                goal.canUse();
+            }
+            check(RTest.get(goal, MoveThroughVillageGoal.class, "path") != null, "the village walk built no path");
+            return navigation.getNodeEvaluator().canOpenDoors();
+        } finally {
+            navigation.setCanPassDoors(true);
+            navigation.setCanOpenDoors(false);
+        }
     }
 
     // ------------------------------------------------------------------ RES-ENT-B01
