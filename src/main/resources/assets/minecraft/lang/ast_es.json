@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Proyeutil: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Proyectil: %s x %s",
+  "gui.language.search": "Buscar...",
+  "gui.packSelection.search": "Buscar...",
+  "createWorld.customize.buffet.search": "Buscar...",
+  "gui.selectWorld.search": "Buscar...",
+  "manageServer.add.title": "Sirvidor nuevu",
+  "manageServer.edit.title": "Edición de la información del sirvidor"
+}

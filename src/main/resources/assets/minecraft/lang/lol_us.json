@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "PRO-jectil: %s",
+  "item.minecraft.crossbow.projectile.multiple": "PRO-jectil: %s x %s",
+  "gui.language.search": "Surch...",
+  "gui.packSelection.search": "Surch...",
+  "createWorld.customize.buffet.search": "Surch...",
+  "gui.selectWorld.search": "Surch...",
+  "manageServer.add.title": "Ad Servur",
+  "manageServer.edit.title": "Chaenj Servr info"
+}

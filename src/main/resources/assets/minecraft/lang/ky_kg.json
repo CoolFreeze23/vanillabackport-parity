@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Ок: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Ок: %s x %s",
+  "gui.language.search": "Издөө...",
+  "gui.packSelection.search": "Издөө...",
+  "createWorld.customize.buffet.search": "Издөө...",
+  "gui.selectWorld.search": "Издөө...",
+  "manageServer.add.title": "Сервер кошуу",
+  "manageServer.edit.title": "Сервер маалыматын түзөтүү"
+}

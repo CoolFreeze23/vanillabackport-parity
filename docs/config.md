@@ -1,6 +1,6 @@
 # Config: `vbparity-common.toml`
 
-Every switch, generated from the code (425 switches). Unless the table says otherwise, a switch defaults to
+Every switch, generated from the code (479 switches). Unless the table says otherwise, a switch defaults to
 `true`: exactly like the current game. Set one to `false` to keep 1.21.1 behaviour for that part.
 Sections are the TOML tables.
 
@@ -157,7 +157,7 @@ Sections are the TOML tables.
 | Switch | Default | What it does |
 |---|---|---|
 | `native_random_tick_range` | `true` | Random ticks, snow and ice, and cauldron filling run in every entity-ticking chunk (the whole simulation distance, forced chunks, portal and pearl tickets), not only within 128 blocks of a player. Thunder stays near players. Nether portals only spawn zombified piglins near a player, never on Peaceful, and their mounts get a portal cooldown. FARM WARNING: crops, cane, bamboo, kelp, copper and other random-tick farms in forceloaded or far chunks start growing. |
-| `native_inside_block_path` | `true` | Entities touch every block they pass through during a move (portals, fire, cobweb, berry bushes, tripwire, powder snow...), including when a piston pushes them, not only the blocks they end up in. FARM WARNING: fast item streams and mob drops now trigger blocks they fly through. |
+| `native_inside_block_path` | `true` | Entities touch every block they pass through during a move (portals, fire, cobweb, berry bushes, tripwire, powder snow...), including when a piston pushes them, not only the blocks they end up in. Honey blocks slow a sliding entity to the native speed for this timing. FARM WARNING: fast item streams and mob drops now trigger blocks they fly through. |
 | `native_tripwire` | `true` | Tripwire counts the entity that crossed it even if it has moved on, and waits one tick after release before it can be pressed again. |
 | `native_tripwire_hook` | `true` | A tripwire hook stops updating when its own hook was removed during the update (closes the string and hook duplication), and only re-sets string and hooks along the line. FARM WARNING: tripwire-hook and string duplicators stop working. |
 | `native_piston_destroy_order` | `true` | Blocks a piston breaks send their removal updates after the push has moved everything, not before. |
@@ -172,7 +172,7 @@ Sections are the TOML tables.
 | `native_map_colors` | `true` | Redstone lamps are orange and ripe wheat is yellow on maps. |
 | `native_snowy_spread` | `true` | Grass and mycelium spreading under any #snow block (powder snow too) come out snowy. |
 | `native_block_interact_loot` | `true` | Sweet berry, glow berry, honeycomb and carved-pumpkin seed drops come from the harvest/ and carve/ loot tables (datapack-editable), as in the current game. |
-| `native_rng_order` | `true` | Random calls in the current game's order and from the same sources (berry bush, bamboo, cocoa, furnace XP, hopper container entities, turtle eggs, fire burning TNT), and drop offsets (composter, jukebox) with no random height. |
+| `native_rng_order` | `true` | Random calls in the current game's order and from the same sources (berry bush, bamboo, cocoa, furnace XP, hopper container entities, turtle eggs, fire burning TNT, empty chiseled bookshelf slots), and drop offsets (composter, jukebox) with no random height. |
 | `native_bubble_column_postprocess` | `true` | Bubble columns over generated magma blocks and soul sand form when the chunk is generated. |
 | `native_bubble_columns` | `true` | Bubble columns as in the current game: the strong push wherever the block above has no collision or fluid, flying players and stuck arrows are not moved, projectiles get the unclamped push, boats splash rarely. |
 | `native_fire_contact` | `true` | Fire re-ignites a burning entity for 8 seconds, and players standing in fire build up extra burn time. |
@@ -191,9 +191,11 @@ Sections are the TOML tables.
 | `native_rails` | `true` | Powered and activator rails only pass power through powered rails, and detector rails keep their shape when a structure is rotated 180 degrees. |
 | `native_slime_sneak` | `true` | Sneaking onto a slime block deals no fall damage. |
 | `native_beacon_validation` | `true` | Beacons refuse effect pairs their pyramid does not allow. |
+| `native_beacon_shift_click` | `true` | Shift-clicking into a beacon only fills the payment slot with a single payment item; a larger stack moves between inventory and hotbar (NeoForge put one item of any stack into the slot). |
+| `native_section_fluid_counts` | `true` | Chunk sections count only random-ticking fluids (lava) as random-ticking fluids: placed water no longer pulls a section into the random-tick pass (which shifted the positions picked in other sections), and fluids are no longer counted twice as blocks when a chunk loads, so a section emptied of water reports empty again. |
 | `native_trial_spawner` | `true` | A spawn egg retypes a trial spawner for good, and turning spawning off keeps its tracked mobs. |
 | `native_fluid_sounds` | `true` | Water and lava ambient sounds play on the ambient volume slider (client). |
-| `native_block_details` | `true` | Small native block details: vine/kelp heads turn into body on support updates, light blocks always carry their level, vault loot sees the key, sculk sensors ignore frequency-0 events, minecart mounting returns PASS, composter particle box, and block-entity NBT defaults. |
+| `native_block_details` | `true` | Small native block details: vine/kelp heads turn into body on support updates, light blocks always carry their level, vault loot sees the key, sculk sensors ignore frequency-0 events, minecart mounting returns PASS, composter particle box, block-entity NBT defaults, pick-block on a decorated pot gives the pot without its contents, sculk charge more than 1024 blocks from its catalyst is dropped, and candle flames sit on exact pixels. |
 | `native_minecart_rider_push` | `true` | A minecart rider's movement keys push the cart from rest (0.001 per tick), not the rider's own motion. |
 | `native_furnace_minecart` | `true` | Furnace minecarts: only refuelling re-aims them, and their push keeps its length and direction along the track. |
 | `native_vehicle_explosions` | `true` | With mobGriefing off, mob explosions do not damage minecarts and boats. |
@@ -326,6 +328,7 @@ Sections are the TOML tables.
 | `native_persistent_portal_tickets` | `true` | Portal chunk tickets are saved with the world and resume with their remaining time after a restart; their countdown pauses while the chunk is not loaded. FARM WARNING: portal chunk loaders survive restarts. |
 | `native_fire_spread_radius` | `true` | The fire_spread_radius_around_player game rule (default 128, -1 = everywhere, 0 = never; doFireTick false still stops fire): fire only spreads and burns out, lava only ignites and lightning only places fire within that distance of a player. FARM WARNING: fire- and lava-based farms far from every player stop burning. |
 | `native_pause_when_empty` | `true` | Dedicated servers read pause-when-empty-seconds from server.properties (default 60; 0 or less = never) and stop ticking every dimension that long after the last player leaves. FARM WARNING: nothing runs on an empty server, not even forced or portal-loaded chunks. Set the property to 0 to keep 1.21.1 behaviour. |
+| `native_management_server` | `true` | Dedicated servers read the current game's management-server-* and status-heartbeat-interval properties and, when management-server-enabled=true (default false, as in the current game), run its JSON-RPC management API over a WebSocket (allowlist, bans, operators, players, server state and settings, game rules, push notifications). |
 | `native_mob_dimensions` | `true` | Bee (0.55 x 0.5) and rabbit (0.49 x 0.6, baby 0.24 x 0.4) hitboxes of the current game. FARM WARNING: bee and rabbit farms built around the old box sizes may let them through gaps or stop doing so. |
 | `native_pvp_gamerule` | `true` | The pvp game rule (also in singleplayer and LAN); the server.properties pvp flag still applies too. |
 | `native_nether_portal_gamerule` | `true` | The allow_entering_nether_using_portals game rule. |
@@ -339,10 +342,16 @@ Sections are the TOML tables.
 | `native_attributes` | `true` | The tempt_range, camera_distance, name_tag_distance and below_name_distance attributes, read where the current game reads them. |
 | `native_commands` | `true` | The current game's new commands: rotate, swing, stopwatch (and execute if stopwatch), version, dialog, fetchprofile, attribute ... base reset and datapack create. |
 | `native_team_color` | `true` | /team modify <team> color takes only the 16 colours, and color reset clears it as in the current game. |
+| `native_selector_options` | `true` | Entity selectors: team= matches any entity on a team (markers, displays, items...), and team= and type= follow the current game's combination rules (a positive value only first, a tag after a negated type, the same tag only once). |
+| `native_item_argument_validation` | `true` | Item arguments check their components when the command runs (arguments.item.malformed), not when it is parsed, so a bad item no longer stops a whole function from loading. |
+| `native_item_predicate_argument` | `true` | Item predicate arguments accept any data component after ~ as a presence test, e.g. *[minecraft:food~{}]. |
+| `native_resolved_command_text` | `true` | Scoreboard and team names, prefixes, suffixes and fixed number formats resolve selector, score and nbt text when the command runs. |
+| `native_playsound_dimension` | `true` | /playsound plays only to targets in the source's dimension and counts and names only the players who heard it. |
+| `native_ban_reason` | `true` | A ban without a reason stores no reason and shows the translated default reason (kick screen, /ban, /ban-ip, /banlist). |
 | `native_spawn_rotation` | `true` | /setworldspawn and /spawnpoint take a rotation (yaw and pitch); the world spawn can be in any dimension. |
 | `native_schedule_macro` | `true` | /schedule refuses macro functions, as in the current game. |
 | `native_gamemode_default` | `true` | /gamemode on the singleplayer host also changes the world's default game mode. |
-| `native_command_messages` | `true` | Command feedback messages and the spectate restriction of the current game. |
+| `native_command_messages` | `true` | Command feedback messages and the spectate restriction of the current game; /op and /deop name each player, the difficulty and enchant errors use the display and custom names, /tick numbers ignore the server locale, and an empty quoted NBT path key is refused. |
 | `native_dialogs` | `true` | The data-driven dialog registry and the dialog command. |
 | `native_worldborder` | `true` | /worldborder times are game ticks (with s/d/t units) and the border moves on game time, as in the current game. |
 | `native_time` | `true` | World clocks, timelines and the current game's /time grammar (of, pause, resume, rate, query time). |
@@ -436,12 +445,15 @@ Sections are the TOML tables.
 | `native_border_vignette` | `true` | World-border warning vignette blends its colour and uses the current game's moving-border reach. |
 | `native_lang` | `true` | Current-game wording for vanilla text (built-in resource pack). |
 | `native_baked_beds_signs` | `true` | Beds and signs are drawn as block models with smooth lighting, as in the current game. |
+| `native_item_model_definitions` | `true` | Resource packs made for the current game work: item definitions (assets/<namespace>/items/*.json with model, condition, select, range_dispatch, composite, special and bundle models, tints and transformations) decide an item's look where one exists, and equipment assets (assets/<namespace>/equipment/*.json) dress armour, elytra, horse, wolf and llama armour and happy ghast harnesses. Items and equipment without them keep the 1.21.1 models and textures (client). |
 | `native_graphics_options` | `true` | Current-game options and option screens: graphics preset, cutout leaves, vignette, weather radius, inactivity FPS limit, cursor changes, exclusive fullscreen, toggle attack/use, sprint window, invert mouse X, high-contrast block outline, with the current game's rows and section headers. |
 | `native_chunk_fade` | `true` | Chunk sections fade in from the fog colour when they first appear (the current game's "Chunk Fade" option). |
 | `native_texture_filtering` | `true` | Terrain textures are sampled like the current game (anti-aliased texel edges; RGSS and anisotropic filtering options). |
 | `native_profile_head` | `true` | /fetchprofile shows the player's head in front of the name, as in the current game (clients with this add-on). |
 | `native_debug_screen` | `true` | The F3 debug screen shows the current game's entries and layout. |
 | `native_screens` | `true` | Container screens (layouts, labels, widgets) match the current game. |
+| `native_item_tooltips` | `true` | Item tooltips as in the current game: every charged crossbow projectile with its details, container contents and "???????" on any item that carries them (not only shulker boxes), no author line on the five Mojang-signed paintings. |
+| `native_elytra_wing_smoothing` | `true` | Elytra wings ease into their pose per game tick for every entity wearing one, as in the current game (1.21.1: per rendered frame for players, instantly for mobs). |
 | `native_sound_engine` | `true` | Sound engine and subtitle overlay behave as in the current game. |
 | `native_hand_animation` | `true` | First-person hand and item animations match the current game. |
 | `native_block_entity_renderers` | `true` | Block-entity renderers (chests, bells, banners, sign text...) match the current game. |
@@ -499,3 +511,55 @@ Sections are the TOML tables.
 | `native_recipe_notifications` | `true` | show_notification: false hides the unlock toast for every recipe type (clients with this mod), as in the current game. |
 | `native_input_predicate` | `true` | The player input predicate tests the keys the client reports (clients with this mod), as in the current game. |
 | `native_worldgen_config_fields` | `true` | Worldgen feature fields of the current game are honoured: huge mushroom can_place_on, lake predicates, large dripstone replaceable_blocks, root system level test, block lists written inline, geode invalid_blocks. |
+| `native_chunk_tracking_shape` | `true` | Players are sent the chunks of the current game's view circle (one more ring on the diagonals). |
+| `native_code_of_conduct` | `true` | Dedicated servers read enable-code-of-conduct and the codeofconduct folder; players with this mod must acknowledge the text, as in the current game. |
+| `native_chunk_batch_clamp` | `true` | Extra chunk batch acknowledgements cannot drive the unacknowledged batch count below zero. |
+| `native_rcon_output` | `false` | RCON replies join messages without a newline, as in the current game. Off by default: NeoForge's newline fixes multi-line replies. |
+| `native_interact_reach` | `true` | Entity right-clicks are accepted up to the interaction range + 3 blocks, as in the current game. |
+| `native_hardcore_spectator_rule` | `true` | Respawning as a hardcore spectator leaves spectatorsGenerateChunks alone, as in the current game. |
+| `native_spam_throttle` | `true` | Chat and command spam are counted separately, kick at the threshold, never on singleplayer/LAN, and dedicated servers read chat-spam-threshold-seconds and command-spam-threshold-seconds, as in the current game. |
+| `native_idle_activity` | `true` | player-idle-timeout counts movement and key input as activity and never kicks a player watching the end credits. |
+| `native_build_messages` | `true` | Action-bar messages for spawn protection and the minimum build height, as in the current game. |
+| `native_move_checks` | `true` | Player and vehicle move checks as in the current game: block shapes tested at the old height, the vehicle rejection rule, and the head turn applied while a teleport is pending. |
+| `native_tab_list` | `true` | Tab list: players without a score show no score, as in the current game. |
+| `native_tab_hat` | `true` | Tab list faces show the hat layer of players that are not loaded nearby (both sides with this mod). |
+| `native_full_velocity_sync` | `true` | Entity speeds above 3.9 blocks per tick reach clients with this mod in full, as in the current game. |
+| `native_commands_with_hidden_chat` | `true` | Commands run while the player's chat is set to Hidden; only chat messages are refused, as in the current game. |
+| `native_book_packet_limits` | `true` | Book edit packets with pages over 1024 characters, more than 100 pages or titles over 32 characters disconnect the sender. |
+| `native_block_prediction_teleport` | `true` | A refused block break or placement made before a teleport does not move the player back (client). |
+| `native_chat_restrictions` | `true` | Chat restrictions as in the current game (client): the chat opens while hidden, client messages stay visible, red hints under the input, a restriction prompt, and the chat delay pauses with the game. |
+
+## `[native_render]`
+
+| Switch | Default | What it does |
+|---|---|---|
+| `native_particle_cap` | `true` | Near the 16384-particle cap new particles are thinned out and the old ones stay (1.21.1 drops the oldest instead). |
+| `native_block_variant_pick` | `true` | Random block-model variants (grass, stone, sand rotations...) are picked like the current game, so each position shows the same variant as there. |
+| `native_smooth_lighting` | `true` | Smooth lighting samples and blends the neighbouring light like the current game (NeoForge's MC-43968 sampling replaced, no dark seams next to unlit neighbours). |
+| `native_atlas_mipmaps` | `true` | Only block textures are mipmapped, as in the current game: chests, beds, signs, banners, shields, shulker boxes, decorated pots, armour trims and item textures stay sharp at a distance. |
+| `native_mipmaps` | `true` | Mipmaps are made with the current game's per-texture strategies (dense distant leaves, flowers, grass and glass, dark leaf holes, linear colour averaging) and its texture metadata (built-in resource pack). |
+| `native_glint_scale` | `true` | Enchanted shields and tridents (held and thrown) shimmer with the current game's glint size and texture. |
+| `native_entity_shadows` | `true` | Entity shadows reach as far down as in the current game (one block less of fade below the entity). |
+| `native_fire_overlay_light` | `true` | The flames on a burning entity keep the sky light at its position, as in the current game. |
+| `native_tnt_render` | `true` | Primed TNT and TNT minecarts flash on the current game's smooth fuse, and a swelling TNT minecart block stays centred. |
+| `native_crossed_arms_item` | `true` | The item held in crossed arms (villagers, wandering traders, witches) sits where the current game draws it. |
+| `native_stuck_items` | `true` | Arrows and bee stingers stuck in players are placed like the current game (body parts only, stingers on the skin) and stingers use the current game's model. |
+| `native_particle_colours` | `true` | Glow squid ink and panda sneeze particles have the current game's colours. |
+| `native_entity_culling` | `true` | Entities are culled like the current game: leashed mobs stay drawn while their holder is in view, thrown tridents and minecarts use the current game's culling boxes, and new thrown items, eyes of ender and wind charges are hidden by their distance to the camera, not to the player. |
+| `native_clock_dimension` | `true` | A clock shows the time only in the overworld; in other dimensions it spins, as in the current game. |
+| `native_dragon_death` | `true` | The dying ender dragon dissolves smoothly in the current game's pixel order, without the red hurt flash. |
+
+## `[native_data_formats]`
+
+| Switch | Default | What it does |
+|---|---|---|
+| `native_cauldron_interactions` | `true` | A lava or powder snow bucket does nothing on a cauldron with water above it, and dye washing in a water cauldron follows the #cauldron_can_remove_dye item tag, as in the current game. |
+| `native_flint_dispense` | `true` | A dispensed flint and steel that has nothing to light still counts as used: it loses durability and the dispenser clicks as on success, as in the current game. |
+| `native_spawn_egg_dispense` | `true` | A dispensed spawn egg that spawns nothing (monsters on Peaceful) is kept, with no entity-place vibration; eggs of mod mobs dispense like vanilla eggs (click and smoke), as in the current game. |
+| `native_nbt_text` | `true` | nbt text components show highlighted SNBT (plain: true for unstyled SNBT) and interpret: true decodes the NBT value itself, as in the current game. |
+| `native_text_component_validation` | `true` | Text components with an invalid selector, NBT path or block position fail to load (a command error) instead of showing nothing, as in the current game. |
+| `native_stat_time_suffix` | `true` | Time statistics between 30 seconds and 30 minutes read "min", not "m", as in the current game. |
+| `native_pack_metadata` | `true` | Data and resource packs written for the current game load: pack.mcmeta min_format/max_format, a description-only pack section, and overlays with min_format/max_format. |
+| `native_fixed_biome_locate_y` | `true` | /locate biome in a single-biome world clamps the reported height to the build range, as in the current game. |
+| `native_charged_projectile_contents` | `true` | Loot functions that set a crossbow's charged projectiles drop empty stacks (at most 1024 kept), as in the current game. |
+| `native_flat_layer_block` | `true` | A superflat layer must name an existing block, as in the current game (1.21.1 turned a missing or unknown block into air). |

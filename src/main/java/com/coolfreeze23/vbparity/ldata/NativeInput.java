@@ -63,6 +63,11 @@ public final class NativeInput {
         synchronized (LAST_CLIENT_INPUT) {
             LAST_CLIENT_INPUT.put(player, keys);
         }
+        // FIN-SERVER-31: native handlePlayerInput counts key input of a loaded client as activity
+        if (ParityConfig.on(ParityConfig.NATIVE_IDLE_ACTIVITY) && player.connection != null
+            && com.coolfreeze23.vbparity.systems.core.ClientLoaded.hasClientLoaded(player.connection)) {
+            player.resetLastActionTime();
+        }
     }
 
     /**

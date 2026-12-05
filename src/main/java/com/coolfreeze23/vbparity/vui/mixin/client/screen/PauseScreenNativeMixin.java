@@ -118,7 +118,14 @@ public abstract class PauseScreenNativeMixin extends Screen {
         icons.addChild(reporting);
         helper.addChild(icons, 2, grid.newCellSettings().alignHorizontallyCenter());
         ServerLinks links = this.minecraft.player.connection.serverLinks();
-        if (!links.isEmpty()) {
+        // FIN-SERVER-23: with the server's dialog menus, native getCustomAdditions picks the button.
+        java.util.Optional<com.coolfreeze23.vbparity.systems.command.dialog.Dialog> addition =
+            com.coolfreeze23.vbparity.fnet.client.FnetClient.pauseDialog(!links.isEmpty());
+        if (addition != null) {
+            addition.ifPresent(dialog -> helper.addChild(Button.builder(dialog.common().computeExternalTitle(),
+                    b -> com.coolfreeze23.vbparity.fnet.client.FnetClient.showDialog(dialog, this)).width(204)
+                .tooltip(Tooltip.create(Component.translatable("menu.custom_options.tooltip"))).build(), 2));
+        } else if (!links.isEmpty()) {
             helper.addChild(Button.builder(SERVER_LINKS, b -> this.minecraft.setScreen(new ServerLinksScreen(this, links))).width(204)
                 .tooltip(Tooltip.create(Component.translatable("menu.custom_options.tooltip"))).build(), 2);
         }

@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Lövedék: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Lövedék: %s %s",
+  "gui.language.search": "Keresés...",
+  "gui.packSelection.search": "Keresés...",
+  "createWorld.customize.buffet.search": "Keresés...",
+  "gui.selectWorld.search": "Keresés...",
+  "manageServer.add.title": "Szerver felvétele",
+  "manageServer.edit.title": "Szerver adatainak szerkesztése"
+}

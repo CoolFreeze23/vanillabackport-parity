@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.fnet.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AddEntityPacketFnetMixin",
+    "ChunkTrackingViewPositionedMixin",
+    "DedicatedServerFnetMixin",
+    "DedicatedServerPropertiesFnetMixin",
+    "PlayerChunkSenderFnetMixin",
+    "RconConsoleSourceFnetMixin",
+    "ServerCommonListenerMotionMixin",
+    "ServerConfigurationListenerAccessor",
+    "ServerGamePacketListenerFnetMixin",
+    "ServerPlayerGameModeFnetMixin",
+    "SetEntityMotionPacketFnetMixin"
+  ],
+  "client": [
+    "client.BlockStatePredictionHandlerMixin",
+    "client.ChatComponentRestrictionsMixin",
+    "client.ChatListenerRestrictionsMixin",
+    "client.ChatScreenRestrictionsMixin",
+    "client.ClientLevelPredictionAccessor",
+    "client.ClientPacketListenerFnetMixin",
+    "client.CommandSuggestionsRestrictionsMixin",
+    "client.MinecraftOpenChatFnetMixin",
+    "client.PlayerTabOverlayFnetMixin",
+    "client.ServerDataCodeOfConductMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

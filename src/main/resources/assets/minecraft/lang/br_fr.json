@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Bannadell: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Bannadell: %s × %s",
+  "gui.language.search": "Klask...",
+  "gui.packSelection.search": "Klask...",
+  "createWorld.customize.buffet.search": "Klask...",
+  "gui.selectWorld.search": "Klask...",
+  "manageServer.add.title": "Servijer nevez",
+  "manageServer.edit.title": "Kemmañ titouroù ar servijer"
+}

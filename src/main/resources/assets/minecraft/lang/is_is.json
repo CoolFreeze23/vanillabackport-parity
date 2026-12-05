@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Skeyti: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Skeyti: %s x %s",
+  "gui.language.search": "Leita...",
+  "gui.packSelection.search": "Leita...",
+  "createWorld.customize.buffet.search": "Leita...",
+  "gui.selectWorld.search": "Leita...",
+  "manageServer.add.title": "Bæta við Leikjaþjóni",
+  "manageServer.edit.title": "Breyta Upplýsingum Leikjaþjóns"
+}

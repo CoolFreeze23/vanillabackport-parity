@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "קליע: %s",
+  "item.minecraft.crossbow.projectile.multiple": "קליע: %s x %s",
+  "gui.language.search": "חיפוש...",
+  "gui.packSelection.search": "חיפוש...",
+  "createWorld.customize.buffet.search": "חיפוש...",
+  "gui.selectWorld.search": "חיפוש...",
+  "manageServer.add.title": "הוסף שרת",
+  "manageServer.edit.title": "עריכת פרטי שרת"
+}

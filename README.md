@@ -117,10 +117,11 @@ in [`docs/audit/`](docs/audit).
   - Native creative-tab order and recipe-book unlocks.
   - Native translations in all 142 languages.
 
-## The whole game, not just the backports (1.2.0 – 1.4.0)
+## The whole game, not just the backports (1.2.0 – 1.5.0)
 
 A second audit compared vanilla 1.21.1 itself against 26.2 across every subsystem, followed by a complete residual
-pass over every remaining class, float constant, client screen, renderer, and data format.
+pass over every remaining class, float constant, client screen, renderer, and data format. A final census (1.5.0)
+listed every class of the game that no comparison had named yet, and checked each one.
 
 | Area | Highlights |
 |---|---|
@@ -129,9 +130,10 @@ pass over every remaining class, float constant, client screen, renderer, and da
 | Player, combat & items | Thrown-item and arrow flight, XP orbs, fall damage, sweeping, crossbows, anvils, buckets, vehicle authority |
 | Blocks, redstone & fluids | Random ticks in every ticking chunk, entities triggering every block they pass through, pistons, tripwires, minecarts |
 | Worldgen, loot & data | Trial chambers, chest loot, the End without weather, per-dimension world borders, damage types, mansion/shipwreck/ruined-portal fixes, 26.2 loot/recipe/worldgen data formats, data-driven special recipes, `minecraft:slots` loot entries, native worldgen config fields |
-| Commands, gamerules & engine | No spawn chunks, new gamerules and commands, ~50 item components, per-wood boat entities, server clock order, explosion & collision rules, silent mounts, per-dimension borders |
+| Commands, gamerules & engine | No spawn chunks, new gamerules and commands, native selector and item-argument rules, ~50 item components, per-wood boat entities, server clock order, explosion & collision rules, silent mounts, per-dimension borders |
+| Dedicated server | The 26.2 management protocol (JSON-RPC over WebSocket, off by default as in native), Code of Conduct, server dialogs and links, chunk tracking and interaction range |
 | Environment attributes | Data-driven timelines and environment attributes driving sky, fog, moon, lightmap and biome/dimension visuals |
-| Client, models & UI | All redesigned baby & adult mob models, baked beds/signs, block-entity renderers, options & graphics preset screens, texture filtering, chunk fade, configurable F3 screen, World Options and Multiplayer Options screens, UI sound category, mannequin poses and capes, sound engine and subtitle behaviour |
+| Client, models & UI | All redesigned baby & adult mob models, baked beds/signs, block-entity renderers, options & graphics preset screens, texture filtering, chunk fade, configurable F3 screen, World Options and Multiplayer Options screens, UI sound category, mannequin poses and capes, sound engine and subtitle behaviour, particle cap and smooth lighting, 26.2 item model definitions and equipment assets in resource packs |
 
 Every change sits behind its own switch, so a pack can keep 1.21.1 behaviour for any part it depends on. Three true
 1.21.1 engine boundaries remain outside the add-on: Vulkan rendering, the 26.2 split `level.dat` save format, and
@@ -146,7 +148,7 @@ empty dedicated server pauses after 60 seconds. Their switches carry warnings; s
 
 ## Testing
 
-- **970 GameTests**, all passing on a dedicated server with VanillaBackport 1.2.2 and this add-on. Each group of tests
+- **1057 GameTests**, all passing on a dedicated server with VanillaBackport 1.2.2 and this add-on. Each group of tests
   was also run with its fixes switched off, and every test of a fix fails there. So the tests catch VanillaBackport's
   and 1.21.1's old behaviour, not just the new one; only a few deliberate control tests pass either way.
 - **A client check** applies every mixin, client ones included, then loads a world with every backported mob (adult and
@@ -160,7 +162,7 @@ empty dedicated server pauses after 60 seconds. Their switches carry warnings; s
 ## Config: `vbparity-common.toml`
 
 Every change that also affects vanilla content (not only VanillaBackport's) has a switch in
-`config/vbparity-common.toml`. There are 425 switches, all **on** by default, matching the current game; turn any
+`config/vbparity-common.toml`. There are 479 switches, all **on** by default except `native_rcon_output`, matching the current game; turn any
 switch off to keep 1.21.1 behaviour for that part. The full list, with what each switch does, is in
 [`docs/config.md`](docs/config.md), generated from the code.
 

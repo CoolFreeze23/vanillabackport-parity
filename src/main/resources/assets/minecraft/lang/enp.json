@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Shot: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Shot: %s x %s",
+  "gui.language.search": "Seek...",
+  "gui.packSelection.search": "Seek...",
+  "createWorld.customize.buffet.search": "Seek...",
+  "gui.selectWorld.search": "Seek...",
+  "manageServer.add.title": "Eke Webthew",
+  "manageServer.edit.title": "Tweak Webthew Ken"
+}

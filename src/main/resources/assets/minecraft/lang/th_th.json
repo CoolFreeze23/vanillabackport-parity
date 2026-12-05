@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "วัตถุพุ่ง: %s",
+  "item.minecraft.crossbow.projectile.multiple": "วัตถุพุ่ง: %s x %s",
+  "gui.language.search": "ค้นหา...",
+  "gui.packSelection.search": "ค้นหา...",
+  "createWorld.customize.buffet.search": "ค้นหา...",
+  "gui.selectWorld.search": "ค้นหา...",
+  "manageServer.add.title": "เพิ่มเซิร์ฟเวอร์",
+  "manageServer.edit.title": "แก้ไขข้อมูลเซิร์ฟเวอร์"
+}

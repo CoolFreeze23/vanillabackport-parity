@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Laddad projektil: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Laddade projektiler: %s × %s",
+  "gui.language.search": "Sök...",
+  "gui.packSelection.search": "Sök...",
+  "createWorld.customize.buffet.search": "Sök...",
+  "gui.selectWorld.search": "Sök...",
+  "manageServer.add.title": "Lägg till server",
+  "manageServer.edit.title": "Redigera serverinformation"
+}

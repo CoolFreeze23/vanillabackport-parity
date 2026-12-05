@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Projektil: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Projektil: %s x %s",
+  "gui.language.search": "Pretraži...",
+  "gui.packSelection.search": "Pretraži...",
+  "createWorld.customize.buffet.search": "Pretraži...",
+  "gui.selectWorld.search": "Pretraži...",
+  "manageServer.add.title": "Dodaj poslužitelj",
+  "manageServer.edit.title": "Uredi podatke o poslužitelju"
+}

@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.fui.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CrossbowItemTooltipMixin",
+    "HangingEntityItemAuthorMixin",
+    "ItemStackContainerTooltipMixin",
+    "LivingEntityElytraWingsMixin",
+    "ShulkerBoxBlockTooltipMixin"
+  ],
+  "client": [
+    "client.AccessibilityOnboardingScreenNativeMixin",
+    "client.BuffetBiomeListMixin",
+    "client.BuffetEntryAccessor",
+    "client.CreateBuffetWorldScreenSearchMixin",
+    "client.CreateWorldGameTabMixin",
+    "client.EditServerScreenNativeMixin",
+    "client.ElytraLayerWingsMixin",
+    "client.ElytraModelAccessor",
+    "client.GuiGraphicsStretchInnerMixin",
+    "client.GuiJumpBarMixin",
+    "client.KeyEntryConflictMixin",
+    "client.LanguageEntryAccessor",
+    "client.LanguageSelectScreenSearchMixin",
+    "client.LevelLoadingScreenNativeMixin",
+    "client.MinecraftSocialToastMixin",
+    "client.NineSliceStretchMixin",
+    "client.PackSelectionScreenSearchMixin",
+    "client.SelectWorldScreenHintMixin",
+    "client.TutorialBundleMixin",
+    "client.TutorialToastNativeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

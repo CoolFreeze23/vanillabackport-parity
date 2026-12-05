@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Snaryad: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Snaryad: %s × %s",
+  "gui.language.search": "Qidirish...",
+  "gui.packSelection.search": "Qidirish...",
+  "createWorld.customize.buffet.search": "Qidirish...",
+  "gui.selectWorld.search": "Qidirish...",
+  "manageServer.add.title": "Server qo'shish",
+  "manageServer.edit.title": "Server ma'lumotlarini tahrirlash"
+}

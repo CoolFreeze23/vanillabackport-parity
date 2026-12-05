@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "प्रक्षिप्ति: %s",
+  "item.minecraft.crossbow.projectile.multiple": "प्रक्षिप्ति: %s x %s",
+  "gui.language.search": "ढूंढें...",
+  "gui.packSelection.search": "खोजे...",
+  "createWorld.customize.buffet.search": "ढूँढे...",
+  "gui.selectWorld.search": "Search...",
+  "manageServer.add.title": "Add Server",
+  "manageServer.edit.title": "Edit Server Info"
+}

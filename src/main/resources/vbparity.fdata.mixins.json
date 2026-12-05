@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.fdata.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CauldronNativeMixin",
+    "ChargedProjectilesContentsMixin",
+    "ComponentContentTypesMixin",
+    "DeferredSpawnEggDispenseMixin",
+    "DustColorTransitionOptionsMixin",
+    "DustParticleOptionsMixin",
+    "FixedBiomeLocateMixin",
+    "FlatLayerInfoCodecMixin",
+    "FlintDispenseSuccessMixin",
+    "NoiseChunkPreliminarySurfaceMixin",
+    "NoiseRouterCodecMixin",
+    "PackNativeMetadataMixin",
+    "PitcherCropSupportTagMixin",
+    "SpawnEggDispenseMixin",
+    "StatTimeSuffixMixin",
+    "SurfaceRuleBiomeIsMixin",
+    "TallSeagrassSupportTagMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

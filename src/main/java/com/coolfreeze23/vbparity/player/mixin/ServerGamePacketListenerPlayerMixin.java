@@ -43,6 +43,11 @@ public abstract class ServerGamePacketListenerPlayerMixin {
             double reach = player.entityInteractionRange() + 3.0;
             return box.distanceToSqr(player.getEyePosition()) <= reach * reach;
         }
+        if (ParityConfig.on(ParityConfig.NATIVE_INTERACT_REACH)) {
+            // FIN-SERVER-28: native isWithinEntityInteractionRange(box, 3.0) for interact / interact_at
+            double reach = player.entityInteractionRange() + 3.0;
+            return box.distanceToSqr(player.getEyePosition()) < reach * reach;
+        }
         return original.call(player, box, distance);
     }
 

@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Peluru: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Peluru: %s x %s",
+  "gui.language.search": "Cari...",
+  "gui.packSelection.search": "Cari...",
+  "createWorld.customize.buffet.search": "Cari...",
+  "gui.selectWorld.search": "Cari...",
+  "manageServer.add.title": "Tambah Pelayan",
+  "manageServer.edit.title": "Sunting Maklumat Pelayan"
+}

@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Projektiel: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Projektiel: %s x %s",
+  "gui.language.search": "Search...",
+  "gui.packSelection.search": "Search...",
+  "createWorld.customize.buffet.search": "Soek...",
+  "gui.selectWorld.search": "Search...",
+  "manageServer.add.title": "Add Server",
+  "manageServer.edit.title": "Edit Server Info"
+}

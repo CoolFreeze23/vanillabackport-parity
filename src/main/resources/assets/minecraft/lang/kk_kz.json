@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Снаряд: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Снаряд: %s x %s",
+  "gui.language.search": "Іздеу...",
+  "gui.packSelection.search": "Іздеу...",
+  "createWorld.customize.buffet.search": "Іздеу...",
+  "gui.selectWorld.search": "Іздеу...",
+  "manageServer.add.title": "Сервер қосу",
+  "manageServer.edit.title": "Сервер ақпарын өңдеу"
+}

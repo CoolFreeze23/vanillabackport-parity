@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Pafaĵo: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Pafaĵo: %s ×%s",
+  "gui.language.search": "Serĉi…",
+  "gui.packSelection.search": "Serĉi…",
+  "createWorld.customize.buffet.search": "Serĉi…",
+  "gui.selectWorld.search": "Serĉi…",
+  "manageServer.add.title": "Aldoni servilon",
+  "manageServer.edit.title": "Redakti servilajn informojn"
+}

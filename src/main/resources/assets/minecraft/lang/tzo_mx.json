@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Vala: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Vala: %s x %s",
+  "gui.language.search": "Sa'o...",
+  "gui.packSelection.search": "Sa'o...",
+  "createWorld.customize.buffet.search": "Sa'o...",
+  "gui.selectWorld.search": "Sa'o...",
+  "manageServer.add.title": "Kapo li servilore",
+  "manageServer.edit.title": "Jelo li yalelal servilore"
+}

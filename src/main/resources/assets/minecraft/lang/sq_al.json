@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Predha: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Predha: %s x %s",
+  "gui.language.search": "Kërko...",
+  "gui.packSelection.search": "Kërko...",
+  "createWorld.customize.buffet.search": "Kërko...",
+  "gui.selectWorld.search": "Kërko...",
+  "manageServer.add.title": "Shto server",
+  "manageServer.edit.title": "Modifikimi i informacionit të serverit"
+}

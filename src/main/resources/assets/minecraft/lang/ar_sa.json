@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "قذيفة: %s",
+  "item.minecraft.crossbow.projectile.multiple": "قذيفة: %s x %s",
+  "gui.language.search": "بحث...",
+  "gui.packSelection.search": "بحث...",
+  "createWorld.customize.buffet.search": "بحث...",
+  "gui.selectWorld.search": "بحث...",
+  "manageServer.add.title": "إضافة خادم",
+  "manageServer.edit.title": "تعديل معلومات الخادم"
+}

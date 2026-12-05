@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Diúracán: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Diúracán: %s x %s",
+  "gui.language.search": "Cuardaigh...",
+  "gui.packSelection.search": "Cuardaigh...",
+  "createWorld.customize.buffet.search": "Cuardaigh...",
+  "gui.selectWorld.search": "Cuardaigh...",
+  "manageServer.add.title": "Cuir freastalaí leis",
+  "manageServer.edit.title": "Cuir sonraí an fhreastalaí in eagar"
+}

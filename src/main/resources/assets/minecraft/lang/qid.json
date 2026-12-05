@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Projektil: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Projektil: %s x %s",
+  "gui.language.search": "Tjari...",
+  "gui.packSelection.search": "Tjari...",
+  "createWorld.customize.buffet.search": "Tjari...",
+  "gui.selectWorld.search": "Tjari...",
+  "manageServer.add.title": "Tambah peladen",
+  "manageServer.edit.title": "Oebah informasi peladen"
+}

@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.fcmd.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BanIpCommandsMixin",
+    "BanListCommandsMixin",
+    "BanListEntryMixin",
+    "BanPlayerCommandsMixin",
+    "BlockPosArgumentMixin",
+    "DeOpCommandsMixin",
+    "DifficultyCommandMixin",
+    "EnchantCommandMixin",
+    "EntitySelectorOptionsMixin",
+    "EntitySelectorParserMixin",
+    "ItemInputMixin",
+    "ItemParserMixin",
+    "ItemPredicateContextMixin",
+    "NbtPathArgumentMixin",
+    "OpCommandMixin",
+    "PlaySoundCommandMixin",
+    "PlayerListBanReasonMixin",
+    "ScoreboardCommandTextMixin",
+    "ServerTickRateManagerMixin",
+    "StyleArgumentMixin",
+    "TeamCommandTextMixin",
+    "TickCommandMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

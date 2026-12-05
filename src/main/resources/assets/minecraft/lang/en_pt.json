@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Blunderbuss: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Blunderbuss: %s x %s",
+  "gui.language.search": "Look fer...",
+  "gui.packSelection.search": "Look fer...",
+  "createWorld.customize.buffet.search": "Look fer...",
+  "gui.selectWorld.search": "Look fer...",
+  "manageServer.add.title": "Meet a crew",
+  "manageServer.edit.title": "Edit island profile"
+}

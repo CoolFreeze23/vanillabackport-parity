@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "発射物：%s",
+  "item.minecraft.crossbow.projectile.multiple": "発射物：%2$s x %1$s",
+  "gui.language.search": "検索…",
+  "gui.packSelection.search": "検索…",
+  "createWorld.customize.buffet.search": "検索…",
+  "gui.selectWorld.search": "検索…",
+  "manageServer.add.title": "サーバーを追加",
+  "manageServer.edit.title": "サーバー情報の編集"
+}

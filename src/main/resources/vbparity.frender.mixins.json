@@ -1,0 +1,39 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.frender.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractMinecartCullingMixin",
+    "EntityCullingBoxMixin",
+    "NearCameraProjectileMixin",
+    "WindChargeNearCameraMixin"
+  ],
+  "client": [
+    "client.AmbientOcclusionFaceNativeMixin",
+    "client.BlockEntityWithoutLevelRendererGlintMixin",
+    "client.ClockPropertyNativeMixin",
+    "client.CrossedArmsItemLayerNativeMixin",
+    "client.EnderDragonRendererNativeMixin",
+    "client.EntityRenderDispatcherNativeMixin",
+    "client.EntityRendererLeashCullingMixin",
+    "client.ModelBlockRendererCacheAccessor",
+    "client.ModelBlockRendererCacheInvoker",
+    "client.ParticleEngineCapMixin",
+    "client.SneezeParticleColourMixin",
+    "client.SpriteContentsMipmapMixin",
+    "client.SpriteLoaderMipmapMixin",
+    "client.SquidInkParticleColourMixin",
+    "client.SquidInkProviderColourMixin",
+    "client.StuckInBodyLayerNativeMixin",
+    "client.ThrownItemRendererNativeMixin",
+    "client.ThrownTridentRendererNativeMixin",
+    "client.TntMinecartRendererNativeMixin",
+    "client.TntRendererNativeMixin",
+    "client.WeightedBakedModelPickMixin",
+    "client.WindChargeRendererNativeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

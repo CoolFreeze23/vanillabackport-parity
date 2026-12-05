@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Šovinys: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Šovinys: %s x %s",
+  "gui.language.search": "Paieška...",
+  "gui.packSelection.search": "Ieškoti...",
+  "createWorld.customize.buffet.search": "Paieška...",
+  "gui.selectWorld.search": "Ieškoti...",
+  "manageServer.add.title": "Pridėti serverį",
+  "manageServer.edit.title": "Serverio informacijos redagavimas"
+}

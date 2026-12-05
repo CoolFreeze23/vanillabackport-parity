@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Snarad: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Snarad: %s x %s",
+  "gui.language.search": "Pošuk…",
+  "gui.packSelection.search": "Pošuk…",
+  "createWorld.customize.buffet.search": "Pošuk…",
+  "gui.selectWorld.search": "Pošuk…",
+  "manageServer.add.title": "Dadać siervier",
+  "manageServer.edit.title": "Redahavać zviestki sierviera"
+}

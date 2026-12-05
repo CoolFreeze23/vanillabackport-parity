@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Taflegryn: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Taflegryn: %s x %s",
+  "gui.language.search": "Chwilio...",
+  "gui.packSelection.search": "Chwilio...",
+  "createWorld.customize.buffet.search": "Chwilio...",
+  "gui.selectWorld.search": "Chwilio...",
+  "manageServer.add.title": "Ychwanegu Gweinydd",
+  "manageServer.edit.title": "Golygu Manylion Gweinydd"
+}

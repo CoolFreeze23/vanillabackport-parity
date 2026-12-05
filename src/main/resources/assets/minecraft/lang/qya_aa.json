@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Quihta: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Quihta: %s x %s",
+  "gui.language.search": "Cesta...",
+  "gui.packSelection.search": "Cesta...",
+  "createWorld.customize.buffet.search": "Cesta...",
+  "gui.selectWorld.search": "Cesta...",
+  "manageServer.add.title": "Napanë server",
+  "manageServer.edit.title": "Vista istalë pá server"
+}

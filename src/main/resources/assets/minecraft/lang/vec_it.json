@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Projètile: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Projètile: %s x %s",
+  "gui.language.search": "Çerca...",
+  "gui.packSelection.search": "Çerca...",
+  "createWorld.customize.buffet.search": "Çerca...",
+  "gui.selectWorld.search": "Çerca...",
+  "manageServer.add.title": "Zonta Server",
+  "manageServer.edit.title": "Edit Server Info"
+}

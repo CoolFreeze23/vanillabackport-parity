@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Йӗтре: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Йӗтре: %s x %s",
+  "gui.language.search": "Шыра...",
+  "gui.packSelection.search": "Шыра...",
+  "createWorld.customize.buffet.search": "Шыра...",
+  "gui.selectWorld.search": "Шыра...",
+  "manageServer.add.title": "Сервер хуш",
+  "manageServer.edit.title": "Сервер ҫинчен тӳрлет"
+}

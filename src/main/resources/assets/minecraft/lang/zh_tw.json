@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "投射物：%s",
+  "item.minecraft.crossbow.projectile.multiple": "投射物：%s × %s",
+  "gui.language.search": "搜尋...",
+  "gui.packSelection.search": "搜尋...",
+  "createWorld.customize.buffet.search": "搜尋...",
+  "gui.selectWorld.search": "搜尋...",
+  "manageServer.add.title": "新增伺服器",
+  "manageServer.edit.title": "編輯伺服器資訊"
+}

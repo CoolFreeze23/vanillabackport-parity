@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "ijo pana: %s",
+  "item.minecraft.crossbow.projectile.multiple": "ijo pana: %s x %s",
+  "gui.language.search": "o alasa...",
+  "gui.packSelection.search": "o alasa...",
+  "createWorld.customize.buffet.search": "o alasa...",
+  "gui.selectWorld.search": "o alasa...",
+  "manageServer.add.title": "ma kulupu sin",
+  "manageServer.edit.title": "o ante"
+}

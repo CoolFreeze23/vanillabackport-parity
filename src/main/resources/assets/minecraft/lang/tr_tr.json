@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Cephane: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Cephane: %s x %s",
+  "gui.language.search": "Ara...",
+  "gui.packSelection.search": "Ara...",
+  "createWorld.customize.buffet.search": "Ara...",
+  "gui.selectWorld.search": "Ara...",
+  "manageServer.add.title": "Sunucu Ekle",
+  "manageServer.edit.title": "Sunucu Bilgilerini Düzenle"
+}

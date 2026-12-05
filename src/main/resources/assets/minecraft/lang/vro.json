@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Lindkihä: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Lindkihä: %s x %s",
+  "gui.language.search": "Otsiq...",
+  "gui.packSelection.search": "Otsiq...",
+  "createWorld.customize.buffet.search": "Otsiq...",
+  "gui.selectWorld.search": "Otsiq...",
+  "manageServer.add.title": "Panõq server manoq",
+  "manageServer.edit.title": "Muudaq serveri teedüst"
+}

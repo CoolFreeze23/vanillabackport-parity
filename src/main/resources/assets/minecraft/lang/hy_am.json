@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Արկ՝ %s",
+  "item.minecraft.crossbow.projectile.multiple": "Արկ՝ %s-ը %s-ի",
+  "gui.language.search": "Որոնել...",
+  "gui.packSelection.search": "Փնտրել...",
+  "createWorld.customize.buffet.search": "Որոնել...",
+  "gui.selectWorld.search": "Որոնել...",
+  "manageServer.add.title": "Ավելացնել սպասարկիչ",
+  "manageServer.edit.title": "Խմբագրել սպասարկչի տվյալները"
+}

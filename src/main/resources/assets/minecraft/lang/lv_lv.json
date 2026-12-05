@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Šāviņš: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Šāviņš: %s x %s",
+  "gui.language.search": "Meklēt...",
+  "gui.packSelection.search": "Meklēt...",
+  "createWorld.customize.buffet.search": "Meklēt...",
+  "gui.selectWorld.search": "Meklēt...",
+  "manageServer.add.title": "Pievienot Serveri",
+  "manageServer.edit.title": "Rediģēt Servera Informāciju"
+}

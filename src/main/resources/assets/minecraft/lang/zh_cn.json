@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "弹射物：%s",
+  "item.minecraft.crossbow.projectile.multiple": "弹射物：%s × %s",
+  "gui.language.search": "搜索…",
+  "gui.packSelection.search": "搜索…",
+  "createWorld.customize.buffet.search": "搜索…",
+  "gui.selectWorld.search": "搜索…",
+  "manageServer.add.title": "添加服务器",
+  "manageServer.edit.title": "编辑服务器信息"
+}

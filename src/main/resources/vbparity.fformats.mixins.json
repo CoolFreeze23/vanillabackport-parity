@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.fformats.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "client.ElytraLayerFfMixin",
+    "client.GhastEquipmentManagerFfMixin",
+    "client.HorseArmorLayerFfMixin",
+    "client.HumanoidArmorLayerFfMixin",
+    "client.ItemInHandRendererFfMixin",
+    "client.ItemRendererFfMixin",
+    "client.LlamaDecorLayerFfMixin",
+    "client.WolfArmorLayerFfMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

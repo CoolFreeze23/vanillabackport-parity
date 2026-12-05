@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Vật bắn ra: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Vật bắn ra: %s x %s",
+  "gui.language.search": "Tìm kiếm...",
+  "gui.packSelection.search": "Tìm kiếm...",
+  "createWorld.customize.buffet.search": "Tìm kiếm...",
+  "gui.selectWorld.search": "Tìm kiếm...",
+  "manageServer.add.title": "Thêm máy chủ",
+  "manageServer.edit.title": "Chỉnh sửa thông tin máy chủ"
+}

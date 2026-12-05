@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Сум: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Сум: %s x %s",
+  "gui.language.search": "Search...",
+  "gui.packSelection.search": "Хайх...",
+  "createWorld.customize.buffet.search": "Search...",
+  "gui.selectWorld.search": "Search...",
+  "manageServer.add.title": "Сервер нэмэх",
+  "manageServer.edit.title": "Серверийн мэдээллийг өөрчлөх"
+}

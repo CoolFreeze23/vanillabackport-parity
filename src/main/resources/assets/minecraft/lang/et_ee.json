@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Lendkeha: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Lendkeha: %s x %s",
+  "gui.language.search": "Otsi...",
+  "gui.packSelection.search": "Otsi...",
+  "createWorld.customize.buffet.search": "Otsi...",
+  "gui.selectWorld.search": "Otsi...",
+  "manageServer.add.title": "Lisa server",
+  "manageServer.edit.title": "Muuda serveri infot"
+}

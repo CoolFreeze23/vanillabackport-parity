@@ -47,6 +47,7 @@ public final class NativePacks {
         m.put("native_sound_engine", ParityConfig.NATIVE_SOUND_ENGINE);
         m.put("native_hand_animation", ParityConfig.NATIVE_HAND_ANIMATION);
         m.put("native_block_entity_renderers", ParityConfig.NATIVE_BLOCK_ENTITY_RENDERERS);
+        m.put("native_mipmaps", ParityConfig.NATIVE_MIPMAPS);
         return m;
     }
 

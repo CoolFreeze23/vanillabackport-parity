@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "پرتابه: %s",
+  "item.minecraft.crossbow.projectile.multiple": "پرتابه: %s x %s",
+  "gui.language.search": "جستجو...",
+  "gui.packSelection.search": "جستجو...",
+  "createWorld.customize.buffet.search": "جستجو...",
+  "gui.selectWorld.search": "جستجو...",
+  "manageServer.add.title": "اضافه کردن سرور",
+  "manageServer.edit.title": "ويرايش اطلاعات سرور"
+}

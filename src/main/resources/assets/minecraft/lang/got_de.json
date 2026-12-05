@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "𐌲𐌰𐍃𐌺𐌿𐍄𐌹: %s",
+  "item.minecraft.crossbow.projectile.multiple": "𐌲𐌰𐍃𐌺𐌿𐍄𐌹: %s 𐍇 %s",
+  "gui.language.search": "𐍃𐍉𐌺𐌾𐌰𐌽...",
+  "gui.packSelection.search": "𐍃𐍉𐌺𐌾𐌰𐌽...",
+  "createWorld.customize.buffet.search": "𐍃𐍉𐌺𐌾𐌰𐌽...",
+  "gui.selectWorld.search": "𐍃𐍉𐌺𐌾𐌰𐌽...",
+  "manageServer.add.title": "𐌽𐌰𐍄𐌾𐌰𐌸𐌹𐌿 𐌱𐌹𐌰𐌿𐌺𐌰𐌽",
+  "manageServer.edit.title": "𐌺𐌿𐌽𐌸𐌹 𐌽𐌰𐍄𐌾𐌰𐌸𐌹𐍅𐌹𐍃 𐌹𐌽𐌼𐌰𐌹𐌳𐌾𐌰𐌽"
+}

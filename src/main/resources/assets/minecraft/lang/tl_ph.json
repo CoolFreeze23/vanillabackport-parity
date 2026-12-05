@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Panudla: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Panudla: %s x %s",
+  "gui.language.search": "Maghanap...",
+  "gui.packSelection.search": "Maghanap...",
+  "createWorld.customize.buffet.search": "Maghanap...",
+  "gui.selectWorld.search": "Maghanap...",
+  "manageServer.add.title": "Magdagdag ng Pansilbi",
+  "manageServer.edit.title": "Palitan ang Impormasyon ng Pansilbi"
+}

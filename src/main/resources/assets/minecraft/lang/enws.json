@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Bolt: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Bolt: %s x %s",
+  "gui.language.search": "Search...",
+  "gui.packSelection.search": "Seek...",
+  "createWorld.customize.buffet.search": "Search...",
+  "gui.selectWorld.search": "Search...",
+  "manageServer.add.title": "Add Theatre",
+  "manageServer.edit.title": "Amend thy Theatre's Particulars"
+}

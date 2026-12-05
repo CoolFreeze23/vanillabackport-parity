@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Projektil: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Projektil: %s × %s",
+  "gui.language.search": "Hledat…",
+  "gui.packSelection.search": "Hledat…",
+  "createWorld.customize.buffet.search": "Hledat…",
+  "gui.selectWorld.search": "Hledat…",
+  "manageServer.add.title": "Přidat server",
+  "manageServer.edit.title": "Upravit informace o serveru"
+}

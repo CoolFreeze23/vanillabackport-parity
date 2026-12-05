@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Ammus: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Ammus: %s x %s",
+  "gui.language.search": "Hae...",
+  "gui.packSelection.search": "Hae...",
+  "createWorld.customize.buffet.search": "Hae...",
+  "gui.selectWorld.search": "Hae...",
+  "manageServer.add.title": "Lisää palvelin",
+  "manageServer.edit.title": "Muokkaa palvelimen tietoja"
+}

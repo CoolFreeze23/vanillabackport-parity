@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "ჭურვი: %s",
+  "item.minecraft.crossbow.projectile.multiple": "ჭურვი: %s x %s",
+  "gui.language.search": "ძიება...",
+  "gui.packSelection.search": "ძიება...",
+  "createWorld.customize.buffet.search": "ძიება...",
+  "gui.selectWorld.search": "ძიება...",
+  "manageServer.add.title": "სერვერის დამატება",
+  "manageServer.edit.title": "სერვერის ცნობების ჩასწორება"
+}

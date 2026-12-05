@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Strela: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Strela: %s x %s",
+  "gui.language.search": "Suha...",
+  "gui.packSelection.search": "Suha...",
+  "createWorld.customize.buffet.search": "Suha...",
+  "gui.selectWorld.search": "Suha...",
+  "manageServer.add.title": "Nasii server",
+  "manageServer.edit.title": "Kawari servertsuite"
+}

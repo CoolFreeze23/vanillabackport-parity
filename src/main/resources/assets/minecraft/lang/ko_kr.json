@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "발사체: %s",
+  "item.minecraft.crossbow.projectile.multiple": "발사체: %s x %s",
+  "gui.language.search": "검색...",
+  "gui.packSelection.search": "검색...",
+  "createWorld.customize.buffet.search": "검색...",
+  "gui.selectWorld.search": "검색...",
+  "manageServer.add.title": "서버 추가",
+  "manageServer.edit.title": "서버 정보 편집"
+}

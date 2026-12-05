@@ -148,6 +148,15 @@ config="vbparity.sweepenv.mixins.json"
 [[mixins]]
 config="vbparity.sweepmobs.mixins.json"
 
+[[mixins]]
+config="vbparity.fnet.mixins.json"
+
+[[mixins]]
+config="vbparity.fdata.mixins.json"
+
+[[mixins]]
+config="vbparity.fmgmt.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
@@ -187,3 +196,18 @@ config="vbparity.ldata.mixins.json"
 
 [[mixins]]
 config="vbparity.lclient.mixins.json"
+
+[[mixins]]
+config="vbparity.fblocks.mixins.json"
+
+[[mixins]]
+config="vbparity.fcmd.mixins.json"
+
+[[mixins]]
+config="vbparity.fui.mixins.json"
+
+[[mixins]]
+config="vbparity.frender.mixins.json"
+
+[[mixins]]
+config="vbparity.fformats.mixins.json"

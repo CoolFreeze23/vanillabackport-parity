@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "彈：%s",
+  "item.minecraft.crossbow.projectile.multiple": "彈：%s者%s",
+  "gui.language.search": "尋⋯",
+  "gui.packSelection.search": "尋⋯",
+  "createWorld.customize.buffet.search": "尋⋯",
+  "gui.selectWorld.search": "尋⋯",
+  "manageServer.add.title": "添伺服器",
+  "manageServer.edit.title": "更伺服器之訊"
+}

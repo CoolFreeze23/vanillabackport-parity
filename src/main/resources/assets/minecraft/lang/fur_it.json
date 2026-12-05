@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Proietil: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Proietil: %s x %s",
+  "gui.language.search": "Cîr...",
+  "gui.packSelection.search": "Cîr...",
+  "createWorld.customize.buffet.search": "Cîr...",
+  "gui.selectWorld.search": "Cîr...",
+  "manageServer.add.title": "Zonte un servidôr",
+  "manageServer.edit.title": "Modifiche lis informazions dal servidôr"
+}

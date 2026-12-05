@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Βλήμα: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Βλήμα: %s x %s",
+  "gui.language.search": "Αναζήτηση...",
+  "gui.packSelection.search": "Αναζήτηση...",
+  "createWorld.customize.buffet.search": "Αναζήτηση...",
+  "gui.selectWorld.search": "Αναζήτηση...",
+  "manageServer.add.title": "Προσθήκη Διακομιστή",
+  "manageServer.edit.title": "Επεξεργασία Πληροφοριών Διακομιστή"
+}

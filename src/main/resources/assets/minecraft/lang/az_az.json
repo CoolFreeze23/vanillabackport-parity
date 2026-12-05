@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Proyektil: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Projectile: %s x %s",
+  "gui.language.search": "Axtarış...",
+  "gui.packSelection.search": "Axtarış...",
+  "createWorld.customize.buffet.search": "Axtarış...",
+  "gui.selectWorld.search": "Axtarış...",
+  "manageServer.add.title": "Server əlavə et",
+  "manageServer.edit.title": "Server məlumatlarını redaktə et"
+}

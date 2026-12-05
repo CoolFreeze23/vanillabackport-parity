@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Jaurtigaia: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Jaurtigaia: %s x %s",
+  "gui.language.search": "Bilatu...",
+  "gui.packSelection.search": "Bilatu...",
+  "createWorld.customize.buffet.search": "Bilatu...",
+  "gui.selectWorld.search": "Bilatu...",
+  "manageServer.add.title": "Zerbitzaria gehitu",
+  "manageServer.edit.title": "Zerbitzariaren informazioa editatu"
+}

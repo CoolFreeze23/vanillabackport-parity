@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Lancette : %s",
+  "item.minecraft.crossbow.projectile.multiple": "Lancette : %s x %s",
+  "gui.language.search": "Gheter...",
+  "gui.packSelection.search": "Gheter...",
+  "createWorld.customize.buffet.search": "Gheter...",
+  "gui.selectWorld.search": "Gheter...",
+  "manageServer.add.title": "Ajouter un servouer",
+  "manageServer.edit.title": "Chanjer les ghiments du servouer"
+}

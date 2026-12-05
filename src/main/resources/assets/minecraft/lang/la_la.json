@@ -1,0 +1,10 @@
+{
+  "item.minecraft.crossbow.projectile.single": "Iaculum: %s",
+  "item.minecraft.crossbow.projectile.multiple": "Iaculum: %s x %s",
+  "gui.language.search": "Quaere...",
+  "gui.packSelection.search": "Quaere...",
+  "createWorld.customize.buffet.search": "Quaere...",
+  "gui.selectWorld.search": "Quaere...",
+  "manageServer.add.title": "Adde moderatrum",
+  "manageServer.edit.title": "Muta informationem moderatri"
+}
