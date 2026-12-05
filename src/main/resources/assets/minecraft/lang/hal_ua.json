@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Глєданє...",
   "gui.selectWorld.search": "Глєданє...",
   "manageServer.add.title": "Додати сервер",
-  "manageServer.edit.title": "Правити відомости за сервер"
+  "manageServer.edit.title": "Правити відомости за сервер",
+  "argument.resource_or_id.no_such_element": "Невільно найти зложень '%s' в реґістрі '%s'",
+  "menu.custom_screen_info.button_narration": "То є користацкий єкран. Визнайте біше.",
+  "menu.custom_screen_info.contents": "Вміст того єкрана сє завідує серверами третих сторін, котрі не сут властністев, під вправов альбо зарєдом Mojang Studio ци Microsoft.\n\nПильнуйте сє! Все сє дивіт коли переходите по ланках і ніґди не повідайте за ваші приватні відомости, включно з даними за вхід.\n\nСли той єкран заваджєє вам сє бавити, ви тоже годні сє відлючити від зарашного сервера, користаючи з кнопки долів.",
+  "menu.custom_screen_info.disconnect": "Власний єкран відмовлено",
+  "menu.custom_screen_info.title": "Зазначка о власних єкранах",
+  "menu.custom_screen_info.tooltip": "То є користацкий єкран. Притиснїт ту, аби визнати біше."
 }

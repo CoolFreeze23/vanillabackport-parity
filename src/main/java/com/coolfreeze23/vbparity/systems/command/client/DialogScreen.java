@@ -21,7 +21,6 @@ import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
-import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.CommonLayouts;
@@ -43,6 +42,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.ServerLinks;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
+import com.coolfreeze23.vbparity.rem.client.DialogTextClicks;
+import com.coolfreeze23.vbparity.rem.client.DialogTextWidget;
+import com.coolfreeze23.vbparity.rem.client.DialogWarningScreen;
+import com.coolfreeze23.vbparity.rem.client.ScrollableBodyLayout;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -57,6 +60,9 @@ public class DialogScreen extends Screen {
     private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
     private final Map<String, DialogActions.ValueGetter> valueGetters = new HashMap<>();
     private Supplier<Optional<DialogClick>> onClose = Optional::empty;
+    @Nullable
+    private ScrollableBodyLayout bodyScroll;
+    private Button warningButton;
 
     public DialogScreen(@Nullable Screen previousScreen, Dialog dialog) {
         super(dialog.common().title());
@@ -73,7 +79,14 @@ public class DialogScreen extends Screen {
     protected void init() {
         super.init();
         valueGetters.clear();
-        layout.addToHeader(new StringWidget(title, font));
+        // Native: the custom-screen warning button next to the title, reached last by Tab.
+        warningButton = DialogWarningScreen.createButton(minecraft, this);
+        warningButton.setTabOrderGroup(-10);
+        LinearLayout header = LinearLayout.horizontal().spacing(10);
+        header.defaultCellSetting().alignHorizontallyCenter().alignVerticallyMiddle();
+        header.addChild(new StringWidget(title, font));
+        header.addChild(warningButton);
+        layout.addToHeader(header);
         LinearLayout body = LinearLayout.vertical().spacing(10);
         body.defaultCellSetting().alignHorizontallyCenter();
         for (DialogParts.DialogBody part : dialog.common().body()) {
@@ -89,7 +102,9 @@ public class DialogScreen extends Screen {
             List<Button> buttons = listActions(list).stream().map(b -> createActionButton(b)).toList();
             body.addChild(packControlsIntoColumns(buttons, list.columns()));
         }
-        layout.addToContents(body);
+        // Native: a long body scrolls inside the space between the header and the footer.
+        bodyScroll = new ScrollableBodyLayout(minecraft, body, layout.getContentHeight());
+        layout.addToContents(bodyScroll);
         if (dialog instanceof Dialog.SimpleDialog simple) {
             LinearLayout footer = LinearLayout.horizontal().spacing(8);
             for (Dialog.ActionButton button : simple.mainActions()) {
@@ -100,13 +115,37 @@ public class DialogScreen extends Screen {
             list.exitAction().ifPresentOrElse(exit -> layout.addToFooter(createActionButton(exit)), () -> layout.setFooterHeight(5));
         }
         onClose = bindAction(dialog.onCancel());
-        layout.visitWidgets(this::addRenderableWidget);
+        layout.visitWidgets(widget -> {
+            if (widget != warningButton) {
+                addRenderableWidget(widget);
+            }
+        });
+        addRenderableWidget(warningButton);
         repositionElements();
     }
 
     @Override
     protected void repositionElements() {
+        if (bodyScroll != null) {
+            bodyScroll.arrangeElements();
+            bodyScroll.setMaxHeight(layout.getContentHeight());
+        }
         layout.arrangeElements();
+        makeSureWarningButtonIsInBounds();
+    }
+
+    /** Native: a warning button pushed off screen moves to the top right corner. */
+    private void makeSureWarningButtonIsInBounds() {
+        if (warningButton == null) {
+            return;
+        }
+        int x = warningButton.getX();
+        int y = warningButton.getY();
+        int size = DialogWarningScreen.WARNING_BUTTON_SIZE;
+        if (x < 0 || y < 0 || x > width - size || y > height - size) {
+            warningButton.setX(Math.max(0, width - 40));
+            warningButton.setY(Math.min(5, height));
+        }
     }
 
     private List<Dialog.ActionButton> listActions(Dialog.ButtonListDialog list) {
@@ -168,13 +207,17 @@ public class DialogScreen extends Screen {
     @Nullable
     private LayoutElement createBody(DialogParts.DialogBody part) {
         if (part instanceof DialogParts.PlainMessage message) {
-            return new MultiLineTextWidget(message.contents(), font).setMaxWidth(message.width());
+            return new DialogTextWidget(message.contents(), font, message.width(), this::runStyleClick);
         }
         if (part instanceof DialogParts.ItemBody item) {
             LinearLayout row = LinearLayout.horizontal().spacing(2);
             row.defaultCellSetting().alignVerticallyMiddle();
-            row.addChild(new ItemWidget(item));
-            item.description().ifPresent(d -> row.addChild(new MultiLineTextWidget(d.contents(), font).setMaxWidth(d.width())));
+            row.addChild(new ItemWidget(item, CommonComponents.EMPTY));
+            if (item.description().isEmpty()) {
+                return new ItemWidget(item);
+            }
+            DialogParts.PlainMessage d = item.description().get();
+            row.addChild(new DialogTextWidget(d.contents(), font, d.width(), this::runStyleClick));
             return row;
         }
         return null;
@@ -293,6 +336,11 @@ public class DialogScreen extends Screen {
         runAction(action, dialog.common().afterAction());
     }
 
+    /** Native DialogBodyHandlers.runActionOnParent: a clicked text part's click event runs through the dialog. */
+    private void runStyleClick(net.minecraft.network.chat.Style style) {
+        DialogTextClicks.toDialogClick(style.getClickEvent(), minecraft).ifPresent(click -> runAction(Optional.of(click)));
+    }
+
     public void runAction(Optional<DialogClick> action, Dialog.DialogAction afterAction) {
         Screen screenToActivate = switch (afterAction) {
             case NONE -> this;
@@ -367,8 +415,13 @@ public class DialogScreen extends Screen {
         private final boolean decorations;
         private final boolean tooltip;
 
+        /** Native: without a description the widget's message (narration) is the item's name. */
         ItemWidget(DialogParts.ItemBody item) {
-            super(0, 0, item.width(), item.height(), CommonComponents.EMPTY);
+            this(item, item.item().getHoverName());
+        }
+
+        ItemWidget(DialogParts.ItemBody item, Component message) {
+            super(0, 0, item.width(), item.height(), message);
             this.stack = item.item();
             this.decorations = item.showDecorations();
             this.tooltip = item.showTooltip();

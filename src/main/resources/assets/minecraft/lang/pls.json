@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Thjee...",
   "gui.selectWorld.search": "Thjee...",
   "manageServer.add.title": "Thinkjun saala",
-  "manageServer.edit.title": "Nchekjamanga juatuchrúngéè saala"
+  "manageServer.edit.title": "Nchekjamanga juatuchrúngéè saala",
+  "argument.resource_or_id.no_such_element": "Chruꞌa sithja elemeento ''%s'' ngaìn thí betáxin ''%s''",
+  "menu.custom_screen_info.button_narration": "Jíꞌì deꞌe naá pantaaya jee. Íchá tangí.",
+  "menu.custom_screen_info.contents": "Saala kù maapa de chùjni ninxín nchedueꞌe thí xraagu ngaìn pantaaya jíꞌì; Mojang Studios kai Microsoft chúndaꞌa na, dayakuenꞌa na o nchexín na xra tèꞌè.\n\n ¡Tsjeꞌé thí ncheꞌe! Jnguruín dàrinda áre danthjeꞌe enlaase kù naꞌa ndáchè ni keꞌe de jaꞌa, ínchin kexreen thexiꞌín sesioon. \n\nJa pantaaya jíꞌì naꞌí tanchrjandaꞌa rùtsuntaun, kai nchaú sachrjexín saala jíꞌì kuníxin boton kè jíi nùnthè.",
+  "menu.custom_screen_info.disconnect": "Juínchejee pantaya jee",
+  "menu.custom_screen_info.title": "Thí betáxin íxin pantaaya jejee",
+  "menu.custom_screen_info.tooltip": "Jíꞌì deꞌe naá pantaaya jee. Nchentheedu nthiꞌi íxin íchá tsangí."
 }

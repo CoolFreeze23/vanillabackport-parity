@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Paieška...",
   "gui.selectWorld.search": "Ieškoti...",
   "manageServer.add.title": "Pridėti serverį",
-  "manageServer.edit.title": "Serverio informacijos redagavimas"
+  "manageServer.edit.title": "Serverio informacijos redagavimas",
+  "argument.resource_or_id.no_such_element": "Nerastas elementas %s regsitre %s",
+  "menu.custom_screen_info.button_narration": "Tai tinkintas ekranas. Sužinokite daugiau.",
+  "menu.custom_screen_info.contents": "Šio ekrano turinys yra valdomas trečiųjų šalių serverių ir jis nėra valdomas ar prižiūrimas Mojang Studios ar Microsoft.\n\nElkitės atsargiai! Visada būkite budrūs spausdami ant nuorodų ir niekada neatskleiskite savo asmeninės informacijos, įskaitant prisijungimo duomenų.\n\nJei šis ekranas neleidžia jums žaisti, galite atsijungti spustelėdami mygtuką žemiau.",
+  "menu.custom_screen_info.disconnect": "Tinkintas ekranas atmestas",
+  "menu.custom_screen_info.title": "Pastaba apie tinkintus ekranus",
+  "menu.custom_screen_info.tooltip": "Tai tinkintas ekranas. Spauskite norėdami sužinoti daugiau."
 }

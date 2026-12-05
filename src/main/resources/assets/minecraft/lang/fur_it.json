@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Cîr...",
   "gui.selectWorld.search": "Cîr...",
   "manageServer.add.title": "Zonte un servidôr",
-  "manageServer.edit.title": "Modifiche lis informazions dal servidôr"
+  "manageServer.edit.title": "Modifiche lis informazions dal servidôr",
+  "argument.resource_or_id.no_such_element": "Impussibil cjatâ l'element '%s' tal regjistri '%s'",
+  "menu.custom_screen_info.button_narration": "Cheste e je une videade personalizade. Scuvierç di plui.",
+  "menu.custom_screen_info.contents": "I contignûts di cheste videade a son controlâts di servidôrs o mapis di tierçs che no son supervisionâts, gjestîts o di proprietât di Mojang Studios o Microsoft.\n\nAtenzion! Sta simpri atent tal lâ daûr a colegaments e ten par te lis tos informazions privadis, includûts i dâts di acés.\n\nSe cheste videade no ti permèt di zuiâ, tu ti puedis disconeti dal servidôr doprant il boton chi sot.",
+  "menu.custom_screen_info.disconnect": "Videade personalizade refudade",
+  "menu.custom_screen_info.title": "Note su lis schermadis personalizadis",
+  "menu.custom_screen_info.tooltip": "Cheste e je une videade personalizade. Fâs clic achì par scuvierzi di plui."
 }

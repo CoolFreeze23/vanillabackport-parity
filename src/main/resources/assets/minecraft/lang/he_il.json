@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "חיפוש...",
   "gui.selectWorld.search": "חיפוש...",
   "manageServer.add.title": "הוסף שרת",
-  "manageServer.edit.title": "עריכת פרטי שרת"
+  "manageServer.edit.title": "עריכת פרטי שרת",
+  "argument.resource_or_id.no_such_element": "לא ניתן למצוא אלמנט '%s' ברשימה '%s'",
+  "menu.custom_screen_info.button_narration": "זהו מסך מותאם אישית. למד עוד.",
+  "menu.custom_screen_info.contents": "תוכן המסך הזה נשלט על ידי שרתים ומפות צד שלישי שאינם בבעלות, מופעלים, או מפוקחים על ידי Mojang Studios או Microsoft.\n\nהשתמש בזהירות! תמיד הזהר בעת כניסה לקישורים ולעולם אל תחשוף את המידע האישי שלך, כולל פרטי התחברות.\n\nאם מסך זה מונע ממך לשחק, תוכל גם להתנתק מהשרת הנוכחי על ידי שימוש בכפתור למטה.",
+  "menu.custom_screen_info.disconnect": "מסך מותאם אישית נדחה",
+  "menu.custom_screen_info.title": "הערה לגבי מסכים מותאמים אישית",
+  "menu.custom_screen_info.tooltip": "זהו מסך מותאם אישית. לחץ כאן למידע נוסף."
 }

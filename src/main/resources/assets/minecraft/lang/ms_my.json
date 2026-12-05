@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Cari...",
   "gui.selectWorld.search": "Cari...",
   "manageServer.add.title": "Tambah Pelayan",
-  "manageServer.edit.title": "Sunting Maklumat Pelayan"
+  "manageServer.edit.title": "Sunting Maklumat Pelayan",
+  "argument.resource_or_id.no_such_element": "Tidak dapat menjumpai elemen '%s' dalam pendaftaran '%s'",
+  "menu.custom_screen_info.button_narration": "Ini ialah skrin tersuai. Ketahui lebih lanjut.",
+  "menu.custom_screen_info.contents": "Kandungan skrin ini dikawal oleh pelayan dan peta pihak ketiga yang tidak dimiliki, dikendalikan atau diawasi oleh Mojang Studios atau Microsoft.\n\nTangani dengan berhati-hati! Sentiasa berhati-hati apabila mengikuti pautan dan jangan sekali-kali memberikan maklumat peribadi anda, termasuk butiran log masuk.\n\nJika skrin ini menghalang anda daripada bermain, anda juga boleh memutuskan sambungan daripada pelayan semasa dengan menggunakan butang di bawah.",
+  "menu.custom_screen_info.disconnect": "Skrin tersuai ditolak",
+  "menu.custom_screen_info.title": "Catatan tentang skrin tersuai",
+  "menu.custom_screen_info.tooltip": "Ini ialah skrin tersuai. Klik di sini untuk mengetahui lebih lanjut."
 }

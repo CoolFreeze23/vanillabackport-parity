@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Tjari...",
   "gui.selectWorld.search": "Tjari...",
   "manageServer.add.title": "Tambah peladen",
-  "manageServer.edit.title": "Oebah informasi peladen"
+  "manageServer.edit.title": "Oebah informasi peladen",
+  "argument.resource_or_id.no_such_element": "Tidak bisa menemoekan elemen „%s” dipendaftaran „%s”",
+  "menu.custom_screen_info.button_narration": "Ini adalah lajar tersoeai. Peladjari lebih landjoet.",
+  "menu.custom_screen_info.contents": "Moeatan dari lajar ini dikendalikan oleh peladen dan peta pihak ketiga jang tidak dimiliki, dikelola atau diawasi oleh Mojang Studios atau Microsoft.\n\nTangani dengan hati-hati! Selaloe berhati-hati ketika meneloesoeri taoetan dan djangan pernah memberi informasi pribadi toean, termasoek perintjian masoek.\n\nBila lajar ini menghalang toean dari bermaïn, toean dapat memoetoeskan samboengan dari peladen sa'at ini dengan kenop dibawah.",
+  "menu.custom_screen_info.disconnect": "Lajar tersoeai ditolak",
+  "menu.custom_screen_info.title": "Tjatatan tentang lajar tersoeai",
+  "menu.custom_screen_info.tooltip": "Ini adalah lajar tersoeai. Pentjet disini oentoek mempeladjari lebih landjoet."
 }

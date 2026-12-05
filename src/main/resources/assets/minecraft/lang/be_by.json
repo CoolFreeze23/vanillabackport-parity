@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Пошук…",
   "gui.selectWorld.search": "Пошук…",
   "manageServer.add.title": "Дадаць сервер",
-  "manageServer.edit.title": "Рэдагаваць звесткі сервера"
+  "manageServer.edit.title": "Рэдагаваць звесткі сервера",
+  "argument.resource_or_id.no_such_element": "Немагчыма знайсці элемент «%s» у рэестры «%s»",
+  "menu.custom_screen_info.button_narration": "Гэта карыстальніцкі экран. Даведацца больш.",
+  "menu.custom_screen_info.contents": "Змесціва гэтага экрана кантралюецца староннімі серверамі і мапамі, якія не знаходзяцца пад кіраваннем, наглядам ці ва ўласнасці Mojang Studios або Microsoft.\n\nБудзьце асцярожнымі! Заўжды правярайце бяспечнасць спасылак і не дзяліцеся сваімі асабістымі звесткамі, уключаючы ўліковыя даныя.\n\nКалі гэты экран не дазваляе вам працягнуць гульню, вы можаце адлучыцца ад сервера, націснуўшы кнопку ўнізе.",
+  "menu.custom_screen_info.disconnect": "Карыстальніцкі экран адхілены",
+  "menu.custom_screen_info.title": "Заўвага пра карыстальніцкія экраны",
+  "menu.custom_screen_info.tooltip": "Гэта карыстальніцкі экран. Націсніце, каб даведацца больш."
 }

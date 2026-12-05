@@ -26,8 +26,9 @@ import org.jetbrains.annotations.Nullable;
 /**
  * FIN-SERVER-14. The current game's object text component ({@code {"object":"atlas","sprite":…}} and
  * {@code {"object":"player","player":…}}) with its optional {@code fallback}. It loads and saves in the native format;
- * the text shows the fallback (or the native default fallback, {@code [sprite]} / {@code [name head]}), since the
- * 1.21.1 font renderer has no inline sprite glyphs.
+ * the plain text is the fallback (or the native default fallback, {@code [sprite]} / {@code [name head]}). A client with
+ * this add-on draws the sprite or head inline ({@code rem/text/ObjectTextRender}); elsewhere the styled text is the
+ * fallback too.
  */
 public record ObjectTextContents(Info contents, Optional<Component> fallback) implements ComponentContents {
     public static final ResourceLocation DEFAULT_ATLAS = ResourceLocation.withDefaultNamespace("blocks");
@@ -106,6 +107,11 @@ public record ObjectTextContents(Info contents, Optional<Component> fallback) im
 
     @Override
     public <T> Optional<T> visit(FormattedText.StyledContentConsumer<T> output, Style style) {
+        ResourceLocation font = com.coolfreeze23.vbparity.rem.text.ObjectTextRender.fontFor(this.contents);
+        if (font != null) {
+            // FIN-SERVER-14 (client): native draws the object as one placeholder glyph in the object's font.
+            return output.accept(style.withFont(font), com.coolfreeze23.vbparity.rem.text.ObjectTextRender.PLACEHOLDER);
+        }
         return this.fallback.isPresent() ? this.fallback.get().visit(output, style) : output.accept(style, this.contents.defaultFallback());
     }
 

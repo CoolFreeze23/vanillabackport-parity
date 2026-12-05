@@ -1,3 +1,4 @@
 {
-  "vbparity_ui_sound_source": "coremods/vbparity_ui_sound_source.js"
+  "vbparity_ui_sound_source": "coremods/vbparity_ui_sound_source.js",
+  "vbparity_suggestion_matching": "coremods/vbparity_suggestion_matching.js"
 }

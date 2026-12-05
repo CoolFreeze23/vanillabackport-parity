@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Søk...",
   "gui.selectWorld.search": "Søk...",
   "manageServer.add.title": "Legg til server",
-  "manageServer.edit.title": "Tilpass serverinformasjon"
+  "manageServer.edit.title": "Tilpass serverinformasjon",
+  "argument.resource_or_id.no_such_element": "Kan ikke finne element '%s' i register '%s'",
+  "menu.custom_screen_info.button_narration": "Dette er en egendefinert skjerm. Finn ut mer.",
+  "menu.custom_screen_info.contents": "Innholdet på denne skjermen avgjøres av tredjepartsservere og -nivåer som verken eies, styres eller overvåkes av Mojang Studios eller Microsoft.\n\nPass på! Vær alltid forsiktig når du følger lenker og gi aldri bort privat informasjon, deriblant innloggingsdetaljer.\n\nOm denne skjermen hindrer deg fra å spille, kan du også koble fra denne serveren ved å bruke knappen under.",
+  "menu.custom_screen_info.disconnect": "Egendefinert skjerm avvist",
+  "menu.custom_screen_info.title": "Merknad om egendefinerte skjermer",
+  "menu.custom_screen_info.tooltip": "Dette er en egendefinert skjerm. Klikk her for å finne ut mer."
 }

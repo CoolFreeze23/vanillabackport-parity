@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Leita...",
   "gui.selectWorld.search": "Leita...",
   "manageServer.add.title": "Bæta við Leikjaþjóni",
-  "manageServer.edit.title": "Breyta Upplýsingum Leikjaþjóns"
+  "manageServer.edit.title": "Breyta Upplýsingum Leikjaþjóns",
+  "argument.resource_or_id.no_such_element": "Einingin '%s' finnst ekki í skránni '%s'",
+  "menu.custom_screen_info.button_narration": "Þetta er sérsniðin skjámynd. Nánar.",
+  "menu.custom_screen_info.contents": "Innihaldi þessarar skjámyndar er stjórnað af þjónum og kortum þriðja aðila sem eru ekki í eigu, undir stjórn eða eftirliti Mojang Studios eða Microsoft.\n\nEf þessi skjámynd kemur í veg fyrir að þú getir spilað, getur þú aftengst þjóninum með því að nota hnappinn hér fyrir neðan.",
+  "menu.custom_screen_info.disconnect": "Sérsniðinni skjámynd hafnað",
+  "menu.custom_screen_info.title": "Athugasemd um sérsniðnar skjámyndir",
+  "menu.custom_screen_info.tooltip": "Þetta er sérsniðin skjámynd. Smelltu hér til að fá upplýsingar."
 }

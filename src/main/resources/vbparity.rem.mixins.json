@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.rem.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AreaEffectCloudParticlePowerMixin",
+    "RegistryDataLoaderPackMixin",
+    "ResourceOrIdArgumentMixin",
+    "ServerLevelParticlePowerMixin",
+    "SimpleParticleTypeCodecMixin",
+    "WeirdScaledSamplerCodecMixin"
+  ],
+  "client": [
+    "client.AreaEffectCloudClientPowerMixin",
+    "client.DragonBreathProviderPowerMixin",
+    "client.FontObjectTextMixin",
+    "client.FontRenderCharMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

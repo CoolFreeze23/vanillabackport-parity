@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Procurar...",
   "gui.selectWorld.search": "Procurar...",
   "manageServer.add.title": "Adicionar servidor",
-  "manageServer.edit.title": "Editar informações do servidor"
+  "manageServer.edit.title": "Editar informações do servidor",
+  "argument.resource_or_id.no_such_element": "Não foi possível encontrar o elemento \"%s\" no registo \"%s\"",
+  "menu.custom_screen_info.button_narration": "Isto é um ecrã personalizado. Sabe mais.",
+  "menu.custom_screen_info.contents": "O conteúdo deste ecrã é controlado por servidores de terceiros e mapas que não pertencem, e não são operados ou supervisionados pela Mojang Studios ou pela Microsoft.\n\nTem cuidado ao abrires links e nunca partilhes informações pessoais com ninguém, tais como os teus dados de acesso.\n\nSe este ecrã te impedir de jogar, podes premir o botão abaixo para saíres do servidor.",
+  "menu.custom_screen_info.disconnect": "Ecrã personalizado rejeitado",
+  "menu.custom_screen_info.title": "Nota sobre ecrãs personalizados",
+  "menu.custom_screen_info.tooltip": "Isto é um ecrã personalizado. Clica aqui para saberes mais."
 }

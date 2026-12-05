@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Look fer...",
   "gui.selectWorld.search": "Look fer...",
   "manageServer.add.title": "Meet a crew",
-  "manageServer.edit.title": "Edit island profile"
+  "manageServer.edit.title": "Edit island profile",
+  "argument.resource_or_id.no_such_element": "Arrr... cannot find element '%s' in registry '%s'",
+  "menu.custom_screen_info.button_narration": "Ye gaze upon a custom screen, crafted by clever hands.\nCare to learn more, matey.",
+  "menu.custom_screen_info.contents": "The contents o’ this screen be steered by third-party ships and far-off charts—not owned, run, nor watched by the fine crew at Mojang Studios or the great fleet o’ Microsoft.\n\nTread carefully! Don’t go clickin’ strange links or handin’ over yer secret codes, not even to a parrot!\n\nIf this cursed screen be blockin’ yer voyage, ye can abandon ship and disconnect from the current server by usin’ the button below.",
+  "menu.custom_screen_info.disconnect": "Custom screen be tossed overboard",
+  "menu.custom_screen_info.title": "Take heed o’ these custom screens",
+  "menu.custom_screen_info.tooltip": "This be a custom screen. Click here to learn the rest o’ the tale."
 }

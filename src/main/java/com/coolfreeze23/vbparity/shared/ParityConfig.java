@@ -510,6 +510,11 @@ public final class ParityConfig {
     public static final ModConfigSpec.BooleanValue NATIVE_FIXED_BIOME_LOCATE_Y;
     public static final ModConfigSpec.BooleanValue NATIVE_CHARGED_PROJECTILE_CONTENTS;
     public static final ModConfigSpec.BooleanValue NATIVE_FLAT_LAYER_BLOCK;
+    public static final ModConfigSpec.BooleanValue NATIVE_OBJECT_TEXT_RENDER;
+    public static final ModConfigSpec.BooleanValue NATIVE_RESOURCE_OR_ID_ARGUMENTS;
+    public static final ModConfigSpec.BooleanValue NATIVE_SUGGESTION_MATCHING;
+    public static final ModConfigSpec.BooleanValue NATIVE_DRAGON_BREATH_POWER;
+    public static final ModConfigSpec.BooleanValue NATIVE_DENSITY_FUNCTION_TYPES;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -1634,6 +1639,20 @@ public final class ParityConfig {
             .define("native_charged_projectile_contents", true);
         NATIVE_FLAT_LAYER_BLOCK = b.comment("A superflat layer must name an existing block, as in the current game (1.21.1 turned a missing or unknown block into air).")
             .define("native_flat_layer_block", true);
+        NATIVE_OBJECT_TEXT_RENDER = b.comment("Object text components draw inline like the current game: an atlas sprite or a player head (with its hat layer) at",
+                "glyph size, in place of their fallback text (client).")
+            .define("native_object_text_render", true);
+        NATIVE_RESOURCE_OR_ID_ARGUMENTS = b.comment("Loot table, item modifier, predicate and dialog arguments read an id before inline data, and an unknown id fails while",
+                "the command is parsed with \"Can't find element\", as in the current game.")
+            .define("native_resource_or_id_arguments", true);
+        NATIVE_SUGGESTION_MATCHING = b.comment("Command suggestions also match after each '/' of an id (\"mine\" finds story/mine_stone), as in the current game.")
+            .define("native_suggestion_matching", true);
+        NATIVE_DRAGON_BREATH_POWER = b.comment("The dragon_breath particle has the current game's power option (dragon_breath{power:2}): it is kept in commands and",
+                "area effect clouds and scales the particle's speed on clients with this add-on.")
+            .define("native_dragon_breath_power", true);
+        NATIVE_DENSITY_FUNCTION_TYPES = b.comment("A density function of the removed weird_scaled_sampler type fails to load from a world or server datapack, as in the",
+                "current game. The game's own worldgen data and mods keep using it.")
+            .define("native_density_function_types", true);
         b.pop();
         SPEC = b.build();
     }

@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "o alasa...",
   "gui.selectWorld.search": "o alasa...",
   "manageServer.add.title": "ma kulupu sin",
-  "manageServer.edit.title": "o ante"
+  "manageServer.edit.title": "o ante",
+  "argument.resource_or_id.no_such_element": "mi lukin ala e ijo '%s' lon lipu '%s'",
+  "menu.custom_screen_info.button_narration": "lipu ni li ken ante. o kama sona namako.",
+  "menu.custom_screen_info.contents": "kulupu ante li lawa e lipu ni. kulupu Mojang Studios en kulupu Microsoft li lawa ala e lipu ni.\n\no kepeken sona! sina tawa lipu la, o awen. o pana ala e sona jan sina e sona pi kama sina.\n\nsina ken ala musi tan lipu ni la, sina ken weka tan ma kulupu kepeken nena lon anpa.",
+  "menu.custom_screen_info.disconnect": "lipu ni li pona ala",
+  "menu.custom_screen_info.title": "sona pi lipu pi ken ante",
+  "menu.custom_screen_info.tooltip": "lipu ni li ken ante. o kama sona namako lon ni."
 }

@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Huli...",
   "gui.selectWorld.search": "Huli...",
   "manageServer.add.title": "Kikowaena Hou",
-  "manageServer.edit.title": "Hoʻoponopono ʻIkepili Kikowaena"
+  "manageServer.edit.title": "Hoʻoponopono ʻIkepili Kikowaena",
+  "argument.resource_or_id.no_such_element": "ʻAʻole i loaʻa ka mea '%s' ma ka papa inoa '%s'",
+  "menu.custom_screen_info.button_narration": "This is a custom screen. Learn more.",
+  "menu.custom_screen_info.contents": "ʻAʻohe o Mojang Studios a i ʻole Microsoft ke kuleana no nā mea a pau ma luna o kēia papakaumaka, a na haʻi ia mau kuleana.\n\nE mālama pono! E akahele aku o pilikia ke kaomi i nā loulou, a mai ʻoe waiho i kou mea pilikino e like me nā mea huna o kāu waihona.\n\nInā pilikia kēia papakaumaka i kāu pāʻani paha, hiki nō ke ʻoki i ka pilina me kēia kikowaena me ke pihi i lalo nei.",
+  "menu.custom_screen_info.disconnect": "Custom screen rejected",
+  "menu.custom_screen_info.title": "Note about custom screens",
+  "menu.custom_screen_info.tooltip": "He papakaumaka i haku ʻia kēia. Kaomi mai a aʻo hou."
 }

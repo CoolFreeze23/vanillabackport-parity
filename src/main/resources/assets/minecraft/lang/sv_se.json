@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Sök...",
   "gui.selectWorld.search": "Sök...",
   "manageServer.add.title": "Lägg till server",
-  "manageServer.edit.title": "Redigera serverinformation"
+  "manageServer.edit.title": "Redigera serverinformation",
+  "argument.resource_or_id.no_such_element": "Kan inte hitta elementet \"%s\" i registret \"%s\"",
+  "menu.custom_screen_info.button_narration": "Detta är en anpassad meny. Läs mer.",
+  "menu.custom_screen_info.contents": "Innehållet i denna meny styrs av tredjepartsservrar och kartor som varken ägs, hanteras eller övervakas av Mojang Studios eller Microsoft.\n\nVar alltid försiktig när du klickar på länkar och ge aldrig bort privat information, inklusive inloggningsuppgifter.\n\nOm denna meny förhindrar dig från att spela kan du även koppla från den nuvarande servern med hjälp av knappen nedan.",
+  "menu.custom_screen_info.disconnect": "Anpassad meny nekades",
+  "menu.custom_screen_info.title": "Information om anpassade menyer",
+  "menu.custom_screen_info.tooltip": "Detta är en anpassad meny. Klicka här om du vill läsa mer."
 }

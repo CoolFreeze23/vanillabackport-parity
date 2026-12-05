@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Zoeken...",
   "gui.selectWorld.search": "Zoeken...",
   "manageServer.add.title": "Server toevoegen",
-  "manageServer.edit.title": "Serverinformatie bewerken"
+  "manageServer.edit.title": "Serverinformatie bewerken",
+  "argument.resource_or_id.no_such_element": "Element '%s' niet gevonden in register '%s'",
+  "menu.custom_screen_info.button_narration": "Dit is een aangepast scherm. Meer weten.",
+  "menu.custom_screen_info.contents": "De inhoud van dit scherm wordt beheerd door servers en werelden van een derde partij die niet eigendom is van, beheerd wordt door of onder toezicht staat van Mojang Studios of Microsoft.\n\nWees voorzichtig! Wees terughoudend bij het volgen van links en geef nooit zomaar je persoonlijke informatie, inclusief aanmeldgegevens, weg.\n\nAls dit scherm voorkomt dat je kunt spelen, kun je ook de verbinding met de server verbreken met onderstaande knop.",
+  "menu.custom_screen_info.disconnect": "Aangepast scherm afgewezen",
+  "menu.custom_screen_info.title": "Opmerking over aangepaste schermen",
+  "menu.custom_screen_info.tooltip": "Dit is een aangepast scherm. Klik hier om meer te lezen."
 }

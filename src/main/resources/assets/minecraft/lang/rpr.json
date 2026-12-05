@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Поискъ...",
   "gui.selectWorld.search": "Поискъ...",
   "manageServer.add.title": "Добавленіе салона",
-  "manageServer.edit.title": "Свѣдѣнія о салонѣ"
+  "manageServer.edit.title": "Свѣдѣнія о салонѣ",
+  "argument.resource_or_id.no_such_element": "Не вышло найти элементъ «%s» въ реестрѣ «%s»",
+  "menu.custom_screen_info.button_narration": "Сие пользовательский экран. Узнать больше.",
+  "menu.custom_screen_info.contents": "Содержимое сего экрана предоставляется сторонними салонами и картами, которыя не принадлежатъ и не управляются Mojang Studios или Microsoft.\n\nБудьте осторожны! Внимательно переходите по ссылкамъ и не разглашайте свои личныя данныя (входы, ключъ-фразы и т. п.).\n\nЕсли сей экранъ не даётъ вамъ играть, вы также можете отключиться отъ текущаго салона, нажавъ на кнопку ниже.",
+  "menu.custom_screen_info.disconnect": "Пользовательскій экранъ отклонёнъ",
+  "menu.custom_screen_info.title": "Свѣдѣнія о пользовательскихъ экранахъ",
+  "menu.custom_screen_info.tooltip": "Сіе пользовательскій экранъ. Нажмите, чтобы узнать больше."
 }

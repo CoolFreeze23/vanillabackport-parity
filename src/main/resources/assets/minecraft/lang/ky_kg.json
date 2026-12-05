@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Издөө...",
   "gui.selectWorld.search": "Издөө...",
   "manageServer.add.title": "Сервер кошуу",
-  "manageServer.edit.title": "Сервер маалыматын түзөтүү"
+  "manageServer.edit.title": "Сервер маалыматын түзөтүү",
+  "argument.resource_or_id.no_such_element": "«%s» элементи «%s» тизмесинен табылган жок",
+  "menu.custom_screen_info.button_narration": "Бул түзөтүлчү терезе. Көбүрөөк окуу.",
+  "menu.custom_screen_info.contents": "Бул экрандын ичиндегиси Mojang Studios же Microsoft көзөмөлдөбөгөн жат сервер менен карталардан берилет.\n\nСак болуңуз! Шектүү шилтемелерге өтпөй жана аккаунттарыңыздын логин, сыр сөз сыяктуу жеке маалыматыңыз менен бөлүшпөңүз.\n\nБул терезе сизге жолтоо болуп жатса, серверден өчүрүлүп кетүү үчүн төмөнкү баскычты бассаңыз болот.",
+  "menu.custom_screen_info.disconnect": "Түзөтүлчү экран алынган жок",
+  "menu.custom_screen_info.title": "Түзөтүлчү терезе тууралуу маалымат",
+  "menu.custom_screen_info.tooltip": "Бул түзөтүлчү терезе. Көбүрөөк окуу үчүн басыңыз."
 }

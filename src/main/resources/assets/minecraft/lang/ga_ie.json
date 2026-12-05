@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Cuardaigh...",
   "gui.selectWorld.search": "Cuardaigh...",
   "manageServer.add.title": "Cuir freastalaí leis",
-  "manageServer.edit.title": "Cuir sonraí an fhreastalaí in eagar"
+  "manageServer.edit.title": "Cuir sonraí an fhreastalaí in eagar",
+  "argument.resource_or_id.no_such_element": "Ní bhfuarthas an eilimint '%s' sa chlárlann '%s'",
+  "menu.custom_screen_info.button_narration": "Scáileán saincheaptha é seo. Tá tuilleadh eolais ar fáil faoi seo.",
+  "menu.custom_screen_info.contents": "Tá ábhar an scáileáin seo á rianú ag freastalaithe agus léarscáileanna tríú páirtí nach bhfuil i seilbh Mojang ná Microsoft, ná faoina stiúradh.\n\nTabhair aire! Bí cúramach i gcónaí agus tú ag leanúint nasc. Ná tabhair faisnéis phearsanta amach ar nós sonraí do logáil isteach.\n\nMá chuireann an scáileann isteach ar an imirt, dícheangail ón bhfreastalaí reatha leis an gcnaipe thíos.",
+  "menu.custom_screen_info.disconnect": "Diúltaíodh don scáileán saincheaptha",
+  "menu.custom_screen_info.title": "Nóta maidir le scáileáin shaincheaptha",
+  "menu.custom_screen_info.tooltip": "Scáileán saincheaptha é seo. Cliceáil anseo chun tuilleadh eolais a fháil."
 }

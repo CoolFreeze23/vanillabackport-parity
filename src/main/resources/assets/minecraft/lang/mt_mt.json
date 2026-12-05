@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Fittex...",
   "gui.selectWorld.search": "Fittex...",
   "manageServer.add.title": "Żid Server",
-  "manageServer.edit.title": "Ibdel Tagħrif is-Servitur"
+  "manageServer.edit.title": "Ibdel Tagħrif is-Servitur",
+  "argument.resource_or_id.no_such_element": "Ma nstabx l-element '%s' fir-reġistru '%s'",
+  "menu.custom_screen_info.button_narration": "Dan huwa skrin personalizzat. Tgħallem aktar.",
+  "menu.custom_screen_info.contents": "Il-kontenut ta' dal-iskrin huwa kkontrollat minn servituri u mappep tat-tielet partit li mhumiex pussessi, operati u sorvejati minn Mojang Studios jew Microsoft.\n\nOqgħod attent! Ar'hemm meta ssegwi ħoloq u qatt agħti dettalji personali, inkuż id-dettalji tal-illoggjar\n\nJekk dal-iskrin iwaqqfek mil-logħob, tista' toħroġ mis-server b'dil-buttuna t'hawn taħt.",
+  "menu.custom_screen_info.disconnect": "Skrin personalizzat irrifjutat",
+  "menu.custom_screen_info.title": "Nota rigward l-iskrins personalizzati",
+  "menu.custom_screen_info.tooltip": "Dan huwa skrin personalizzat. Agħfas hawn biex titgħallem iktar."
 }

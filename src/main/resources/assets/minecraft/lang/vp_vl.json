@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Suha...",
   "gui.selectWorld.search": "Suha...",
   "manageServer.add.title": "Nasii server",
-  "manageServer.edit.title": "Kawari servertsuite"
+  "manageServer.edit.title": "Kawari servertsuite",
+  "argument.resource_or_id.no_such_element": "Fynnakinai tel '%s' ine tumam '%s'",
+  "menu.custom_screen_info.button_narration": "Aftoo smakkawari lehti. Lera plus.",
+  "menu.custom_screen_info.contents": "Shtof fu lehti aftoo jewaltena na server au karta ka ytnjewalt ytneshku fu nai Mojang Studios nai Microsoft.\n\nDa ziha! Auki zedvera deki warui au da nai antaa tainashiruna f'du, ka harki zeskjinenna impla.\n\nLi aftoo jamete du kari spil, du deki skjinena server tsamtsunaga mit tastanen unna.",
+  "menu.custom_screen_info.disconnect": "Hestu dan smakkawari lehti",
+  "menu.custom_screen_info.title": "Blogenen tsui smakkawarilehti",
+  "menu.custom_screen_info.tooltip": "Aftoo smakkawari lehti. Kliq per lera plus."
 }

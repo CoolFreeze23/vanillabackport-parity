@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Buscar...",
   "gui.selectWorld.search": "Procurar...",
   "manageServer.add.title": "Engadir servidor",
-  "manageServer.edit.title": "Editar informacións do servidor"
+  "manageServer.edit.title": "Editar informacións do servidor",
+  "argument.resource_or_id.no_such_element": "Non se pode atopar o elemento '%s' no rexistro '%s'",
+  "menu.custom_screen_info.button_narration": "Esa é unha xanela personalizada. Saber máis.",
+  "menu.custom_screen_info.contents": "O contido desta pantalla está controlado por servidores e mapas de terceiros que non son propiedade, operados nin supervisados ​​por Mojang Studios ou Microsoft.\n\nManéxao con coidado! Teña sempre coidado ao seguir as ligazóns e nunca regale a súa información persoal, incluídos os datos de inicio de sesión.\n\nSe esta pantalla che impide xogar, tamén podes desconectarte do servidor actual usando o botón de abaixo.",
+  "menu.custom_screen_info.disconnect": "Xanela personalizada rexeitada",
+  "menu.custom_screen_info.title": "Nota sobre xanelas personalizadas",
+  "menu.custom_screen_info.tooltip": "Esa é unha xanela personalizada. Clic aquí para saber máis."
 }

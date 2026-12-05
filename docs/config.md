@@ -1,6 +1,6 @@
 # Config: `vbparity-common.toml`
 
-Every switch, generated from the code (479 switches). Unless the table says otherwise, a switch defaults to
+Every switch, generated from the code (484 switches). Unless the table says otherwise, a switch defaults to
 `true`: exactly like the current game. Set one to `false` to keep 1.21.1 behaviour for that part.
 Sections are the TOML tables.
 
@@ -563,3 +563,8 @@ Sections are the TOML tables.
 | `native_fixed_biome_locate_y` | `true` | /locate biome in a single-biome world clamps the reported height to the build range, as in the current game. |
 | `native_charged_projectile_contents` | `true` | Loot functions that set a crossbow's charged projectiles drop empty stacks (at most 1024 kept), as in the current game. |
 | `native_flat_layer_block` | `true` | A superflat layer must name an existing block, as in the current game (1.21.1 turned a missing or unknown block into air). |
+| `native_object_text_render` | `true` | Object text components draw inline like the current game: an atlas sprite or a player head (with its hat layer) at glyph size, in place of their fallback text (client). |
+| `native_resource_or_id_arguments` | `true` | Loot table, item modifier, predicate and dialog arguments read an id before inline data, and an unknown id fails while the command is parsed with "Can't find element", as in the current game. |
+| `native_suggestion_matching` | `true` | Command suggestions also match after each '/' of an id ("mine" finds story/mine_stone), as in the current game. |
+| `native_dragon_breath_power` | `true` | The dragon_breath particle has the current game's power option (dragon_breath{power:2}): it is kept in commands and area effect clouds and scales the particle's speed on clients with this add-on. |
+| `native_density_function_types` | `true` | A density function of the removed weird_scaled_sampler type fails to load from a world or server datapack, as in the current game. The game's own worldgen data and mods keep using it. |

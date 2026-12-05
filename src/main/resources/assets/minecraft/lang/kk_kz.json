@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Іздеу...",
   "gui.selectWorld.search": "Іздеу...",
   "manageServer.add.title": "Сервер қосу",
-  "manageServer.edit.title": "Сервер ақпарын өңдеу"
+  "manageServer.edit.title": "Сервер ақпарын өңдеу",
+  "argument.resource_or_id.no_such_element": "Элемент '%s' тіркелім '%s' ішінен табылмады",
+  "menu.custom_screen_info.button_narration": "Бұл жеке экран. Көбірек біл.",
+  "menu.custom_screen_info.contents": "Бұл экранның мазмұны Mojang Studios немесе Microsoft компанияларына тиесілі емес және олармен басқарылмайтын, қадағаланбайтын үшінші тарап серверлері мен карталары арқылы бекітіледі.\n\nСақ бол! Сілтемелерді ашқанда әрқашан абай бол және ешқашан жеке ақпаратыңмен, соның ішінде тіркелгіге кіру деректеріңмен бөліспе.\n\nЕгер бұл экран ойнауға кедергі келтірсе, төмендегі батырманы пайдаланып осы серверден шыға аласың.",
+  "menu.custom_screen_info.disconnect": "Жеке экран қабылданбады",
+  "menu.custom_screen_info.title": "Жеке экран туралы ескерту",
+  "menu.custom_screen_info.tooltip": "Бұл жеке экран. Көбірек білейін десең мұнда бас."
 }

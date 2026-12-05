@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Quaere...",
   "gui.selectWorld.search": "Quaere...",
   "manageServer.add.title": "Adde moderatrum",
-  "manageServer.edit.title": "Muta informationem moderatri"
+  "manageServer.edit.title": "Muta informationem moderatri",
+  "argument.resource_or_id.no_such_element": "Elementum '%s' in monumento '%s' invenire non potest",
+  "menu.custom_screen_info.button_narration": "Hoc est simulacrum consuetudinis. Disce plus.",
+  "menu.custom_screen_info.contents": "Hoc simulacrum moderatris mundisque partium tertiarum regitur, quae nec a Mojang Studios nec a Microsoft possidentur, administrantur, vel moderantur.\n\nCaute utendum est! Cave semper cum ligamina sequeris, nec umquam notitias personales, velut ad aditum utiles, praebueris.\n\nSi hoc simulacrum te impedit ne ludas, etiam premendum infra invenies quo exire potes a moderatro.",
+  "menu.custom_screen_info.disconnect": "Simulacrum consuetudinis reiectum est",
+  "menu.custom_screen_info.title": "Nota de simulacris consuetudinis",
+  "menu.custom_screen_info.tooltip": "Hoc est simulacrum consuetudinis. Ice hic ut plus discas."
 }

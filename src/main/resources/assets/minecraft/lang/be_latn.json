@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Pošuk…",
   "gui.selectWorld.search": "Pošuk…",
   "manageServer.add.title": "Dadać siervier",
-  "manageServer.edit.title": "Redahavać zviestki sierviera"
+  "manageServer.edit.title": "Redahavać zviestki sierviera",
+  "argument.resource_or_id.no_such_element": "Niemahčyma znajsci elemient «%s» u rejestry «%s»",
+  "menu.custom_screen_info.button_narration": "Heta karystalnicki ekran. Daviedacca bolš.",
+  "menu.custom_screen_info.contents": "Zmiesciva hetaha ekrana kantralujecca staronnimi siervierami i mapami, jakija nie znachodziacca pad kiravanniem, nahladam ci va ŭłasnasci Mojang Studios abo Microsoft.\n\nBudźcie asciarožnymi! Zaŭždy praviarajcie biaspiečnasć spasyłak i nie dzialiciesia svaimi asabistymi zviestkami, uklučajučy ŭlikovyja danyja.\n\nKali hety ekran nie dazvalaje vam praciahnuć hulniu, vy možacie adłučycca ad sierviera, nacisnuŭšy knopku ŭnizie.",
+  "menu.custom_screen_info.disconnect": "Karystalnicki ekran adchileny",
+  "menu.custom_screen_info.title": "Zaŭvaha pra karystalnickija ekrany",
+  "menu.custom_screen_info.tooltip": "Heta karystalnicki ekran. Nacisnicie, kab daviedacca bolš."
 }

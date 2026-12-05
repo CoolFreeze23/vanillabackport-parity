@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Hae...",
   "gui.selectWorld.search": "Hae...",
   "manageServer.add.title": "Lisää palvelin",
-  "manageServer.edit.title": "Muokkaa palvelimen tietoja"
+  "manageServer.edit.title": "Muokkaa palvelimen tietoja",
+  "argument.resource_or_id.no_such_element": "Elementtiä '%s' ei löydy rekisteristä '%s'",
+  "menu.custom_screen_info.button_narration": "Tämä on mukautettu ruutu. Lue lisää.",
+  "menu.custom_screen_info.contents": "Tämän ruudun sisältöä hallinnoivat kolmannen osapuolen palvelimet ja kartat, joita Mojang Studios tai Microsoft ei omista, käytä tai valvo.\n\nKäytä varoen! Ole aina varovainen klikatessasi linkkejä, äläkä koskaan anna henkilökohtaisia tietojasi, kuten käyttäjätunnuksia ja salasanoja.\n\nJos tämä ruutu estää sinua pelaamasta, voit myös poistua nykyiseltä palvelimelta käyttämällä alla olevaa nappia.",
+  "menu.custom_screen_info.disconnect": "Mukautettu ruutu hylätty",
+  "menu.custom_screen_info.title": "Huomautus mukautetuista ruuduista",
+  "menu.custom_screen_info.tooltip": "Tämä on mukautettu ruutu. Klikkaa tästä saadaksesi lisätietoa."
 }

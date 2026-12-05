@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Serĉi…",
   "gui.selectWorld.search": "Serĉi…",
   "manageServer.add.title": "Aldoni servilon",
-  "manageServer.edit.title": "Redakti servilajn informojn"
+  "manageServer.edit.title": "Redakti servilajn informojn",
+  "argument.resource_or_id.no_such_element": "La elemento «%s» ne troveblas en la registrejo «%s»",
+  "menu.custom_screen_info.button_narration": "Ĉi tio estas agordita fenestro. Ekscii pli.",
+  "menu.custom_screen_info.contents": "La enhavo de ĉi tiu fenestro estas regata de eksteraj liverantoj kaj mapoj, kiuj ne estas havataj, operaciataj nek superrigardataj de Mojang Studios aŭ Microsoft. \n\nGardu vin! Ĉiam alklaku ligilojn singarde kaj neniam komuniku viajn personajn informojn, inkluzive la ensalutajn.\n\nSe ĉi tiu fenestro malebligas al vi ludi, vi povas ankaŭ malkonektiĝi de la servilo per la ĉi-suba butono.",
+  "menu.custom_screen_info.disconnect": "Agordita fenestro estas malakceptita",
+  "menu.custom_screen_info.title": "Noto pri agorditaj fenestroj",
+  "menu.custom_screen_info.tooltip": "Ĉi tio estas agordita fenestro. Alklaku ĉi tie por ekscii pli."
 }

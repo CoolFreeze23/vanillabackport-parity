@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Seek...",
   "gui.selectWorld.search": "Seek...",
   "manageServer.add.title": "Eke Webthew",
-  "manageServer.edit.title": "Tweak Webthew Ken"
+  "manageServer.edit.title": "Tweak Webthew Ken",
+  "argument.resource_or_id.no_such_element": "Can't find shaft '%s' in tell '%s'",
+  "menu.custom_screen_info.button_narration": "This is a bespoke shirm. Learn more.",
+  "menu.custom_screen_info.contents": "The inholdings of this shirm are steered by third-group webthews and drafts that are not owned, run, or overseen by Mojang Studios or Microsoft.\n\nHandle with care! Always be careful when following links and never give away your leedy lore, inning login insights.\n\nIf this shirm forestalls you from playing, you can also unbind from the anward webthew by brooking the key below.",
+  "menu.custom_screen_info.disconnect": "Bespoke shirm forqueathed",
+  "menu.custom_screen_info.title": "Heed about bespoke shirms",
+  "menu.custom_screen_info.tooltip": "This is a bespoke shirm. Click here to learn more."
 }

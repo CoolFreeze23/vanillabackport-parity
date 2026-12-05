@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "尋⋯",
   "gui.selectWorld.search": "尋⋯",
   "manageServer.add.title": "添伺服器",
-  "manageServer.edit.title": "更伺服器之訊"
+  "manageServer.edit.title": "更伺服器之訊",
+  "argument.resource_or_id.no_such_element": "尋元「%2$s」於名簿「%1$s」未成",
+  "menu.custom_screen_info.button_narration": "此自定幕也。博聞之。",
+  "menu.custom_screen_info.contents": "是幕之物，因於外黨、輿圖，而非魔贊所有，微軟所司。\n\n惕哉！擊鏈以愼，毋洩私情，毋曝戶簿。\n\n苟阻子往戲，可斷連以下鈕。",
+  "menu.custom_screen_info.disconnect": "既拒自定幕",
+  "menu.custom_screen_info.title": "自定幕之註",
+  "menu.custom_screen_info.tooltip": "此自定幕也。擊此以博聞之。"
 }

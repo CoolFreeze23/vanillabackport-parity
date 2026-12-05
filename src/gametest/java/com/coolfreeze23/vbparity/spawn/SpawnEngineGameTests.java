@@ -11,10 +11,12 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
@@ -247,16 +249,35 @@ public class SpawnEngineGameTests {
 
     // ---------------------------------------------------------------- SPAWN-13
 
-    private static ZombieVillager convert(GameTestHelper helper) {
+    /** The marked helmet the villager wears, so a helmet the conversion rolls itself never counts as the villager's. */
+    private static ItemStack markedHelmet() {
+        ItemStack helmet = new ItemStack(Items.LEATHER_HELMET);
+        helmet.set(DataComponents.CUSTOM_NAME, Component.literal("villager helmet"));
+        return helmet;
+    }
+
+    private static boolean isMarkedHelmet(ItemStack stack) {
+        return ItemStack.isSameItemSameComponents(stack, markedHelmet());
+    }
+
+    /**
+     * Converts a named villager wearing the marked helmet and returns the zombie villager made from it, found by its
+     * name (conversion keeps the custom name), after clearing any other zombie villager from the area.
+     */
+    private static ZombieVillager convert(GameTestHelper helper, String name) {
         ServerLevel level = helper.getLevel();
+        AABB area = new AABB(helper.absolutePos(new BlockPos(2, 2, 2))).inflate(4.0);
+        level.getEntitiesOfClass(ZombieVillager.class, area).forEach(Entity::discard);
         Villager villager = helper.spawn(EntityType.VILLAGER, new BlockPos(2, 2, 2));
-        villager.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+        villager.setCustomName(Component.literal(name));
+        villager.setItemSlot(EquipmentSlot.HEAD, markedHelmet());
         villager.setDropChance(EquipmentSlot.HEAD, 0.5F);
         Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
         withDifficulty(level.getServer(), Difficulty.HARD, () -> zombie.killedEntity(level, villager));
         zombie.discard();
-        List<ZombieVillager> converted = level.getEntitiesOfClass(ZombieVillager.class, new AABB(helper.absolutePos(new BlockPos(2, 2, 2))).inflate(1.5));
-        check(converted.size() == 1, "test setup: expected one converted zombie villager, found " + converted.size());
+        List<ZombieVillager> converted = level.getEntitiesOfClass(ZombieVillager.class, area,
+            zv -> zv.getCustomName() != null && name.equals(zv.getCustomName().getString()));
+        check(converted.size() == 1, "test setup: expected one zombie villager converted from " + name + ", found " + converted.size());
         return converted.get(0);
     }
 
@@ -266,8 +287,8 @@ public class SpawnEngineGameTests {
      */
     @GameTest(template = T)
     public static void spawn_zombie_villager_conversion_no_equipment_roll(GameTestHelper helper) {
-        ZombieVillager zv = withSwitch(ParityConfig.NATIVE_ZOMBIE_VILLAGER_CONVERSION, true, () -> convert(helper));
-        check(zv.getItemBySlot(EquipmentSlot.HEAD).is(Items.LEATHER_HELMET), "the villager's helmet was not kept: " + zv.getItemBySlot(EquipmentSlot.HEAD));
+        ZombieVillager zv = withSwitch(ParityConfig.NATIVE_ZOMBIE_VILLAGER_CONVERSION, true, () -> convert(helper, "native conversion"));
+        check(isMarkedHelmet(zv.getItemBySlot(EquipmentSlot.HEAD)), "the villager's helmet was not kept: " + zv.getItemBySlot(EquipmentSlot.HEAD));
         check(zv.canPickUpLoot(), "a converted zombie villager cannot pick up loot (native keeps the villager's true)");
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (slot != EquipmentSlot.HEAD) {
@@ -275,8 +296,8 @@ public class SpawnEngineGameTests {
             }
         }
         zv.discard();
-        ZombieVillager old = withSwitch(ParityConfig.NATIVE_ZOMBIE_VILLAGER_CONVERSION, false, () -> convert(helper));
-        check(!old.getItemBySlot(EquipmentSlot.HEAD).is(Items.LEATHER_HELMET), "switch off: 1.21.1 conversion should drop the villager's inventory");
+        ZombieVillager old = withSwitch(ParityConfig.NATIVE_ZOMBIE_VILLAGER_CONVERSION, false, () -> convert(helper, "1.21.1 conversion"));
+        check(!isMarkedHelmet(old.getItemBySlot(EquipmentSlot.HEAD)), "switch off: 1.21.1 conversion should drop the villager's inventory");
         old.discard();
         helper.succeed();
     }

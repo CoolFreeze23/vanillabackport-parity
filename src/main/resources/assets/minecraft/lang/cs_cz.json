@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Hledat…",
   "gui.selectWorld.search": "Hledat…",
   "manageServer.add.title": "Přidat server",
-  "manageServer.edit.title": "Upravit informace o serveru"
+  "manageServer.edit.title": "Upravit informace o serveru",
+  "argument.resource_or_id.no_such_element": "Nelze najít prvek „%s“ v registru „%s“",
+  "menu.custom_screen_info.button_narration": "Toto je přizpůsobená obrazovka. Podrobnosti.",
+  "menu.custom_screen_info.contents": "Obsah této obrazovky je řízen servery a mapami třetích stran, které společnost Mojang Studios ani Microsoft nevlastní, neprovozují a ani na ně nedohlížejí.\n\nZacházej s nimi opatrně! Při sledování odkazů se měj vždy na pozoru a nikdy neprozrazuj své osobní údaje, včetně přihlašovacích údajů.\n\nPokud ti tato obrazovka brání v hraní, můžeš se od aktuálního serveru odpojit pomocí níže uvedeného tlačítka.",
+  "menu.custom_screen_info.disconnect": "Vlastní obrazovka odmítnuta",
+  "menu.custom_screen_info.title": "Poznámka k vlastním obrazovkám",
+  "menu.custom_screen_info.tooltip": "Toto je přizpůsobená obrazovka. Podrobnosti jsou zde."
 }

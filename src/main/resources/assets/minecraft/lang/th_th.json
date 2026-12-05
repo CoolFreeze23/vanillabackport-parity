@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "ค้นหา...",
   "gui.selectWorld.search": "ค้นหา...",
   "manageServer.add.title": "เพิ่มเซิร์ฟเวอร์",
-  "manageServer.edit.title": "แก้ไขข้อมูลเซิร์ฟเวอร์"
+  "manageServer.edit.title": "แก้ไขข้อมูลเซิร์ฟเวอร์",
+  "argument.resource_or_id.no_such_element": "ไม่พบองค์ประกอบ '%s' ในรีจิสทรี '%s'",
+  "menu.custom_screen_info.button_narration": "นี่คือหน้าจอแบบกำหนดเอง เรียนรู้เพิ่มเติม",
+  "menu.custom_screen_info.contents": "เนื้อหาของหน้าจอนี้ถูกควบคุมโดยเซิร์ฟเวอร์และแมปของบุคคลที่สาม ซึ่ง Mojang Studios หรือ Microsoft ไม่ได้เป็นเจ้าของ ดำเนินการ หรือกำกับดูแล\n\nโปรดใช้งานด้วยความระมัดระวัง! ระมัดระวังอยู่เสมอเมื่อกดไปที่ลิงก์ใด ๆ และอย่าเปิดเผยข้อมูลส่วนตัวของคุณ รวมถึงรายละเอียดการเข้าสู่ระบบด้วย\n\nหากหน้าจอนี้ขัดขวางการเล่นเกมของคุณ สามารถตัดการเชื่อมต่อจากเซิร์ฟเวอร์ปัจจุบันได้โดยใช้ปุ่มด้านล่าง",
+  "menu.custom_screen_info.disconnect": "หน้าจอแบบกำหนดเองถูกปฏิเสธ",
+  "menu.custom_screen_info.title": "หมายเหตุเกี่ยวกับหน้าจอแบบกำหนดเอง",
+  "menu.custom_screen_info.tooltip": "นี่คือหน้าจอแบบกำหนดเอง คลิกที่นี่เพื่อเรียนรู้เพิ่มเติม"
 }

@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Поиск...",
   "gui.selectWorld.search": "Поиск...",
   "manageServer.add.title": "Добавление сервера",
-  "manageServer.edit.title": "Информация о сервере"
+  "manageServer.edit.title": "Информация о сервере",
+  "argument.resource_or_id.no_such_element": "Не удалось найти элемент «%s» в реестре «%s»",
+  "menu.custom_screen_info.button_narration": "Это пользовательский экран. Узнать больше.",
+  "menu.custom_screen_info.contents": "Содержимое этого экрана предоставляется сторонними серверами и картами, которые не принадлежат и не управляются Mojang Studios или Microsoft.\n\nБудьте осторожны! Внимательно переходите по ссылкам и не разглашайте свои личные данные (логины, пароли и т. п.).\n\nЕсли этот экран не даёт вам играть, вы также можете отключиться от текущего сервера, нажав на кнопку ниже.",
+  "menu.custom_screen_info.disconnect": "Пользовательский экран отклонён",
+  "menu.custom_screen_info.title": "Информация о пользовательских экранах",
+  "menu.custom_screen_info.tooltip": "Это пользовательский экран. Нажмите, чтобы узнать больше."
 }

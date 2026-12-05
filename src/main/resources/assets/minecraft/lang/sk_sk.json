@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Hľadať...",
   "gui.selectWorld.search": "Hľadať...",
   "manageServer.add.title": "Pridať server",
-  "manageServer.edit.title": "Upraviť informácie o serveri"
+  "manageServer.edit.title": "Upraviť informácie o serveri",
+  "argument.resource_or_id.no_such_element": "Nepodarilo sa nájsť prvok \"%s\" v registri \"%s\"",
+  "menu.custom_screen_info.button_narration": "Toto je vlastná obrazovka. Zisti viac.",
+  "menu.custom_screen_info.contents": "Obsah tejto obrazovky je riadený servermi a mapami tretích strán, ktoré nevlastní, neprevádzkuje ani na ne nedohliada spoločnosť Mojang Studios ani Microsoft.\n\nZaobchádzaj s ním opatrne! Pri otváraní odkazov si zachovaj ostražitosť a nikdy neodovzdávaj svoje súkromné informácie, vrátane prihlasovacích údajov.\n\nAk ti táto obrazovka bráni v hraní, môžeš sa od servera odpojiť pomocou tlačidla nižšie.",
+  "menu.custom_screen_info.disconnect": "Vlastná obrazovka odmietnutá",
+  "menu.custom_screen_info.title": "Poznámka k vlastným obrazovkám",
+  "menu.custom_screen_info.tooltip": "Toto je vlastná obrazovka. Kliknutím sem sa dozvieš viac."
 }

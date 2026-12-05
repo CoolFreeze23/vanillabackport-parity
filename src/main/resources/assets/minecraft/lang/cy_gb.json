@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Chwilio...",
   "gui.selectWorld.search": "Chwilio...",
   "manageServer.add.title": "Ychwanegu Gweinydd",
-  "manageServer.edit.title": "Golygu Manylion Gweinydd"
+  "manageServer.edit.title": "Golygu Manylion Gweinydd",
+  "argument.resource_or_id.no_such_element": "Methu canfod yr elfen '%s' yn y gofrestrfa '%s'",
+  "menu.custom_screen_info.button_narration": "Sgrin addasu yw hon. Dysgu mwy.",
+  "menu.custom_screen_info.contents": "Rheolir cynnwys y sgrin hon gan weinyddion a mapiau trydydd-parti nad ydynt eiddo Mojang Studios neu Microsoft ac nad ydynt yn cael eu gweithredu na'u goruchwylio gan Mojang Studios neu Microsoft.\n\nGofalwch! Byddwch yn ofalus bob amser pan ddilyn dolennau a byth yn rhoi i ffwrdd eich gwybodaeth personol, yn cynnwys manylion mewngofnodi.\n\nOs yw'r sgrin hon yn eich atal rhag chwarae, gallwch datgysylltu o'r gweinydd cyfredol hefyd trwy defnyddio'r botwm isod.",
+  "menu.custom_screen_info.disconnect": "Gwrthodwyd sgrin addasu",
+  "menu.custom_screen_info.title": "Nodyn am sgriniau addasu",
+  "menu.custom_screen_info.tooltip": "Sgrin addasu yw hon. Cliciwch yma i ddysgu mwy."
 }

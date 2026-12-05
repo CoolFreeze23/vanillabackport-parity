@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Tìm kiếm...",
   "gui.selectWorld.search": "Tìm kiếm...",
   "manageServer.add.title": "Thêm máy chủ",
-  "manageServer.edit.title": "Chỉnh sửa thông tin máy chủ"
+  "manageServer.edit.title": "Chỉnh sửa thông tin máy chủ",
+  "argument.resource_or_id.no_such_element": "Không thể tìm thấy phần tử '%s' trong sổ đăng kí '%s'",
+  "menu.custom_screen_info.button_narration": "Đây là một màn hình tuỳ chỉnh. Tìm hiểu thêm.",
+  "menu.custom_screen_info.contents": "Nội dung của màn hình này được kiểm soát bởi máy chủ và bản đồ bên thứ ba không được sở hữu, điều hành hoặc giám sát bởi Mojang Studios hoặc Microsoft.\n\nHãy thận trọng! Luôn luôn cẩn thận khi đi theo liên kết và không bao giờ cung cấp thông tin cá nhân của bạn, bao gồm cả chi tiết đăng nhập.\n\nNếu màn hình này ngăn bạn chơi, bạn cũng có thể ngắt kết nối khỏi máy chủ hiện tại bằng cách sử dụng nút bên dưới.",
+  "menu.custom_screen_info.disconnect": "Màn hình tuỳ chỉnh bị từ chối",
+  "menu.custom_screen_info.title": "Lưu ý về màn hình tuỳ chỉnh",
+  "menu.custom_screen_info.tooltip": "Đây là một màn hình tuỳ chỉnh. Nhấn vào đây để tìm hiểu thêm."
 }

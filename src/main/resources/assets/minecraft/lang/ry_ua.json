@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Глядати...",
   "gui.selectWorld.search": "Гляданя...",
   "manageServer.add.title": "Додати сервер",
-  "manageServer.edit.title": "Управити інфо за сервер"
+  "manageServer.edit.title": "Управити інфо за сервер",
+  "argument.resource_or_id.no_such_element": "Не дало ся найти елемент '%s' у реєстрови '%s'",
+  "menu.custom_screen_info.button_narration": "Исе хосновачськый екран. Май подробно.",
+  "menu.custom_screen_info.contents": "Содержай сього екрана є контролованый вонкашньыма серверами тай мапами, котрі не суть властнині, справовані вадь перевірьовані Mojang Studios вадь Microsoft.\n\nМирькуйте на тото! Уважайте, кой переходжуєте через удкликованя тай ниґда ся не діліть вашов персоналнов інформаційов, найме податками лоґіну.\n\nКидь сись екран вам не дає бавити, годни сьте ся удкапчати з сього сервера хоснувучи исі спудні ґомбикы.",
+  "menu.custom_screen_info.disconnect": "Хосновачськый екран удхыленый",
+  "menu.custom_screen_info.title": "Зазначка за хосновачські екраны",
+  "menu.custom_screen_info.tooltip": "Исе хосновачськый екран. Клопкніть туй, убы ся дузнати бульше."
 }

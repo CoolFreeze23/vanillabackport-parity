@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Xiktēmo...",
   "gui.selectWorld.search": "Xiktēmo...",
   "manageServer.add.title": "Xikpīwi mekatlapalēwīlli",
-  "manageServer.edit.title": "Mekatlapalēwīltlayōlmelāwalistli"
+  "manageServer.edit.title": "Mekatlapalēwīltlayōlmelāwalistli",
+  "argument.resource_or_id.no_such_element": "Axweli kiahsi elementoh \"%s\" tlahkwilolisihtik \"%s\"",
+  "menu.custom_screen_info.button_narration": "Inīn sē tlayankwīkachihchīwalli pantayah. Achiyok ximomachti.",
+  "menu.custom_screen_info.contents": "Tlemmach tlen inīn pantayah moihmati īpanpa mekatlapalēwīlli īwān tlālīxnēskāyōtl inīnāxkā yahwān-tlen-ēyi, amō īāxkā Mojang Studios axnō Microsoft, axnō kitlamachia noso kiīxpiya.\n\n¡Xiīxmoketsa! Ximomokwitlawi kēmmān tiktikwīnis tlasālōlli īwān axkēmmān titēmakas motōkahtlayōlmelāwalis, axnō mokwēntahpēwāltilistlahtōlpōwal.\n\nTlān ni pantayah mitstsakwilia timāwiltīs, nō weli tikīsa ni mekatlapalēwīlli īka ni boton tlatsīntlan.",
+  "menu.custom_screen_info.disconnect": "Kiixtowetsoh tlayankwīkachihchīwalli pantayah",
+  "menu.custom_screen_info.title": "Tlahkwilōlli īka tlayankwīkachihchīwalli pantayah",
+  "menu.custom_screen_info.tooltip": "Inīn sē tlayankwīkachihchīwalli pantayah. Xitlatikwīni nikān inik achiyok ximomachti."
 }

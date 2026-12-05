@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Otsi...",
   "gui.selectWorld.search": "Otsi...",
   "manageServer.add.title": "Lisa server",
-  "manageServer.edit.title": "Muuda serveri infot"
+  "manageServer.edit.title": "Muuda serveri infot",
+  "argument.resource_or_id.no_such_element": "Elementi \"%s\" ei leitud registrist \"%s\"",
+  "menu.custom_screen_info.button_narration": "See on kohandatud kuva. Loe lisaks.",
+  "menu.custom_screen_info.contents": "Selle kuva sisu juhivad kolmandate osapoolte serverid ja mängumaailmad, mis ei kuulu Mojang Studiosile ega Microsoftile, pole nende hallatud ega üle vaadatud.\n\nOle ettevaatlik! Kontrolli linke hoolikalt ja ära kunagi avalda enda isiklikku teavet, sealhulgas sisselogimisandmeid.\n\nKui see kuva takistab sul mängimist, võid alloleva nupuga serverist lahkuda.",
+  "menu.custom_screen_info.disconnect": "Kohandatud kuva tagasilükatud",
+  "menu.custom_screen_info.title": "Märkus kohandatud kuvade kohta",
+  "menu.custom_screen_info.tooltip": "See on kohandatud kuva. Klõpsa, et lugeda lisaks."
 }

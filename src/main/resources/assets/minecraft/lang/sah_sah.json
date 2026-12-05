@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Көрдөөһүн...",
   "gui.selectWorld.search": "Көрдүүбүт...",
   "manageServer.add.title": "Сервер нэмэх",
-  "manageServer.edit.title": "Сервер туһунан"
+  "manageServer.edit.title": "Сервер туһунан",
+  "argument.resource_or_id.no_such_element": "'%s' реестрга '%s' элемены сатаан булбатыбыт",
+  "menu.custom_screen_info.button_narration": "Бу пользовательскай экран. Эбии ааҕыы.",
+  "menu.custom_screen_info.contents": "Бу экран содержимая үһүс сирэйдэринэн хонтуруолланар; Mojang Studios, Microsoft эппиэтнэһи кинилэр тустарынан ылбат.\n\nСэрэхтээх буол! Араас-араас сыылкаларынан кииримэ; логиҥҥын, парольгун, бэйэн тускунан информацияҕын кимиэхэ даҕаны тиэрдимэ. \n\nБу экран быыһыттан сатаан оонньообот буоллаххына, чугас баар кунуопканы баттаа, сервертан тахсыан.",
+  "menu.custom_screen_info.disconnect": "Custom screen rejected",
+  "menu.custom_screen_info.title": "Note about custom screens",
+  "menu.custom_screen_info.tooltip": "Бу пользовательскай экран. Эбии ааҕаары, манна баттаа."
 }

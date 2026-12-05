@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Ara...",
   "gui.selectWorld.search": "Ara...",
   "manageServer.add.title": "Sunucu Ekle",
-  "manageServer.edit.title": "Sunucu Bilgilerini Düzenle"
+  "manageServer.edit.title": "Sunucu Bilgilerini Düzenle",
+  "argument.resource_or_id.no_such_element": "'%2$s' kaydında '%1$s' ögesi bulunamadı",
+  "menu.custom_screen_info.button_narration": "Bu bir özel ekran. Daha fazla öğren.",
+  "menu.custom_screen_info.contents": "Bu ekranın içerikleri Mojang Studios veya Microsoft tarafından sahip olunmayan, gözetilmeyen ve yürütülmeyen üçüncü taraf sunucular veya haritalar tarafından kontrol edilmektedir.\n\nBağlantılara tıklarken dikkatli olun ve kişisel verilerinizi, giriş detaylarınız dâhil, asla vermeyin.\n\nEğer bu ekran oynamanızı engelliyorsa aşağıdaki düğme ile sunucudan bağlantınızı kesebilirsiniz.",
+  "menu.custom_screen_info.disconnect": "Özel ekran reddedildi",
+  "menu.custom_screen_info.title": "Özel ekranlarla ilgili not",
+  "menu.custom_screen_info.tooltip": "Bu özel bir ekran. Daha fazla bilgi için tıklayın."
 }

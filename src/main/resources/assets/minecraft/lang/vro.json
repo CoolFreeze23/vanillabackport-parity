@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Otsiq...",
   "gui.selectWorld.search": "Otsiq...",
   "manageServer.add.title": "Panõq server manoq",
-  "manageServer.edit.title": "Muudaq serveri teedüst"
+  "manageServer.edit.title": "Muudaq serveri teedüst",
+  "argument.resource_or_id.no_such_element": "Ei lövväq silti '%s' miä olnuq tüüp '%s'",
+  "menu.custom_screen_info.button_narration": "See on kohandatud kuva. Loe lisaks.",
+  "menu.custom_screen_info.contents": "Seo kuva sisso kontrolvaq kolmandaq osapoolõ serveriq ja maailmaq, miä ei olõ Mojang Studio egä Microsofti umaq, näide kontrollit egä üle kaet.\n\nKaeq ette! Kontrolliq linkõ ja kunagi är saatku hindä isiklikku teedüst, säälhulgan sisselogimisandmiid.\n\nKu seo kuva sekäs su mängmist, saat seo nupiga serverist vallalõ ühendäq.",
+  "menu.custom_screen_info.disconnect": "Kohandatud kuva tagasilükatud",
+  "menu.custom_screen_info.title": "Märkus kohandatud kuvade kohta",
+  "menu.custom_screen_info.tooltip": "See on kohandatud kuva. Klõpsa, et lugeda lisaks."
 }

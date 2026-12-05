@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Soek...",
   "gui.selectWorld.search": "Search...",
   "manageServer.add.title": "Add Server",
-  "manageServer.edit.title": "Edit Server Info"
+  "manageServer.edit.title": "Edit Server Info",
+  "argument.resource_or_id.no_such_element": "Kan nie element '%s' in register '%s' vind nie",
+  "menu.custom_screen_info.button_narration": "Dit is ’n pasgemaakte skerm. Leer meer.",
+  "menu.custom_screen_info.contents": "Die inhoud van hierdie skerm word beheer deur derdeparty-bedieners en kaarte wat nie deur Mojang Studios of Microsoft besit, bedryf of toesig gehou word nie.\n\nWees versigtig! Wees altyd versigtig wanneer jy skakels volg en moenie jou persoonlike inligting, insluitend aanmeldbesonderhede, aan iemand gee nie.\n\nAs hierdie skerm jou keer om te speel, kan jy ook van die bediener ontkoppel deur die knoppie hieronder te gebruik.",
+  "menu.custom_screen_info.disconnect": "Pasgemaakte skerm verwerp",
+  "menu.custom_screen_info.title": "Nota oor Pasgemaakte Skerms",
+  "menu.custom_screen_info.tooltip": "Dit is 'n pasgemaakte skerm. Klik hier om meer te leer."
 }

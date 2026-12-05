@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "بحث...",
   "gui.selectWorld.search": "بحث...",
   "manageServer.add.title": "إضافة خادم",
-  "manageServer.edit.title": "تعديل معلومات الخادم"
+  "manageServer.edit.title": "تعديل معلومات الخادم",
+  "argument.resource_or_id.no_such_element": "لا يوجد عنصر '%s' من النوع '%s'",
+  "menu.custom_screen_info.button_narration": "هذه شاشة مخصصة. اعرف المزيد.",
+  "menu.custom_screen_info.contents": "محتويات هذه الشاشة يتم التحكم فيها من قِبل سيرفرات و خرائط تابعة لجهات خارجية، ولا تملكها أو تديرها أو تُشرف عليها Mojang Studios أو Microsoft.\n\nتعامل معها بحذر! كن دائمًا حذرًا عند الضغط على الروابط ولا تشارك معلوماتك الشخصية، بما في ذلك بيانات تسجيل الدخول.\n\nإذا منعتك هذه الشاشة من اللعب، يمكنك أيضًا قطع الاتصال بالسرفر الحالي باستخدام الزر في الأسفل.\n",
+  "menu.custom_screen_info.disconnect": "تم رفض الشاشة المخصصة",
+  "menu.custom_screen_info.title": "ملاحظة حول الشاشات المخصصة",
+  "menu.custom_screen_info.tooltip": "هذه شاشة مخصصة. انقر هنا لمعرفة المزيد."
 }

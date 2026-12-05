@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "ძიება...",
   "gui.selectWorld.search": "ძიება...",
   "manageServer.add.title": "სერვერის დამატება",
-  "manageServer.edit.title": "სერვერის ცნობების ჩასწორება"
+  "manageServer.edit.title": "სერვერის ცნობების ჩასწორება",
+  "argument.resource_or_id.no_such_element": "ვერ მოიძებნა ელემენტი „%s“ რეესტრში „%s“",
+  "menu.custom_screen_info.button_narration": "ეს არის სამომხმარებლო ფანჯარა. მეტის გაგება.",
+  "menu.custom_screen_info.contents": "ამ გამოსახულების კონტენტს მართავენ უცხო სერვერები და რუკები, რომლებიც არ ეკუთვნის Mojang Studios-ს ან Microsoft-ს და არ იმართება ან კონტროლდება მათ მიერ.\n\nფრთხილად იმოქმედეთ! ბმულებზე გადასვლისას ყოველთვის იფრთხილეთ და არასდროს გაავრცელოთ პირადი ინფორმაცია, მათ შორის ავტორიზაციის მონაცემები.\n\nთუ ეს გამოსახულება თამაშში ხელს გიშლით, შეგიძლიათ სერვერიდან გაითიშოთ ქვემოთ მოცემული ღილაკით.",
+  "menu.custom_screen_info.disconnect": "სამომხმარებლო ფანჯარა გათიშულია",
+  "menu.custom_screen_info.title": "შენიშვნა სამომხმარებლო ფანჯრის შესახებ",
+  "menu.custom_screen_info.tooltip": "ეს არის სამომხმარებლო ფანჯარა. დააწკაპეთ აქ მეტის გასაგებად."
 }

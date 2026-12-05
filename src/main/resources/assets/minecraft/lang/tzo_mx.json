@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Sa'o...",
   "gui.selectWorld.search": "Sa'o...",
   "manageServer.add.title": "Kapo li servilore",
-  "manageServer.edit.title": "Jelo li yalelal servilore"
+  "manageServer.edit.title": "Jelo li yalelal servilore",
+  "argument.resource_or_id.no_such_element": "Mu xu' sta li elementoe ''%s'' ta ts'ib ''%s''",
+  "menu.custom_screen_info.button_narration": "Li'e ja' jun jelel pantaya. Mas chano.",
+  "menu.custom_screen_info.contents": "Li k'usitik te oyik li ta pantaya li'e ch-ak'batik smantaltakik yu'un servilortakik xchi'uk smapatakik yoxibaletik ti mu u'uninbilik, abtelanbilik o chabibilik yu'un Mojang Studios o Microsoft.\n\n¡Kuentaan! Bijan me k'alal chajam ts'akeletik xchi'uk mu'yuk o xavak' li yalelal akuxlejale, ja' tskap ek li yalelal slikesel akuentae.\n\nMi tspajesot ta tajinel li pantaya li'e, xu' xalok' ta servilor li'e ek xchi'uk li votone ta olon.",
+  "menu.custom_screen_info.disconnect": "Jelel pantaya p'ajbil",
+  "menu.custom_screen_info.title": "Ya'yejal ta venta jelel pantayaetik",
+  "menu.custom_screen_info.tooltip": "Li'e ja' jun jelel pantaya. Paso klik li'e sventa mas chachanvan."
 }

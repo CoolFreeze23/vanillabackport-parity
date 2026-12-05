@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Szukaj…",
   "gui.selectWorld.search": "Szukaj…",
   "manageServer.add.title": "Dodaj serwer",
-  "manageServer.edit.title": "Edytuj informacje o serwerze"
+  "manageServer.edit.title": "Edytuj informacje o serwerze",
+  "argument.resource_or_id.no_such_element": "Nie można znaleźć elementu „%s” w rejestrze „%s”",
+  "menu.custom_screen_info.button_narration": "To jest niestandardowy ekran. Dowiedz się więcej.",
+  "menu.custom_screen_info.contents": "Zawartość tego ekranu jest kontrolowana przez serwery i mapy stron trzecich, które nie należą do Mojang Studios ani Microsoftu, nie są przez nie obsługiwane ani nadzorowane.\n\nUważaj! Zawsze zachowuj ostrożność podczas otwierania linków i nigdy nie podawaj swoich danych osobowych, w tym danych logowania.\n\nJeśli ten ekran uniemożliwia Ci grę, możesz rozłączyć się z serwerem, używając przycisku poniżej.",
+  "menu.custom_screen_info.disconnect": "Odrzucono niestandardowy ekran",
+  "menu.custom_screen_info.title": "Uwaga dotycząca niestandardowych ekranów",
+  "menu.custom_screen_info.tooltip": "To jest niestandardowy ekran. Kliknij tutaj, aby dowiedzieć się więcej."
 }

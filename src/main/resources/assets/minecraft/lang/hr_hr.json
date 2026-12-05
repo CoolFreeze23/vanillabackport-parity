@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Pretraži...",
   "gui.selectWorld.search": "Pretraži...",
   "manageServer.add.title": "Dodaj poslužitelj",
-  "manageServer.edit.title": "Uredi podatke o poslužitelju"
+  "manageServer.edit.title": "Uredi podatke o poslužitelju",
+  "argument.resource_or_id.no_such_element": "Nije moguće pronaći element „%s“ u registru „%s“",
+  "menu.custom_screen_info.button_narration": "Ovo je prilagođeni zaslon. Više informacija.",
+  "menu.custom_screen_info.contents": "Sadržajem ovog zaslona upravljaju strani poslužitelji i mape koje Mojang Studios i Microsoft ne posjeduju, ne nadgledaju niti njima upravljaju.\n\nBudite oprezni! Pažljivo pristupajte otvaranju veza i nikad ne otkrivajte osobne informacije ni podatke za prijavu u Minecraft.\n\nAko zbog ovog zaslona ne možete pristupiti igri, prekinite vezu s poslužiteljem klikom na tipku u nastavku.",
+  "menu.custom_screen_info.disconnect": "Prilagođeni zaslon odbijen",
+  "menu.custom_screen_info.title": "Bilješka o prilagođenim zaslonima",
+  "menu.custom_screen_info.tooltip": "Ovo je prilagođeni zaslon. Pritisnite ovdje da saznate više."
 }

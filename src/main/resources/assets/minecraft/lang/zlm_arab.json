@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "چاري...",
   "gui.selectWorld.search": "چاري...",
   "manageServer.add.title": "تمبه ڤلاين",
-  "manageServer.edit.title": "سونتيڠ معلومت ڤلاين"
+  "manageServer.edit.title": "سونتيڠ معلومت ڤلاين",
+  "argument.resource_or_id.no_such_element": "تيدق داڤت منجومڤاٴي ايليمن '%s' دالم ڤندفترن '%s'",
+  "menu.custom_screen_info.button_narration": "Ini ialah skrin tersuai. Ketahui lebih lanjut.",
+  "menu.custom_screen_info.contents": "کاندوڠن سکرين اين دکاول اوليه ڤلاين دان ڤتا ڤيهق کتيݢ يڠ تيدق دميليقي⹁ دکنداليکن اتاو دأوسي اوليه موجڠ ستوديوس اتاو مايکروسوف‌ت.\n\nتاڠني دڠن برهاتي-هاتي! سنتياس برهاتي-هاتي اڤابيلا مڠيکوتي ڤاٴوتن دان جاڠن سکالي-کالي ممبريکن معلومت ڤريبادي اندا⹁ ترماسوق بوتيرن لوݢ ماسوق.\n\nجک سکرين اين مڠهالڠ اندا درڤد برماٴين⹁ اندا جوݢ بوليه مموتوسکن سامبوڠن درڤد ڤلاين سماس دڠن مڠݢوناکن بوتڠ دباوه.",
+  "menu.custom_screen_info.disconnect": "سکرين ترسواي دتولق",
+  "menu.custom_screen_info.title": "چاتتن تنتڠ سکرين ترسواي",
+  "menu.custom_screen_info.tooltip": "اين اياله سکرين ترسواي. کليک دسيني اونتوق مڠتاهوٴي لبيه لنجوت."
 }

@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Suchn …",
   "gui.selectWorld.search": "Suche …",
   "manageServer.add.title": "Server hinzufügen",
-  "manageServer.edit.title": "Serverinformationen bearbeiten"
+  "manageServer.edit.title": "Serverinformationen bearbeiten",
+  "argument.resource_or_id.no_such_element": "Element ‚%s‘ in Register ‚%s‘ nicht gefunden",
+  "menu.custom_screen_info.button_narration": "Dies ist ein benutzerdefiniertes Menü. Mehr erfahren.",
+  "menu.custom_screen_info.contents": "Die Inhalte dieses Fensters werden von Servern und Karten Dritter definiert, die Mojang Studios oder Microsoft weder gehören, noch von ihnen betrieben oder überwacht werden.\n\nSei vorsichtig! Lasse immer Vorsicht walten, wenn du Internetadressen folgst, und verrate niemals deine persönlichen Daten (wie deine Anmeldedaten).\n\nWenn dieses Fenster dich am Spielen hindert, kannst du deine Verbindung zum aktuellen Server auch über die untenstehende Schaltfläche trennen.",
+  "menu.custom_screen_info.disconnect": "Benutzerdefiniertes Menü abgelehnt",
+  "menu.custom_screen_info.title": "Hinweis zu benutzerdefinierten Menüs",
+  "menu.custom_screen_info.tooltip": "Dies ist ein benutzerdefiniertes Menü. Klicke hier, um mehr zu erfahren."
 }

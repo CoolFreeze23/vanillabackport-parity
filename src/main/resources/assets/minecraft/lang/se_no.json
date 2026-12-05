@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Oza...",
   "gui.selectWorld.search": "Oza...",
   "manageServer.add.title": "Lasit bálvvá",
-  "manageServer.edit.title": "Rievdat bálvvá dieđuid"
+  "manageServer.edit.title": "Rievdat bálvvá dieđuid",
+  "argument.resource_or_id.no_such_element": "Ii sáhte gávdnat \"%s\" oasi mii lea \"%s\" registtaris",
+  "menu.custom_screen_info.button_narration": "Dát lea sierra šearbma. Loga eanet.",
+  "menu.custom_screen_info.contents": "Dán šearpma sisdoallu lea heivehuvvon olgguldas bálvvaid ja máilmmiid bokte máid Mojang Studios dahje Microsoft eaba oamas, hálddaš, dahje bearráigeahča.\n\nLeage várrogas! Jurddaš dárkilit ovdal jus rabat čujuhusaid ja ale goassege atte iežat persovnnalaš dieđuid geasage, it sisačálihan dieđuidge.\n\nJus dát šearbma caggá du speallamis, de sáhtát dán bálvvas botket oktavuođa boaluin mii lea dás vuolil.",
+  "menu.custom_screen_info.disconnect": "Sierra šearbma hilgojuvvui",
+  "menu.custom_screen_info.title": "Fuomášupmi sierra šearpmain",
+  "menu.custom_screen_info.tooltip": "Dát lea sierraládje heivehuvvon šearbma. Loga eanet deaddimis dákko."
 }

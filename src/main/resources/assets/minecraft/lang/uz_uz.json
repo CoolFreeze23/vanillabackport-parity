@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Qidirish...",
   "gui.selectWorld.search": "Qidirish...",
   "manageServer.add.title": "Server qo'shish",
-  "manageServer.edit.title": "Server ma'lumotlarini tahrirlash"
+  "manageServer.edit.title": "Server ma'lumotlarini tahrirlash",
+  "argument.resource_or_id.no_such_element": "'%s' elementi '%s' reyestrida topilmadi",
+  "menu.custom_screen_info.button_narration": "Bu maxsus ekran. Batafsil.",
+  "menu.custom_screen_info.contents": "Ushbu ekrandagi kontent Mojang Studios yoki Microsoft'ga tegishli bo'lmagan, ular tomonidan boshqarilmaydigan va nazorat qilinmaydigan uchinchi tomon serverlari hamda xaritalari tomonidan boshqariladi.\n\nEhtiyot bo'ling! Havolalarga o'tishda doimo ehtiyot bo'ling va hech qachon shaxsiy ma'lumotlaringizni, jumladan, akkauntga kirish ma'lumotlarini begonalarga bermang.\n\nAgar ushbu ekran o'yinga xalaqit bersa, pastdagi tugma orqali joriy serverdan uzilishingiz mumkin.",
+  "menu.custom_screen_info.disconnect": "Maxsus ekran rad etildi",
+  "menu.custom_screen_info.title": "Maxsus ekranlar haqida eslatma",
+  "menu.custom_screen_info.tooltip": "Bu maxsus ekran. Batafsil ma'lumot uchun bu yerga bosing."
 }

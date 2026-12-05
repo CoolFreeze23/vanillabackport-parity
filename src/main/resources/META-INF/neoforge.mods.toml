@@ -211,3 +211,6 @@ config="vbparity.frender.mixins.json"
 
 [[mixins]]
 config="vbparity.fformats.mixins.json"
+
+[[mixins]]
+config="vbparity.rem.mixins.json"

@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Išči...",
   "gui.selectWorld.search": "Išči...",
   "manageServer.add.title": "Dodaj strežnik",
-  "manageServer.edit.title": "Uredi informacije strežnika"
+  "manageServer.edit.title": "Uredi informacije strežnika",
+  "argument.resource_or_id.no_such_element": "Ni mogoče najti elementa '%s' v registru '%s'",
+  "menu.custom_screen_info.button_narration": "To je okno po meri. Izvedi več.",
+  "menu.custom_screen_info.contents": "Vsebino tega zaslona nadzorujejo strežniki in zemljevidi tretjih oseb, ki niso v lasti, upravljanju ali nadzoru Mojang Studios ali Microsofta.\n\nRavnajte previdno! Pri sledenju povezavam bodite vedno previdni in nikoli ne razkrivajte svojih osebnih podatkov, vključno s podatki za prijavo.\n\nČe vam ta zaslon preprečuje igranje, se lahko s spodnjim gumbom tudi odklopite s trenutnega strežnika.",
+  "menu.custom_screen_info.disconnect": "Okno po meri zavrnjeno",
+  "menu.custom_screen_info.title": "Opomba o oknih po meri",
+  "menu.custom_screen_info.tooltip": "To je okno po meri. Pritisni tukaj da izveš več."
 }

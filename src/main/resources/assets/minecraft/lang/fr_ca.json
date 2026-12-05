@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Rechercher...",
   "gui.selectWorld.search": "Rechercher...",
   "manageServer.add.title": "Ajout d'un serveur",
-  "manageServer.edit.title": "Modification des informations du serveur"
+  "manageServer.edit.title": "Modification des informations du serveur",
+  "argument.resource_or_id.no_such_element": "Élément \"%s\" introuvable dans le registre \"%s\"",
+  "menu.custom_screen_info.button_narration": "Ceci est un écran personnalisé. En savoir plus.",
+  "menu.custom_screen_info.contents": "Le contenu de cet écran est contrôlé par des serveurs et des maps tiers qui ne sont pas détenus, gérés ou supervisés par Mojang Studios ou Microsoft.\n\nManipulez avec précaution! Faites toujours attention lorsque vous suivez des liens et ne révélez jamais vos informations personnelles, y compris les détails de votre authentification.\n\nSi cet écran vous empêche de jouer, vous pouvez également vous déconnecter du serveur actuel en utilisant le bouton ci-dessous.",
+  "menu.custom_screen_info.disconnect": "Écran personnalisé rejeté",
+  "menu.custom_screen_info.title": "Remarque à propos des écrans personnalisés",
+  "menu.custom_screen_info.tooltip": "Ceci est un écran personnalisé. Cliquez ici pour en savoir plus."
 }

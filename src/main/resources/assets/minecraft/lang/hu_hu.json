@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Keresés...",
   "gui.selectWorld.search": "Keresés...",
   "manageServer.add.title": "Szerver felvétele",
-  "manageServer.edit.title": "Szerver adatainak szerkesztése"
+  "manageServer.edit.title": "Szerver adatainak szerkesztése",
+  "argument.resource_or_id.no_such_element": "Nem található \"%s\" elem a \"%s\" jegyzékben",
+  "menu.custom_screen_info.button_narration": "Ez egy egyedi oldal. További információ.",
+  "menu.custom_screen_info.contents": "Ennek a menünek a tartalmát harmadik félhez tartozó szerverek vagy világok határozzák meg, amelyeket sem a Mojang Studios, sem a Microsoft nem birtokol, kezel vagy ellenőriz.\n\nLégy óvatos! Mindig ügyelj a biztonságra, amikor linkeket látogatsz meg, és soha ne add meg a személyes adataidat, beleértve a bejelentkezési adataidat.\n\nHa ettől a menütől nem tudsz tovább játszani, le is csatlakozhatsz erről a szerverről az alábbi gombbal.",
+  "menu.custom_screen_info.disconnect": "Egyedi oldal elutasítva",
+  "menu.custom_screen_info.title": "Megjegyzés az egyedi oldalakról",
+  "menu.custom_screen_info.tooltip": "Ez egy egyedi oldal. Kattints ide további információkért."
 }

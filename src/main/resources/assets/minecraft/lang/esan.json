@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Bûccâh...",
   "gui.selectWorld.search": "Bûccâh...",
   "manageServer.add.title": "Añadîh çerbidôh",
-  "manageServer.edit.title": "Editâh informaçión der çerbidôh"
+  "manageServer.edit.title": "Editâh informaçión der çerbidôh",
+  "argument.resource_or_id.no_such_element": "No se ha podido encontrar el elemento «%s» en el registro «%s».",
+  "menu.custom_screen_info.button_narration": "Êtto êh una pantaya perçonaliçá. Mâh informaçión.",
+  "menu.custom_screen_info.contents": "Er contenío de êtta pantaya êttá controlao por çerbidorê y mapâ de terçerô que no çon propiedá de Mohang Studiô ni de Microçôtt, ni êttán operáô ni çuperbiçáô ​​pôh eyô.\n\n¡Atençión! Ten cuidao al abrîh enlaçê y nunca compartâ tu informaçión perçonâh, incluyendo tû datô de iniçio de çeçión.\n\nÇi êtta pantaya te impide hugâh, puedê dêcconêttarte der çerbidôh uçando er botón de aquí abaho.",
+  "menu.custom_screen_info.disconnect": "Pantaya perçonaliçá rexaçá",
+  "menu.custom_screen_info.title": "Açerca de lâ pantayâ perçonaliçâh",
+  "menu.custom_screen_info.tooltip": "Êtto êh una pantaya perçonaliçá. Âh clîh aquí pa mâh informaçión."
 }

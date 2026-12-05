@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "جستجو...",
   "gui.selectWorld.search": "جستجو...",
   "manageServer.add.title": "اضافه کردن سرور",
-  "manageServer.edit.title": "ويرايش اطلاعات سرور"
+  "manageServer.edit.title": "ويرايش اطلاعات سرور",
+  "argument.resource_or_id.no_such_element": "نمی‌توان عنصر «%s» را در رجیستری «%s» پیدا کرد",
+  "menu.custom_screen_info.button_narration": "اين يک صفحه سفارشی است. بيشتر بدانيد.",
+  "menu.custom_screen_info.contents": "محتوای این صفحه توسط سرور و نقشه هایی کنترل می شود که شما به آن دسترسی ندارید. کنترل شده یا نظارت شده توسط استودیو موجانگ یا مایکروسافت\n\nبا احتیاط باشید! همیشه مراقب لینک هایی که دنبال میکنید باشید و هیچوقت اطلاعات شخصی خود مخصوصا اطلاعات ورودی خود را به اشتراک نگزارید.\n\nاگر این صفحه از بازی کردن شما ممانعت میکند می توانید با استفاده از دکمه پایین از سرور خارج شوید.",
+  "menu.custom_screen_info.disconnect": "صفحه شخصی سازی شده قبول نشد",
+  "menu.custom_screen_info.title": "نکته هایی در باره صفحه های سفارشی",
+  "menu.custom_screen_info.tooltip": "این یک صفحه سفارشی است. اینجا کلیک کنید تا بیشتر بدانید."
 }

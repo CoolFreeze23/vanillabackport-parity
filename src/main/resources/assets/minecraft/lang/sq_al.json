@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Kërko...",
   "gui.selectWorld.search": "Kërko...",
   "manageServer.add.title": "Shto server",
-  "manageServer.edit.title": "Modifikimi i informacionit të serverit"
+  "manageServer.edit.title": "Modifikimi i informacionit të serverit",
+  "argument.resource_or_id.no_such_element": "Nuk mund të gjej elementin \"%s\" në regjistrin \"%s\"",
+  "menu.custom_screen_info.button_narration": "Ky është një ekran i personalizuar. Mëso më shumë.",
+  "menu.custom_screen_info.contents": "Përmbajtja e këtij ekrani kontrollohet nga serverë dhe karta të palëve të treta që nuk janë pronësi, as nuk administrohen ose mbikëqyren nga Mojang Studios ose Microsoft.\n\nKujdes! Bëni gjithmonë kujdes kur ndiqni lidhjet dhe mos komunikoni kurrë informacione personale, duke përfshirë identifikuesit tuaj të hyrjes.\n\nNëse ky ekran ju pengon të luani, mund të largoheni nga serveri duke përdorur butonin më poshtë.",
+  "menu.custom_screen_info.disconnect": "Ekrani i personalizuar u refuzua",
+  "menu.custom_screen_info.title": "Shënim për ekranet e personalizuara",
+  "menu.custom_screen_info.tooltip": "Ky është një ekran i personalizuar. Klikoni këtu për të mësuar më shumë."
 }

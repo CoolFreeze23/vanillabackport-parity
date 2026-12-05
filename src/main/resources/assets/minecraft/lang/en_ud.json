@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "˙˙˙ɥɔɹɐǝS",
   "gui.selectWorld.search": "˙˙˙ɥɔɹɐǝS",
   "manageServer.add.title": "ɹǝʌɹǝS ppⱯ",
-  "manageServer.edit.title": "oɟuI ɹǝʌɹǝS ʇᴉpƎ"
+  "manageServer.edit.title": "oɟuI ɹǝʌɹǝS ʇᴉpƎ",
+  "argument.resource_or_id.no_such_element": ",%2$s, ʎɹʇsᴉᵷǝɹ uᴉ ,%1$s, ʇuǝɯǝꞁǝ puᴉɟ ʇ,uɐƆ",
+  "menu.custom_screen_info.button_narration": "More learn. Screen custom a is this.",
+  "menu.custom_screen_info.contents": "˙ʍoꞁǝq uoʇʇnq ǝɥʇ ᵷuᴉsn ʎq ɹǝʌɹǝs ʇuǝɹɹnɔ ǝɥʇ ɯoɹɟ ʇɔǝuuoɔsᴉp osꞁɐ uɐɔ noʎ 'ᵷuᴉʎɐꞁd ɯoɹɟ noʎ sʇuǝʌǝɹd uǝǝɹɔs sᴉɥʇ ɟI\n\n˙sꞁᴉɐʇǝp uᴉᵷoꞁ ᵷuᴉpnꞁɔuᴉ 'uoᴉʇɐɯɹoɟuᴉ ꞁɐuosɹǝd ɹnoʎ ʎɐʍɐ ǝʌᴉᵷ ɹǝʌǝu puɐ sʞuᴉꞁ ᵷuᴉʍoꞁꞁoɟ uǝɥʍ ꞁnɟǝɹɐɔ ǝq sʎɐʍꞁⱯ ¡ǝɹɐɔ ɥʇᴉʍ ǝꞁpuɐH\n\n˙ʇɟosoɹɔᴉW ɹo soᴉpnʇS ᵷuɐɾoW ʎq pǝsᴉʌɹǝdns ɹo pǝʇɐɹǝdo 'pǝuʍo ʇou ǝɹɐ ʇɐɥʇ sdɐɯ puɐ sɹǝʌɹǝs ʎʇɹɐd-pɹᴉɥʇ ʎq pǝꞁꞁoɹʇuoɔ ǝɹɐ uǝǝɹɔs sᴉɥʇ ɟo sʇuǝʇuoɔ ǝɥ⟘",
+  "menu.custom_screen_info.disconnect": "pǝʇɔǝɾǝɹ uǝǝɹɔs ɯoʇsnƆ",
+  "menu.custom_screen_info.title": "suǝǝɹɔs ɯoʇsnɔ ʇnoqɐ ǝʇoN",
+  "menu.custom_screen_info.tooltip": "˙ǝɹoɯ uɹɐǝꞁ oʇ ǝɹǝɥ ʞɔᴉꞁƆ ˙uǝǝɹɔs ɯoʇsnɔ ɐ sᴉ sᴉɥ⟘"
 }

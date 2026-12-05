@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "搜索…",
   "gui.selectWorld.search": "搜索…",
   "manageServer.add.title": "添加服务器",
-  "manageServer.edit.title": "编辑服务器信息"
+  "manageServer.edit.title": "编辑服务器信息",
+  "argument.resource_or_id.no_such_element": "无法在注册表“%2$s”中找到元素“%1$s”",
+  "menu.custom_screen_info.button_narration": "这是一个自定义屏幕。了解更多信息。",
+  "menu.custom_screen_info.contents": "此屏幕的内容由第三方服务器或地图控制，不由Mojang Studios或Microsoft拥有、运营和监督。\n\n请小心操作！点击链接时请务必谨慎，确保不要泄露你的个人信息，包括账号密码等。\n\n如果此屏幕阻止你继续，可以点击下方按钮与当前服务器断开连接。",
+  "menu.custom_screen_info.disconnect": "已拒绝自定义屏幕",
+  "menu.custom_screen_info.title": "关于自定义屏幕的说明",
+  "menu.custom_screen_info.tooltip": "这是一个自定义屏幕。点击此处了解更多信息。"
 }

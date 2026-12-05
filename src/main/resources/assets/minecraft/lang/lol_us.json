@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Surch...",
   "gui.selectWorld.search": "Surch...",
   "manageServer.add.title": "Ad Servur",
-  "manageServer.edit.title": "Chaenj Servr info"
+  "manageServer.edit.title": "Chaenj Servr info",
+  "argument.resource_or_id.no_such_element": "Kant find elemnt '%s' in rejistree '%s'",
+  "menu.custom_screen_info.button_narration": "Dis is a custm skreen. Lurn moar.",
+  "menu.custom_screen_info.contents": "Des comntent of thes screean r comtrowled by a third-pawrty serverz amd maps that r not ownd, operatd, or suparvisd by Mojang Studios ore Microsoft.\n\nHandol with caere! Alway be caereful when folowing links and Never give up ur personal informanation, incliuding login detials.\n\nIf this screen prefents u form playing, u can also discomnect from the current serverz by useing the button below..",
+  "menu.custom_screen_info.disconnect": "castom skreeen said no",
+  "menu.custom_screen_info.title": "Notzz abotz kustm skreenzz",
+  "menu.custom_screen_info.tooltip": "Dis is a custm skreen. Klick hear 2 lurn moar."
 }

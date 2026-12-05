@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Шыра...",
   "gui.selectWorld.search": "Шыра...",
   "manageServer.add.title": "Сервер хуш",
-  "manageServer.edit.title": "Сервер ҫинчен тӳрлет"
+  "manageServer.edit.title": "Сервер ҫинчен тӳрлет",
+  "argument.resource_or_id.no_such_element": "«%s» элементне «%s» реестрӗнче тупма май килмерӗ",
+  "menu.custom_screen_info.button_narration": "Ку усӑ куракан экранӗ. Тӗплӗнрех пӗл.",
+  "menu.custom_screen_info.contents": "Ку экранӗнче пуррине Mojang Studios-па е Microsoft-па ниепле те ҫыхӑнман ытти серверсем е карттӑсем тытса пыраҫҫӗ.\n\nАсту! Каҫӑсене уҫнӑ чухне асӑрхануллӑ пул та нихӑҫан та хӑвӑн даннӑйсене (логинсем, парольсем т. ыт. те) никама та ан пар.\n\nКу экран сана выляма чӑрмантарсан, эсӗ аялти пускӑча пусса ҫак сервертан уйрӑлма пултаратӑн.",
+  "menu.custom_screen_info.disconnect": "Усӑ куракан экранне йышӑнман",
+  "menu.custom_screen_info.title": "Усӑ куракан экранӗсем ҫинчен информаци",
+  "menu.custom_screen_info.tooltip": "Ку усӑ куракан экранӗ. Тӗплӗнрех пӗлме ҫакӑнта пус."
 }

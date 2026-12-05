@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Bilatu...",
   "gui.selectWorld.search": "Bilatu...",
   "manageServer.add.title": "Zerbitzaria gehitu",
-  "manageServer.edit.title": "Zerbitzariaren informazioa editatu"
+  "manageServer.edit.title": "Zerbitzariaren informazioa editatu",
+  "argument.resource_or_id.no_such_element": "Ezin da '%s' elementua '%s' erregistroan aurkitu",
+  "menu.custom_screen_info.button_narration": "Pantaila pertsonalizatu bat da hau. Gehiago jakin.",
+  "menu.custom_screen_info.contents": "Pantaila honen edukiak hirugarrenen zerbitzariek eta mapek kontrolatzen dituzte, eta ez dira Mojang Studiosen edo Microsoften jabetzakoak, operatutakoak edo gainbegiratuak.\n\nKontuz ibili! Beti izan zuhur estekak jarraitzean eta ez eman inoiz zure informazio pertsonala, saio-hasierako xehetasunak barne.\n\nPantaila honek jokatzea eragozten badizu, beheko botoia erabiliz uneko zerbitzaritik deskonekta zaitezke.",
+  "menu.custom_screen_info.disconnect": "Pantaila pertsonalizatua baztertuta",
+  "menu.custom_screen_info.title": "Oharra pantaila pertsonalizatuei buruz",
+  "menu.custom_screen_info.tooltip": "Pantaila pertsonalizatu bat da hau. Egin klik hemen gehiago jakiteko."
 }

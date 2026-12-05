@@ -117,11 +117,12 @@ in [`docs/audit/`](docs/audit).
   - Native creative-tab order and recipe-book unlocks.
   - Native translations in all 142 languages.
 
-## The whole game, not just the backports (1.2.0 – 1.5.0)
+## The whole game, not just the backports (1.2.0 – 1.6.0)
 
 A second audit compared vanilla 1.21.1 itself against 26.2 across every subsystem, followed by a complete residual
 pass over every remaining class, float constant, client screen, renderer, and data format. A final census (1.5.0)
-listed every class of the game that no comparison had named yet, and checked each one.
+listed every class of the game that no comparison had named yet, and checked each one. 1.6.0 closed what that census
+left partial: inline sprites and heads in text, dialog layout, `dragon_breath` power and command argument details.
 
 | Area | Highlights |
 |---|---|
@@ -148,7 +149,7 @@ empty dedicated server pauses after 60 seconds. Their switches carry warnings; s
 
 ## Testing
 
-- **1057 GameTests**, all passing on a dedicated server with VanillaBackport 1.2.2 and this add-on. Each group of tests
+- **1072 GameTests**, all passing on a dedicated server with VanillaBackport 1.2.2 and this add-on. Each group of tests
   was also run with its fixes switched off, and every test of a fix fails there. So the tests catch VanillaBackport's
   and 1.21.1's old behaviour, not just the new one; only a few deliberate control tests pass either way.
 - **A client check** applies every mixin, client ones included, then loads a world with every backported mob (adult and
@@ -162,7 +163,7 @@ empty dedicated server pauses after 60 seconds. Their switches carry warnings; s
 ## Config: `vbparity-common.toml`
 
 Every change that also affects vanilla content (not only VanillaBackport's) has a switch in
-`config/vbparity-common.toml`. There are 479 switches, all **on** by default except `native_rcon_output`, matching the current game; turn any
+`config/vbparity-common.toml`. There are 484 switches, all **on** by default except `native_rcon_output`, matching the current game; turn any
 switch off to keep 1.21.1 behaviour for that part. The full list, with what each switch does, is in
 [`docs/config.md`](docs/config.md), generated from the code.
 

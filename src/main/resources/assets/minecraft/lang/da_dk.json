@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Søg...",
   "gui.selectWorld.search": "Søg...",
   "manageServer.add.title": "Tilføj server",
-  "manageServer.edit.title": "Rediger serverinformation"
+  "manageServer.edit.title": "Rediger serverinformation",
+  "argument.resource_or_id.no_such_element": "Kan ikke finde element '%s' i registreret '%s'",
+  "menu.custom_screen_info.button_narration": "Dette er en brugerdefineret skærm. Lær mere.",
+  "menu.custom_screen_info.contents": "Indholdet på denne skærm styres af tredjepartsservere og -baner, som ikke ejes, drives eller overvåges af Mojang Studios eller Microsoft.\n\nHåndter med omhu! Vær altid forsigtig når du følger links, og giv aldrig dine personlige oplysninger væk, herunder login-oplysninger.\n\nHvis denne skærm forhindrer dig i at spille, kan du også afbryde fra den aktuelle server ved at bruge knappen nedenfor.",
+  "menu.custom_screen_info.disconnect": "Brugerdefineret skærm afvist",
+  "menu.custom_screen_info.title": "Bemærkning om brugerdefinerede skærme",
+  "menu.custom_screen_info.tooltip": "Dette er en brugerdefineret skærm. Klik her for at lære mere."
 }

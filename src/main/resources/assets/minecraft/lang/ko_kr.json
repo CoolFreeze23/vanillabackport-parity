@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "검색...",
   "gui.selectWorld.search": "검색...",
   "manageServer.add.title": "서버 추가",
-  "manageServer.edit.title": "서버 정보 편집"
+  "manageServer.edit.title": "서버 정보 편집",
+  "argument.resource_or_id.no_such_element": "'%s' 요소를 레지스트리 '%s'에서 찾을 수 없습니다",
+  "menu.custom_screen_info.button_narration": "이 화면은 사용자 지정 화면입니다. 자세히 알아보기.",
+  "menu.custom_screen_info.contents": "이 화면의 내용은 Mojang Studios나 Microsoft가 소유, 운영 및 감독하지 않는 제삼자 서버와 맵이 제어하는 것입니다.\n\n링크를 클릭할 때 항상 조심하시고, 로그인 정보를 포함하여 개인 정보는 절대 제공하지 마세요.\n\n이 화면으로 인해 플레이가 불가능하다면, 아래 버튼으로 현재 서버에서 연결을 끊을 수 있습니다.",
+  "menu.custom_screen_info.disconnect": "사용자 지정 화면 거부됨",
+  "menu.custom_screen_info.title": "사용자 지정 화면에 대한 안내",
+  "menu.custom_screen_info.tooltip": "이 화면은 사용자 지정 화면입니다. 여기를 클릭해서 자세히 알아보세요."
 }

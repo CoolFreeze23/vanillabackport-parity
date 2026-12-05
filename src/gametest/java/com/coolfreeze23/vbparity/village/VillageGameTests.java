@@ -935,12 +935,36 @@ public class VillageGameTests {
         return null;
     }
 
+    /**
+     * Loads every chunk a findRandomSpawnPos(8) with this seed and cooldown can look at (each candidate column and the
+     * 10-block margin hasChunksAt checks), so neither the raid nor the native mirror loads a chunk mid-search. A load
+     * inside getHeight runs queued chunk-ticket work, which can change what is loaded or entity-ticking between the two
+     * searches and make them disagree for reasons that have nothing to do with the raid code.
+     */
+    private static void loadRaidSearchArea(ServerLevel level, BlockPos center, int cooldown, long seed, int maxTries) {
+        RandomSource random = RandomSource.create(seed);
+        int secondsRemaining = cooldown / 20;
+        float howFar = 0.22F * secondsRemaining - 0.24F;
+        float startAngle = random.nextFloat() * (float) (Math.PI * 2);
+        for (int i = 0; i < maxTries; i++) {
+            float angle = startAngle + (float) Math.PI * i / 8.0F;
+            int x = center.getX() + Mth.floor(Mth.cos(angle) * 32.0F * howFar) + random.nextInt(3) * Mth.floor(howFar);
+            int z = center.getZ() + Mth.floor(Mth.sin(angle) * 32.0F * howFar) + random.nextInt(3) * Mth.floor(howFar);
+            for (int cx = (x - 10) >> 4; cx <= (x + 10) >> 4; cx++) {
+                for (int cz = (z - 10) >> 4; cz <= (z + 10) >> 4; cz++) {
+                    level.getChunk(cx, cz);
+                }
+            }
+        }
+    }
+
     @GameTest(template = T)
     public static void village_raid_spawn_positions(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos center = helper.absolutePos(new BlockPos(12, 2, 12));
         for (int cooldown : new int[] {300, 200, 100, 40, 20, 0}) {
             for (long seed = 0; seed < 8; seed++) {
+                loadRaidSearchArea(level, center, cooldown, seed, 8);
                 Raid raid = new Raid(990000 + (int) seed, level, center);
                 set(raid, Raid.class, "random", RandomSource.create(seed));
                 set(raid, Raid.class, "raidCooldownTicks", cooldown);

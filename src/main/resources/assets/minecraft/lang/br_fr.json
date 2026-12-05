@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Klask...",
   "gui.selectWorld.search": "Klask...",
   "manageServer.add.title": "Servijer nevez",
-  "manageServer.edit.title": "Kemmañ titouroù ar servijer"
+  "manageServer.edit.title": "Kemmañ titouroù ar servijer",
+  "argument.resource_or_id.no_such_element": "N'haller ket kavout an elfenn \"%s\" er marilh \"%s\"",
+  "menu.custom_screen_info.button_narration": "Ur skramm personelaet eo hemañ. Kit da c'houzout muioc'h.",
+  "menu.custom_screen_info.contents": "Danvez ar skramm-mañ zo kontrollet gant servijerioù ha kartennoù tredeek ha n'int ket perc'hennet, meret pe evezhiet gant Mojang Studios pe Microsoft.\n\nDiwallit! Bezit war evezh atav pa heuilhit liammoù ha ne rannit biskoazh ho titouroù personel, dreist-holl ho titouroù kennaskañ.\n\nMa vir ouzhoc'h ar skramm-mañ da c'hoari e c'hallit digennaskañ diouzh ar servijer dre glikañ ar bouton a-us.",
+  "menu.custom_screen_info.disconnect": "Skramm personelaet nac'het",
+  "menu.custom_screen_info.title": "Evezhiadenn a-zivout ar skrammoù personelaet",
+  "menu.custom_screen_info.tooltip": "Ur skramm personelaet eo hemañ. Klikit amañ evit gouzout muioc'h."
 }

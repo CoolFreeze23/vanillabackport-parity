@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Suachn...",
   "gui.selectWorld.search": "Suach...",
   "manageServer.add.title": "Server hinzuafügn",
-  "manageServer.edit.title": "Serverinfo beoabeitn"
+  "manageServer.edit.title": "Serverinfo beoabeitn",
+  "argument.resource_or_id.no_such_element": "Des Element '%s' konn im Register '%s' ned gfundn werden",
+  "menu.custom_screen_info.button_narration": "Des is a benutzadefiniertes Menü. Druck do dast mea eafost.",
+  "menu.custom_screen_info.contents": "De Inholte von dem Fensta wean von am Serva und Drittn koatn definiert, de Mojang Studios oda Microsoft ned kean, nu von denen betiebn wean \n\nBas auf! Sei voasichtig wonnst auf Links druckst und sog nia deine Persönlichn Daten (wia deine Onmödedaten).\n\nWenn di des Fensta am Spün hindat, kunnst de Verbindung zum Serva a üba da Schoitflechn untn trenna.",
+  "menu.custom_screen_info.disconnect": "Benutza Defnierts Menü obglehtn",
+  "menu.custom_screen_info.title": "Hinweis zu benutza definiertn Menü",
+  "menu.custom_screen_info.tooltip": "Des is a benutzadefiniertes Menü. Druck do dast mea eafost."
 }

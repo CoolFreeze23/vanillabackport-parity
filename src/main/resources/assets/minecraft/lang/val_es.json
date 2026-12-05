@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Busca...",
   "gui.selectWorld.search": "Busca...",
   "manageServer.add.title": "Afig servidor",
-  "manageServer.edit.title": "Edita la informació del servidor"
+  "manageServer.edit.title": "Edita la informació del servidor",
+  "argument.resource_or_id.no_such_element": "No es pot trobar l'element \"%s\" al registre \"%s\"",
+  "menu.custom_screen_info.button_narration": "Esta és una pantalla personalitzada. Més informació.",
+  "menu.custom_screen_info.contents": "Els continguts d'esta pantalla els controlen servidors de tercers i mapes que no pertanyen, controlen o supervisen Mojang Studios ni Microsoft.\n\nVes a espai! Compte a l'hora d'entrar a enllaços i mai proporciones informació personal ni detalls d'inici de sessió.\n\nSi esta pantalla no et deixa jugar, també pots desconnectar-te del servidor actual amb el botó de baix.",
+  "menu.custom_screen_info.disconnect": "S'ha rebutjat la pantalla personalitzada",
+  "menu.custom_screen_info.title": "Informació sobre les pantalles personalitzades",
+  "menu.custom_screen_info.tooltip": "Esta és una pantalla personalitzada. Clica per a més informació."
 }

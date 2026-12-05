@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Maghanap...",
   "gui.selectWorld.search": "Maghanap...",
   "manageServer.add.title": "Magdagdag ng Server",
-  "manageServer.edit.title": "I-edit ang Impormasyon ng Server"
+  "manageServer.edit.title": "I-edit ang Impormasyon ng Server",
+  "argument.resource_or_id.no_such_element": "Hindi mahanap ang elementong '%s' sa rehistrong '%s'",
+  "menu.custom_screen_info.button_narration": "Isa itong pasadyang screen. Matuto pa.",
+  "menu.custom_screen_info.contents": "Pamamahala ng mga third-party server at mapa ang kontento ng screen na ito at hindi pagmamay-ari, pagpapagana, o pangangasiwa ng Mojang Studios o Microsoft.\n\nIngatan ito! Laging mag-ingat sa pagsusunod ng mga link at huwag na huwag mong ibigay ang iyong personal na impormasyon, lalo na ang detalye sa paglog-in.\n\nKung nakahadlang ang screen na ito sa iyong paglalaro, maaaring kang magdiskonekta sa kasalukuyang server gamit ang pindutan sa ibaba.",
+  "menu.custom_screen_info.disconnect": "Tinanggihan ang pasadyang screen",
+  "menu.custom_screen_info.title": "Paalala tungkol sa mga pasadyang screen",
+  "menu.custom_screen_info.tooltip": "Isa itong pasadyang screen. Magpindot dito para alamin pa."
 }

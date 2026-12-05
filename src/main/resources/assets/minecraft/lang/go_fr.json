@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Gheter...",
   "gui.selectWorld.search": "Gheter...",
   "manageServer.add.title": "Ajouter un servouer",
-  "manageServer.edit.title": "Chanjer les ghiments du servouer"
+  "manageServer.edit.title": "Chanjer les ghiments du servouer",
+  "argument.resource_or_id.no_such_element": "Invencion de terouer l'esqhincelle \"%s\" den le rôle \"%s\"",
+  "menu.custom_screen_info.button_narration": "Ça q'ét eune paije personalizée. Nen savair pus fôt.",
+  "menu.custom_screen_info.contents": "Le contenu de l'orbée-la ét menée par des servouers e des cartes tiers qi ne sont pouint tenus ou aghettës par Mojang Studios ou Microsoft.\n\nAvize ! Defi'ous ben cant qe v'étes a sieudr des lians, pis de partaijéz jameins vôs aqenûes propr, côme ça seraet vôs codes a abouter.\n\nSi qe l'orbée-la vous garde de jouer, vous pouéz etout vous debouter du servouer d'astoure d'o le piton a sieudr.",
+  "menu.custom_screen_info.disconnect": "Orbée personalizée refuzée",
+  "menu.custom_screen_info.title": "Mencion raport és orbes personalizées",
+  "menu.custom_screen_info.tooltip": "Ça q'ét eune paije personalizée. Tiqéz la pour nen savair pus fôt."
 }

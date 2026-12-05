@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Suachn...",
   "gui.selectWorld.search": "Suachn...",
   "manageServer.add.title": "Server dazuadoa",
-  "manageServer.edit.title": "Serverinformationen beorbeiten"
+  "manageServer.edit.title": "Serverinformationen beorbeiten",
+  "argument.resource_or_id.no_such_element": "Element '%s' in Register '%s' ko ned gfunna wern",
+  "menu.custom_screen_info.button_narration": "Des is a bnutzerdefinierte Ansicht. Mehr dazua.",
+  "menu.custom_screen_info.contents": "Da Inhalt von dera Ansicht werd vo Drittanbieter-Servern und -Karten g’steiert, de ned zu Mojang Studios oder Microsoft g’hörn, von eana betriebn oder überwacht werdn.\n\nObacht damit! Sei immer vorsichtig, wennst Links folgst, und gib nia dei oagene Informationa her, wia dei Anmeldedaten.\n\nWenn di de Ansicht am Spuin hindert, kannst di a vom aktuellen Server trennan, indemst unten auf den Knopf druckst.",
+  "menu.custom_screen_info.disconnect": "Bnutzerdefinierte Ansicht abg’lehnt",
+  "menu.custom_screen_info.title": "Hinweis zu bnutzerdefiniertn Ansichten",
+  "menu.custom_screen_info.tooltip": "Des is a bnutzerdefinierte Ansicht. Do klickn, um mehr z’erfahrn."
 }

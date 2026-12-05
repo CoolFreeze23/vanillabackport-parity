@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Szukej…",
   "gui.selectWorld.search": "Szukej…",
   "manageServer.add.title": "Przidej serwer",
-  "manageServer.edit.title": "Edytuj informacyje ô serwerze"
+  "manageServer.edit.title": "Edytuj informacyje ô serwerze",
+  "argument.resource_or_id.no_such_element": "Niy idzie znojś elymyntu „%s” we registrze „%s”",
+  "menu.custom_screen_info.button_narration": "To je niysztandardowy ykrōn. Przewiydz sie wiyncyj.",
+  "menu.custom_screen_info.contents": "Te fōnkcyje sōm anbitowane ôd serwerōw a kartōw, kere niy sōm włosność ôd Mojang Studios ani Microsoft, a tyż niy sōm ôbsługowane ani nadzorowane ôd istych firm.\n\nDowej sie baczynie! Zowdy dowej pozōr przi sprowdzaniu linkōw a nigdy niy ôddowej swojich ôsobowych danych, cuzamyn ze danymi logowanio.\n\nJeźli tyn ykrōn ci niymożliwio granie, możesz tyż rozłōnczyć sie ze serwerym po pōmocy pōniższego knefla.",
+  "menu.custom_screen_info.disconnect": "Niysztandardowy ykrōn ôstał ôdciepany",
+  "menu.custom_screen_info.title": "Uwoga ô niysztandardowych ykranach",
+  "menu.custom_screen_info.tooltip": "To je niysztandardowy ykrōn. Kliknij, coby sie przewiedzieć wiyncyj."
 }

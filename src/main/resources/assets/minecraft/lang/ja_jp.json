@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "検索…",
   "gui.selectWorld.search": "検索…",
   "manageServer.add.title": "サーバーを追加",
-  "manageServer.edit.title": "サーバー情報の編集"
+  "manageServer.edit.title": "サーバー情報の編集",
+  "argument.resource_or_id.no_such_element": "レジストリ「%2$s」の要素「%1$s」が見つかりませんでした",
+  "menu.custom_screen_info.button_narration": "これはカスタムスクリーンです。詳細はこちら。",
+  "menu.custom_screen_info.contents": "この画面のコンテンツはMojang StudiosやMicrosoftの所有・運営・管理下にないサードパーティー製サーバーやマップによって制御されています。\n\n慎重に取り扱ってください！リンクをたどる際は常に注意し、ログイン情報を含む個人情報は絶対に教えないでください。\n\nこの画面がプレイを妨げる場合は、下にあるボタンで現在のサーバーから切断することもできます。",
+  "menu.custom_screen_info.disconnect": "カスタムスクリーンが拒否されました",
+  "menu.custom_screen_info.title": "カスタムスクリーンとは",
+  "menu.custom_screen_info.tooltip": "これはカスタムスクリーンです。ここをクリックして詳しい情報を確認できます。"
 }

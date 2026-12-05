@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Search...",
   "gui.selectWorld.search": "Search...",
   "manageServer.add.title": "Add Theatre",
-  "manageServer.edit.title": "Amend thy Theatre's Particulars"
+  "manageServer.edit.title": "Amend thy Theatre's Particulars",
+  "argument.resource_or_id.no_such_element": "Cannot find the element '%s' in the registry '%s'",
+  "menu.custom_screen_info.button_narration": "This is a screen of custom making. Learn more thereof.",
+  "menu.custom_screen_info.contents": "The contents of this screen are governed by third-party servers and maps, which are neither owned, ruled, nor overseen by Mojang Studios or Microsoft.\n\nUse with caution! Ever be wary when following links, and ne’er divulge thy personal secrets, including thy login details.\n\nShould this screen hinder thy play, thou mayst also sever thy connection from the current server by pressing the button below.",
+  "menu.custom_screen_info.disconnect": "The custom screen hath been rejected",
+  "menu.custom_screen_info.title": "A note concerning screens of custom making",
+  "menu.custom_screen_info.tooltip": "This is a screen of custom making. Click hither to learn more."
 }

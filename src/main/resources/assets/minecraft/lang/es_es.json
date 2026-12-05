@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Buscar...",
   "gui.selectWorld.search": "Buscar...",
   "manageServer.add.title": "Añadir servidor",
-  "manageServer.edit.title": "Editar información del servidor"
+  "manageServer.edit.title": "Editar información del servidor",
+  "argument.resource_or_id.no_such_element": "No se ha podido encontrar el elemento «%s» en el registro «%s»",
+  "menu.custom_screen_info.button_narration": "Esto es una pantalla personalizada. Más información.",
+  "menu.custom_screen_info.contents": "El contenido de esta pantalla está controlado por servidores y mapas de terceros que no son propiedad de Mojang Studios ni de Microsoft, ni están operados ni supervisados ​​por ellos.\n\n¡Atención! Ten cuidado al abrir enlaces y nunca compartas tu información personal, incluyendo tus datos de inicio de sesión.\n\nSi esta pantalla te impide jugar, puedes desconectarte del servidor usando el botón de aquí abajo.",
+  "menu.custom_screen_info.disconnect": "Pantalla personalizada rechazada",
+  "menu.custom_screen_info.title": "Acerca de las pantallas personalizadas",
+  "menu.custom_screen_info.tooltip": "Esto es una pantalla personalizada. Haz clic aquí para más información."
 }

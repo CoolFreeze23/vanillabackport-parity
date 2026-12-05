@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Cari...",
   "gui.selectWorld.search": "Cari...",
   "manageServer.add.title": "Tambah Server",
-  "manageServer.edit.title": "Ubah Info Server"
+  "manageServer.edit.title": "Ubah Info Server",
+  "argument.resource_or_id.no_such_element": "Tidak dapat menemukan elemen '%s' di pendaftaran '%s'",
+  "menu.custom_screen_info.button_narration": "Ini adalah layar tersuai. Pelajari lebih lanjut.",
+  "menu.custom_screen_info.contents": "Konten dari layar ini dikendalikan oleh server dan peta pihak ketiga yang tidak dimiliki, dioperasikan, atau diawasi oleh Mojang Studios atau Microsoft.\n\nTangani dengan hati-hati! Selalu berhati-hati ketika menelusuri tautan dan jangan pernah memberi informasi pribadi Anda, termasuk perincian log masuk.\n\nBila layar ini menghalang Anda dari bermain, Anda dapat memutuskan sambungan dari server saat ini menggunakan tombol di bawah.",
+  "menu.custom_screen_info.disconnect": "Layar tersuai ditolak",
+  "menu.custom_screen_info.title": "Catatan mengenai layar tersuai",
+  "menu.custom_screen_info.tooltip": "Ini adalah layar tersuai. Klik di sini untuk mempelajari lebih lanjut."
 }

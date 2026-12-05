@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "搜尋⋯⋯",
   "gui.selectWorld.search": "搜尋⋯⋯",
   "manageServer.add.title": "新增伺服器",
-  "manageServer.edit.title": "編輯伺服器資訊"
+  "manageServer.edit.title": "編輯伺服器資訊",
+  "argument.resource_or_id.no_such_element": "登錄表「%2$s」未發現元素「%1$s」",
+  "menu.custom_screen_info.button_narration": "此為自訂畫面。瞭解更多資訊。",
+  "menu.custom_screen_info.contents": "此畫面中的內容由第三方伺服器及地圖持有，而並非由 Mojang Studios 或 Microsoft 擁有、營運或監督。\n請小心操作！點擊連結時務必時刻保持謹慎，切勿透露個人資訊，包括登入賬户、密碼等。\n若此畫面阻止你繼續遊玩，可點擊下方按鍵中斷伺服器連線。",
+  "menu.custom_screen_info.disconnect": "已拒絕自訂畫面",
+  "menu.custom_screen_info.title": "關於自訂畫面的説明",
+  "menu.custom_screen_info.tooltip": "此為自訂畫面。按此瞭解更多。"
 }

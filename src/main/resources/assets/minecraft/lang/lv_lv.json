@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Meklēt...",
   "gui.selectWorld.search": "Meklēt...",
   "manageServer.add.title": "Pievienot Serveri",
-  "manageServer.edit.title": "Rediģēt Servera Informāciju"
+  "manageServer.edit.title": "Rediģēt Servera Informāciju",
+  "argument.resource_or_id.no_such_element": "Neizdevās atrast elementu '%s' reģistrā '%s",
+  "menu.custom_screen_info.button_narration": "Šis ir pielāgots ekrāns. Uzziniet vairāk.",
+  "menu.custom_screen_info.contents": "Šī ekrāna saturu kontrolē trešo pušu serveri un kartes, kas nepieder Mojang Studios vai Microsoft, tos nepārvalda vai neuzrauga.\n\nRīkojieties uzmanīgi! Vienmēr esiet uzmanīgi, sekojot saitēm, un nekad neatklājiet savu personisko informāciju, tostarp pieteikšanās datus.\n\nJa šis ekrāns neļauj jums spēlēt, varat arī atvienoties no pašreizējā servera, izmantojot zemāk esošo pogu.",
+  "menu.custom_screen_info.disconnect": "Pielāgots ekrāns noraidīts",
+  "menu.custom_screen_info.title": "Piezīme par pielāgotiem ekrāniem",
+  "menu.custom_screen_info.tooltip": "Šis ir pielāgots ekrāns. Noklikšķiniet šeit, lai uzzinātu vairāk."
 }

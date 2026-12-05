@@ -6,5 +6,11 @@
   "createWorld.customize.buffet.search": "Sueche …",
   "gui.selectWorld.search": "Sueche …",
   "manageServer.add.title": "Server hinzuefüege",
-  "manageServer.edit.title": "Serverinformatione bearbeite"
+  "manageServer.edit.title": "Serverinformatione bearbeite",
+  "argument.resource_or_id.no_such_element": "Element «%s» in Register «%s» nöd gfunde",
+  "menu.custom_screen_info.button_narration": "Das isch es benutzerdefinierts Menü. Meh erfahre.",
+  "menu.custom_screen_info.contents": "D'Inhält vo dem Fenster werdet vo Server und Charte Dritter definiert, die Mojang Studios oder Microsoft werder ghöret, no vo ihne betriebe oder überwacht werdet.\n\nSii vorsichtig! Lo immer Vorsicht walte, wenn du Internetadresse folgsch, und verrot niemals dini persönliche Date (wie dini Ameldedate).\n\nWenn das Fenster dich am Spiele hinderet, chasch du dini Verbindig zum aktuelle Server au über die unestehendi Schaltflächi trenne.",
+  "menu.custom_screen_info.disconnect": "Benutzerdefinierts Menü abglehnt",
+  "menu.custom_screen_info.title": "Hiwiis zu benutzerdefinierte Menüs",
+  "menu.custom_screen_info.tooltip": "Das isch es benutzerdefinierts Menü. Klick do, um meh z'erfahre."
 }
