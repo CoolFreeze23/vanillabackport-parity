@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.lclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ServerConnectionListenerAccessor"
+  ],
+  "client": [
+    "client.AbstractScrollWidgetCursorMixin",
+    "client.BookViewScreenCursorMixin",
+    "client.ChannelStreamErrorMixin",
+    "client.ClientHooksBlockEntityCullMixin",
+    "client.GameRendererSubtitlesMixin",
+    "client.GuiSubtitleAccessor",
+    "client.HumanoidModelNativeMixin",
+    "client.IntegratedServerLanMixin",
+    "client.ItemEntityRendererNativeMixin",
+    "client.LibraryHrtfMixin",
+    "client.PistonHeadRendererNativeMixin",
+    "client.PlayerRendererArmPoseMixin",
+    "client.ShareToLanScreenAccessor",
+    "client.SoundEngineDeviceMixin",
+    "client.SoundEngineExecutorCrashMixin",
+    "client.StructureBlockRendererNativeMixin",
+    "client.SulfurCubeInnerLayerNativeMixin",
+    "client.SulfurCubeRendererNativeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

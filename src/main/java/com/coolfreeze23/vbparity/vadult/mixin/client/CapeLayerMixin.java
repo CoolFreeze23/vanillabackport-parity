@@ -68,8 +68,12 @@ public abstract class CapeLayerMixin extends RenderLayer<AbstractClientPlayer, P
         lean *= 1.0F - Mth.clamp(fallFlying * fallFlying / 100.0F, 0.0F, 1.0F);
         lean = Mth.clamp(lean, 0.0F, 150.0F);
         float lean2 = Mth.clamp((float) (dx * forwardZ - dz * forwardX) * 100.0F, -20.0F, 20.0F);
-        float bob = Mth.lerp(partialTicks, player.oBob, player.bob);
-        flap += Mth.sin(Mth.lerp(partialTicks, player.walkDistO, player.walkDist) * 6.0F) * 32.0F * bob;
+        // native ClientAvatarState: only LocalPlayer.move adds walk distance (other players keep 0, so no walk flap);
+        // the local player's walk distance and bob are the native ones tracked by vhand's ViewBob
+        if (player instanceof com.coolfreeze23.vbparity.vhand.ViewBob state) {
+            float bob = Mth.lerp(partialTicks, state.vbp$bobO(), state.vbp$bob());
+            flap += Mth.sin(Mth.lerp(partialTicks, state.vbp$walkDistO(), state.vbp$walkDist()) * 6.0F) * 32.0F * bob;
+        }
         poseStack.pushPose();
         if (chest.getItem() instanceof ArmorItem armor && armor.getEquipmentSlot() == EquipmentSlot.CHEST) {
             poseStack.translate(0.0F, -0.053125F, 0.06875F);

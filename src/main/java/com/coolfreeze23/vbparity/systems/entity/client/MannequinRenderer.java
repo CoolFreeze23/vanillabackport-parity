@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidArmorModel;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -25,7 +24,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.PlayerModelPart;
-import net.minecraft.world.item.ItemStack;
 
 /**
  * Client renderer for the mannequin, after native {@code AvatarRenderer}: the player model (wide or slim, by the profile's
@@ -89,25 +87,15 @@ public class MannequinRenderer extends EntityRenderer<Mannequin> {
             m.leftSleeve.visible = entity.isModelPartShown(PlayerModelPart.LEFT_SLEEVE);
             m.rightSleeve.visible = entity.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE);
             m.crouching = entity.isCrouching();
-            HumanoidModel.ArmPose main = armPose(entity.getMainHandItem());
-            HumanoidModel.ArmPose off = armPose(entity.getOffhandItem());
-            if (entity.getMainArm() == HumanoidArm.RIGHT) {
-                m.rightArmPose = main;
-                m.leftArmPose = off;
-            } else {
-                m.rightArmPose = off;
-                m.leftArmPose = main;
-            }
+            // native AvatarRenderer.getArmPose: use poses, a charged crossbow, the spear pose, two-handed main poses
+            m.rightArmPose = com.coolfreeze23.vbparity.lclient.client.NativeArmPose.forArm(entity, HumanoidArm.RIGHT);
+            m.leftArmPose = com.coolfreeze23.vbparity.lclient.client.NativeArmPose.forArm(entity, HumanoidArm.LEFT);
             this.nameRendered = false;
             super.render(entity, yaw, partialTicks, poseStack, buffer, light);
             Component description = entity.getDescription();
             if (!this.nameRendered && description != null && this.entityRenderDispatcher.distanceToSqr(entity) < 100.0) {
                 super.renderNameTag(entity, description, poseStack, buffer, light, partialTicks);
             }
-        }
-
-        private static HumanoidModel.ArmPose armPose(ItemStack stack) {
-            return stack.isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
         }
 
         @Override

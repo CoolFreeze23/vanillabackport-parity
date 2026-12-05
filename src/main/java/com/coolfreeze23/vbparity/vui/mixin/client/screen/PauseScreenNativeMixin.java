@@ -35,7 +35,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Native 26.2 PauseScreen menu: Return to Game, Advancements | Statistics, then one centred row of 20 px icon buttons
  * (Report Bugs, Give Feedback, Player Reporting — inactive with "no players" in singleplayer without other players;
  * native's Friends button is left out, as this game has no Xbox social service behind it), the server-links button,
- * Options (next to Open to LAN in an unpublished singleplayer world, else full width), NeoForge's Mods button, and
+ * Options (next to Open to LAN in a singleplayer world, which opens the native LAN options screen while
+ * native_multiplayer_options is on; else full width), NeoForge's Mods button, and
  * Disconnect / Save and Quit.
  */
 @Mixin(PauseScreen.class)
@@ -121,7 +122,11 @@ public abstract class PauseScreenNativeMixin extends Screen {
             helper.addChild(Button.builder(SERVER_LINKS, b -> this.minecraft.setScreen(new ServerLinksScreen(this, links))).width(204)
                 .tooltip(Tooltip.create(Component.translatable("menu.custom_options.tooltip"))).build(), 2);
         }
-        if (server != null && !server.isPublished()) {
+        if (server != null && com.coolfreeze23.vbparity.lclient.lan.NativeLan.on()) {
+            // Native: Options next to Open to LAN in every singleplayer world, published or not (MultiplayerOptionsScreen).
+            helper.addChild(this.openScreenButton(OPTIONS, () -> new OptionsScreen(this, this.minecraft.options)));
+            helper.addChild(this.openScreenButton(SHARE_TO_LAN, () -> new com.coolfreeze23.vbparity.lclient.client.MultiplayerOptionsScreen(this)));
+        } else if (server != null && !server.isPublished()) {
             helper.addChild(this.openScreenButton(OPTIONS, () -> new OptionsScreen(this, this.minecraft.options)));
             helper.addChild(this.openScreenButton(SHARE_TO_LAN, () -> new ShareToLanScreen(this)));
         } else {

@@ -136,8 +136,13 @@ public class WorldOptionsScreen extends Screen {
     /** Native IntegratedServer.setWorldGameType: the world's default game mode, applied to the players. */
     private static void setWorldGameType(IntegratedServer server, GameType mode) {
         server.setDefaultGameType(mode);
+        boolean nativeOthers = com.coolfreeze23.vbparity.lclient.lan.NativeLan.on()
+            && ((com.coolfreeze23.vbparity.lclient.lan.LanServer) server).vbp$hasGameTypeForOtherPlayers();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            player.setGameMode(mode);
+            // Native: other players keep the game mode chosen for them in the LAN options, if any.
+            if (!nativeOthers || server.isSingleplayerOwner(player.getGameProfile())) {
+                player.setGameMode(mode);
+            }
         }
     }
 

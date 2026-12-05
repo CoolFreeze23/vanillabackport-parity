@@ -61,6 +61,10 @@ public final class NativeRecipeFormat {
         if (!type.contains(":")) {
             type = "minecraft:" + type;
         }
+        JsonElement special = com.coolfreeze23.vbparity.ldata.recipe.NativeSpecialRecipeFormat.route(type, json);
+        if (special != null) {
+            return special;
+        }
         checkSpecialFields(type, json);
         JsonObject out = json.deepCopy();
         switch (type) {

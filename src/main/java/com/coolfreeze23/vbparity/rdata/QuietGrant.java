@@ -7,7 +7,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * DATA-A02: {@code /advancement grant <targets> everything} sends its progress without toasts. Native sends it with
- * {@code showAdvancements=false}; the 1.21.1 protocol has no such flag, so the grant's progress goes out in a reset
+ * {@code showAdvancements=false}. A client with this mod gets exactly that ({@code ldata/QuietAdvancements}); the 1.21.1
+ * protocol has no such flag, so for other clients the grant's progress goes out in a reset
  * packet (the full visible tree and progress), on which the client never adds toasts. Pending progress from before the
  * command is flushed normally first, as native's first {@code flushDirty(player, true)}.
  */
@@ -23,6 +24,11 @@ public final class QuietGrant {
     }
 
     public static void after(ServerPlayer player) {
+        // native: a normal update packet with showAdvancements=false, for clients that can take it (ldata/QuietAdvancements)
+        if (com.coolfreeze23.vbparity.ldata.QuietAdvancements.canSendQuietly(player)) {
+            com.coolfreeze23.vbparity.ldata.QuietAdvancements.flushQuietly(player);
+            return;
+        }
         PlayerAdvancements advancements = player.getAdvancements();
         PlayerAdvancementsAccessor access = (PlayerAdvancementsAccessor) advancements;
         access.vbp$setFirstPacket(true);

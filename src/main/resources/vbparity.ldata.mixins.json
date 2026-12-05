@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.coolfreeze23.vbparity.ldata.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GeodeBlockListsMixin",
+    "GeodeBlockSettingsMixin",
+    "HugeMushroomCanPlaceOnMixin",
+    "HugeMushroomConfigMixin",
+    "LakeConfigMixin",
+    "LakePredicatesMixin",
+    "LargeDripstoneConfigMixin",
+    "LargeDripstoneReplaceableMixin",
+    "PlayerAdvancementsQuietSendMixin",
+    "RecipeManagerNotificationsMixin",
+    "RootSystemConfigMixin",
+    "RootSystemNativeMixin",
+    "VegetationPatchConfigMixin",
+    "VegetationPatchReplaceableMixin"
+  ],
+  "client": [
+    "client.ClientAdvancementsQuietMixin",
+    "client.RecipeToastQuietMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

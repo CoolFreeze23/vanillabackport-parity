@@ -178,3 +178,12 @@ config="vbparity.engine.mixins.json"
 
 [[mixins]]
 config="vbparity.rdata.mixins.json"
+
+[[mixins]]
+config="vbparity.lmobs.mixins.json"
+
+[[mixins]]
+config="vbparity.ldata.mixins.json"
+
+[[mixins]]
+config="vbparity.lclient.mixins.json"

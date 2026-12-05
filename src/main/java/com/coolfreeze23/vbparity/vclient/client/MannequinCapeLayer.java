@@ -24,7 +24,7 @@ import net.minecraft.world.item.Items;
 /**
  * Native CapeLayer for the mannequin (AvatarRenderer: avatars, mannequins included, wear their profile's cape). The cape
  * physics are native ClientAvatarState (cloak position eased 0.25 per tick toward the entity, snapped beyond 10 blocks;
- * bob eased 0.4 toward min(0.1, horizontal speed) on the ground) and AvatarRenderer.extractCapeState (flap, lean, lean2
+ * no walk flap, since ClientMannequin never adds walk distance or updates the bob) and AvatarRenderer.extractCapeState (flap, lean, lean2
  * clamps). A chestplate moves the cape back like native (translate 0, -0.053125, 0.06875); elytra hide it.
  */
 public class MannequinCapeLayer extends RenderLayer<Mannequin, PlayerModel<Mannequin>> {
@@ -37,7 +37,6 @@ public class MannequinCapeLayer extends RenderLayer<Mannequin, PlayerModel<Manne
     private static final class State {
         int lastTick = Integer.MIN_VALUE;
         double xCloak, yCloak, zCloak, xCloakO, yCloakO, zCloakO;
-        float bob, bobO;
         boolean init;
 
         void tick(Mannequin e) {
@@ -56,9 +55,6 @@ public class MannequinCapeLayer extends RenderLayer<Mannequin, PlayerModel<Manne
             if (x > 10.0 || x < -10.0) { this.xCloak = this.xCloakO = e.getX(); } else { this.xCloak += x * 0.25; }
             if (y > 10.0 || y < -10.0) { this.yCloak = this.yCloakO = e.getY(); } else { this.yCloak += y * 0.25; }
             if (z > 10.0 || z < -10.0) { this.zCloak = this.zCloakO = e.getZ(); } else { this.zCloak += z * 0.25; }
-            this.bobO = this.bob;
-            float target = e.onGround() && !e.isDeadOrDying() ? (float) Math.min(0.1, e.getDeltaMovement().horizontalDistance()) : 0.0F;
-            this.bob = this.bob + (target - this.bob) * 0.4F;
         }
     }
 
@@ -96,8 +92,7 @@ public class MannequinCapeLayer extends RenderLayer<Mannequin, PlayerModel<Manne
         float fallFlying = entity.isFallFlying() ? Mth.clamp((entity.getFallFlyingTicks() + partialTicks) * (entity.getFallFlyingTicks() + partialTicks) / 100.0F, 0.0F, 1.0F) : 0.0F;
         float lean = Mth.clamp((float) (dx * fx + dz * fz) * 100.0F * (1.0F - fallFlying), 0.0F, 150.0F);
         float lean2 = Mth.clamp((float) (dx * fz - dz * fx) * 100.0F, -20.0F, 20.0F);
-        float bob = Mth.lerp(partialTicks, s.bobO, s.bob);
-        flap += Mth.sin(Mth.lerp(partialTicks, entity.walkDistO, entity.walkDist) * 6.0F) * 32.0F * bob;
+        // native ClientMannequin never adds walk distance nor updates the bob, so the walk flap term is always 0
         if (entity.isCrouching()) {
             flap += 25.0F;
         }

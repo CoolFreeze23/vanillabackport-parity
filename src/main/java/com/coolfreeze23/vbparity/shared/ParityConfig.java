@@ -412,6 +412,8 @@ public final class ParityConfig {
     public static final ModConfigSpec.BooleanValue NATIVE_MENU_DATA;
     public static final ModConfigSpec.BooleanValue NATIVE_WORLD_OPTIONS;
     public static final ModConfigSpec.BooleanValue NATIVE_UI_SOUNDS;
+    public static final ModConfigSpec.BooleanValue NATIVE_MULTIPLAYER_OPTIONS;
+    public static final ModConfigSpec.BooleanValue NATIVE_DROPPED_ITEMS;
     public static final ModConfigSpec.BooleanValue NATIVE_CLOCK_BEFORE_LEVELS;
     public static final ModConfigSpec.BooleanValue NATIVE_PLAYERS_ALWAYS_TICK;
     public static final ModConfigSpec.BooleanValue NATIVE_SPAWNING_CHUNKS;
@@ -423,7 +425,6 @@ public final class ParityConfig {
     public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_CENTRE_ENTITY;
     public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_EXPOSURE_ONCE;
     public static final ModConfigSpec.BooleanValue NATIVE_EXPLOSION_FIRE_RANDOM;
-    public static final ModConfigSpec.BooleanValue NATIVE_STRIDER_LAVA_COLLISION;
     public static final ModConfigSpec.BooleanValue NATIVE_PROJECTILE_BORDER_HIT;
     public static final ModConfigSpec.BooleanValue NATIVE_PORTAL_FALL_RESET;
     public static final ModConfigSpec.BooleanValue NATIVE_NO_PHYSICS_COLLISION_RESET;
@@ -449,6 +450,11 @@ public final class ParityConfig {
     public static final ModConfigSpec.BooleanValue NATIVE_RECIPE_ORDER;
     public static final ModConfigSpec.BooleanValue NATIVE_EMPTY_TAG_INGREDIENTS;
     public static final ModConfigSpec.BooleanValue NATIVE_RECIPE_COMMAND_COUNT;
+    // leftover data code
+    public static final ModConfigSpec.BooleanValue NATIVE_SPECIAL_RECIPE_FIELDS;
+    public static final ModConfigSpec.BooleanValue NATIVE_RECIPE_NOTIFICATIONS;
+    public static final ModConfigSpec.BooleanValue NATIVE_INPUT_PREDICATE;
+    public static final ModConfigSpec.BooleanValue NATIVE_WORLDGEN_CONFIG_FIELDS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -1342,6 +1348,12 @@ public final class ParityConfig {
         NATIVE_UI_SOUNDS = b.comment("The current game's UI sound category: button clicks, toasts and other interface sounds have their own",
                 "volume slider, keep playing while paused, and the sliders play previews on the title screen.")
             .define("native_ui_sounds", true);
+        NATIVE_MULTIPLAYER_OPTIONS = b.comment("The pause menu's Open to LAN button opens the current game's LAN options screen: LAN on/off (a published world can be",
+                "closed again, other players are disconnected), port change, and game mode / commands for other players applied at once.")
+            .define("native_multiplayer_options", true);
+        NATIVE_DROPPED_ITEMS = b.comment("Dropped items float and stack by their model's real size, as in the current game: they hover 1/16 block",
+                "above their lowest point, and flat items fan out by their own thickness while thicker models scatter.")
+            .define("native_dropped_items", true);
         b.pop();
         b.comment("Engine timing, explosion, collision and game-event details of the current game.").push("native_engine");
         NATIVE_CLOCK_BEFORE_LEVELS = b.comment("The overworld day time and the datapack and End clocks advance once per server tick after the tick functions and before any", "dimension ticks, as the current game's clock manager does (1.21.1 advanced the day time in the middle of the overworld tick).", "Sleeping then ends exactly on the wake-up time and sky darkening, daylight detectors and spawn light change on the native tick.", "FARM WARNING: day-time-driven clocks and daylight-detector timers run one tick earlier than in 1.21.1.")
@@ -1366,8 +1378,6 @@ public final class ParityConfig {
             .define("native_explosion_exposure_once", true);
         NATIVE_EXPLOSION_FIRE_RANDOM = b.comment("Fire placed by explosions draws from the level's random source (random order only).")
             .define("native_explosion_fire_random", true);
-        NATIVE_STRIDER_LAVA_COLLISION = b.comment("Striders stand on a lava source even when more lava is right above it.")
-            .define("native_strider_lava_collision", true);
         NATIVE_PROJECTILE_BORDER_HIT = b.comment("Thrown items, fireballs, shulker bullets, llama spit, firework rockets and fishing hooks hit the world border instead of", "flying through it; a fishing hook bounces back. Ender pearls thrown at the border land inside it.")
             .define("native_projectile_border_hit", true);
         NATIVE_PORTAL_FALL_RESET = b.comment("A player falling through an end portal or end gateway (or a nether portal while players_nether_portal_default_delay is 0)", "has its fall distance reset, as in the current game.")
@@ -1386,8 +1396,8 @@ public final class ParityConfig {
             .define("native_equip_events", true);
         NATIVE_JUKEBOX_REMOVAL_STOP = b.comment("A jukebox that is removed or unloaded stops its song and tells allays it stopped, as in the current game.")
             .define("native_jukebox_removal_stop", true);
-        NATIVE_CLIENT_MOVE_AUTHORITY = b.comment("Client side only: entities the client does not control (items, orbs, falling blocks) keep their velocity on collisions and skip", "fall checks between server updates, as in the current game. Off by default: purely a client prediction detail.")
-            .define("native_client_move_authority", false);
+        NATIVE_CLIENT_MOVE_AUTHORITY = b.comment("Client side only: entities the client does not control (items, orbs, falling blocks) keep their velocity on collisions,", "skip fall checks and keep their on-ground state on purely sideways moves between server updates, as in the current game.")
+            .define("native_client_move_authority", true);
         b.pop();
         b.comment("Native advancement, loot function and recipe code of the current game. On = exactly like the current game; off = 1.21.1 behaviour.")
             .push("native_data_code");
@@ -1419,6 +1429,14 @@ public final class ParityConfig {
             .define("native_empty_tag_ingredients", true);
         NATIVE_RECIPE_COMMAND_COUNT = b.comment("/recipe give and take report the number of recipe book entries, as in the current game.")
             .define("native_recipe_command_count", true);
+        NATIVE_SPECIAL_RECIPE_FIELDS = b.comment("Special recipes in the current game's format (fireworks, book cloning, map extending, banner duplicate, shield decoration,", "decorated pot) use their data-driven fields, as in the current game.")
+            .define("native_special_recipe_fields", true);
+        NATIVE_RECIPE_NOTIFICATIONS = b.comment("show_notification: false hides the unlock toast for every recipe type (clients with this mod), as in the current game.")
+            .define("native_recipe_notifications", true);
+        NATIVE_INPUT_PREDICATE = b.comment("The player input predicate tests the keys the client reports (clients with this mod), as in the current game.")
+            .define("native_input_predicate", true);
+        NATIVE_WORLDGEN_CONFIG_FIELDS = b.comment("Worldgen feature fields of the current game are honoured: huge mushroom can_place_on, lake predicates, large dripstone", "replaceable_blocks, root system level test, block lists written inline, geode invalid_blocks.")
+            .define("native_worldgen_config_fields", true);
         b.pop();
         SPEC = b.build();
     }

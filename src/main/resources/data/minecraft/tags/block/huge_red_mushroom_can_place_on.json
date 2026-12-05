@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    {
+      "id": "#minecraft:substrate_overworld",
+      "required": false
+    },
+    "minecraft:mycelium",
+    "minecraft:podzol",
+    "minecraft:crimson_nylium",
+    "minecraft:warped_nylium"
+  ]
+}

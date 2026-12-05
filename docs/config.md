@@ -1,6 +1,6 @@
 # Config: `vbparity-common.toml`
 
-Every switch, generated from the code (420 switches). Unless the table says otherwise, a switch defaults to
+Every switch, generated from the code (425 switches). Unless the table says otherwise, a switch defaults to
 `true`: exactly like the current game. Set one to `false` to keep 1.21.1 behaviour for that part.
 Sections are the TOML tables.
 
@@ -448,6 +448,8 @@ Sections are the TOML tables.
 | `native_menu_data` | `true` | Menus use the current game's server data: the smithing table's recipe-error flag, the stonecutter's recipe list (order and filtering, sent to clients with this add-on) and the mount saddle slot from the can_equip_saddle entity tag. |
 | `native_world_options` | `true` | The current game's World Options screen (difficulty, in-world game rule editor, game mode, commands, restrictions); the server answers the game-rule query and set packets of clients with this add-on. |
 | `native_ui_sounds` | `true` | The current game's UI sound category: button clicks, toasts and other interface sounds have their own volume slider, keep playing while paused, and the sliders play previews on the title screen. |
+| `native_multiplayer_options` | `true` | The pause menu's Open to LAN button opens the current game's LAN options screen: LAN on/off (a published world can be closed again, other players are disconnected), port change, and game mode / commands for other players applied at once. |
+| `native_dropped_items` | `true` | Dropped items float and stack by their model's real size, as in the current game: they hover 1/16 block above their lowest point, and flat items fan out by their own thickness while thicker models scatter. |
 
 ## `[native_engine]`
 
@@ -464,7 +466,6 @@ Sections are the TOML tables.
 | `native_explosion_centre_entity` | `true` | An entity exactly at an explosion's centre is still damaged (with no knockback), as in the current game. |
 | `native_explosion_exposure_once` | `true` | Explosion knockback uses the exposure measured before the damage (a mob that teleports when hurt keeps it). |
 | `native_explosion_fire_random` | `true` | Fire placed by explosions draws from the level's random source (random order only). |
-| `native_strider_lava_collision` | `true` | Striders stand on a lava source even when more lava is right above it. |
 | `native_projectile_border_hit` | `true` | Thrown items, fireballs, shulker bullets, llama spit, firework rockets and fishing hooks hit the world border instead of flying through it; a fishing hook bounces back. Ender pearls thrown at the border land inside it. |
 | `native_portal_fall_reset` | `true` | A player falling through an end portal or end gateway (or a nether portal while players_nether_portal_default_delay is 0) has its fall distance reset, as in the current game. |
 | `native_no_physics_collision_reset` | `true` | A no-physics move (spectators, returning tridents) clears the collision flags. |
@@ -474,7 +475,7 @@ Sections are the TOML tables.
 | `native_particle_position_context` | `true` | Particles collide with blocks as seen from their own height (they pass under scaffolding tops), as in the current game. |
 | `native_equip_events` | `true` | Saddles and harnesses give the equip vibration (not unequip), and saddling or unsaddling a mount through its inventory or a dispenser vibrates, as in the current game. |
 | `native_jukebox_removal_stop` | `true` | A jukebox that is removed or unloaded stops its song and tells allays it stopped, as in the current game. |
-| `native_client_move_authority` | `false` | Client side only: entities the client does not control (items, orbs, falling blocks) keep their velocity on collisions and skip fall checks between server updates, as in the current game. Off by default: purely a client prediction detail. |
+| `native_client_move_authority` | `true` | Client side only: entities the client does not control (items, orbs, falling blocks) keep their velocity on collisions, skip fall checks and keep their on-ground state on purely sideways moves between server updates, as in the current game. |
 
 ## `[native_data_code]`
 
@@ -494,3 +495,7 @@ Sections are the TOML tables.
 | `native_recipe_order` | `true` | When several recipes match, the one with the smallest id wins, as in the current game. |
 | `native_empty_tag_ingredients` | `true` | A recipe ingredient whose tag is empty matches nothing (not a barrier). |
 | `native_recipe_command_count` | `true` | /recipe give and take report the number of recipe book entries, as in the current game. |
+| `native_special_recipe_fields` | `true` | Special recipes in the current game's format (fireworks, book cloning, map extending, banner duplicate, shield decoration, decorated pot) use their data-driven fields, as in the current game. |
+| `native_recipe_notifications` | `true` | show_notification: false hides the unlock toast for every recipe type (clients with this mod), as in the current game. |
+| `native_input_predicate` | `true` | The player input predicate tests the keys the client reports (clients with this mod), as in the current game. |
+| `native_worldgen_config_fields` | `true` | Worldgen feature fields of the current game are honoured: huge mushroom can_place_on, lake predicates, large dripstone replaceable_blocks, root system level test, block lists written inline, geode invalid_blocks. |

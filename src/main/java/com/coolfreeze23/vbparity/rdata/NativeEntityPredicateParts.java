@@ -129,6 +129,13 @@ public record NativeEntityPredicateParts(Optional<Boolean> inWater, Optional<Boo
     }
 
     private static boolean inputKey(Player player, String key) {
+        // native InputPredicate tests the client's last input packet (ldata/NativeInput) where the client sends it
+        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            Boolean reported = com.coolfreeze23.vbparity.ldata.NativeInput.key(serverPlayer, key);
+            if (reported != null) {
+                return reported;
+            }
+        }
         return switch (key) {
             case "forward" -> player.zza > 0.0F;
             case "backward" -> player.zza < 0.0F;

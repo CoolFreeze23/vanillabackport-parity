@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * ENG-C08 (native_client_move_authority, off by default): on the client, an entity the client does not control keeps
+ * ENG-C08 (native_client_move_authority): on the client, an entity the client does not control keeps
  * its vertical flags and on-ground state on a purely horizontal move, keeps its velocity on a horizontal collision, skips
  * the fall check and the landing velocity change (native {@code isLocalInstanceAuthoritative} / {@code canSimulateMovement}).
  * (ENG-C03 no-physics collision reset and ENG-B07 boat passenger fluids are unified in EntityFireMoveNativeMixin and

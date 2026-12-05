@@ -32,6 +32,9 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -572,9 +575,10 @@ public class REntityEngineTests {
 
     @GameTest(template = BOX, timeoutTicks = 40)
     public static void rent_arrow_portal_inside_step(GameTestHelper h) {
-        Zombie zombie = still(h, EntityType.ZOMBIE, new Vec3(9.5, 2, 8.5));
-        zombie.setNoGravity(true);
-        float health = zombie.getHealth();
+        // The target is a husk, not a zombie: the box is open to the sky, and a zombie catches fire on a random daylight
+        // tick (Mob.isSunBurnTick) and takes a fire hit, which read as an arrow hit. The check is on the arrow's damage.
+        Husk target = still(h, EntityType.HUSK, new Vec3(9.5, 2, 8.5));
+        target.setNoGravity(true);
         Vec3 from = h.absoluteVec(new Vec3(5.5, 3.0, 8.5));
         Arrow arrow = new Arrow(h.getLevel(), from.x, from.y, from.z, new ItemStack(Items.ARROW), null);
         arrow.setDeltaMovement(5.0, 0.0, 0.0);
@@ -590,7 +594,8 @@ public class REntityEngineTests {
         h.getLevel().addFreshEntity(arrow);
         h.runAfterDelay(3, () -> {
             check(arrow.isRemoved(), "the arrow did not go through the portal");
-            check(zombie.getHealth() == health, "the arrow hit the zombie behind the portal before it teleported");
+            DamageSource last = target.getLastDamageSource();
+            check(last == null || !last.is(DamageTypes.ARROW), "the arrow hit the mob behind the portal before it teleported");
             h.succeed();
         });
     }
